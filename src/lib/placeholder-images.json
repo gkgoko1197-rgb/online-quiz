@@ -19,9 +19,9 @@
   },
   "creepyAnimeGirl": {
     "id": "creepyAnimeGirl",
-    "description": "An abstract image of a black brain.",
-    "imageUrl": "https://images.unsplash.com/photo-1727529882479-9d9b6328946d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8YmxhY2slMjBicmFpbnxlbnwwfHx8fDE3NjE0MjM0MTR8MA&ixlib=rb-4.1.0&q=80&w=1080",
-    "imageHint": "black brain"
+    "description": "An abstract image of a brain.",
+    "imageUrl": "https://images.unsplash.com/photo-1711409645921-ef3db0501f96?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxicmFpbnxlbnwwfHx8fDE3NjE0MjM1NTl8MA&ixlib=rb-4.1.0&q=80&w=1080",
+    "imageHint": "brain"
   },
   "placeholderImages": [
     {
