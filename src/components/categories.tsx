@@ -8,22 +8,19 @@ import {
     Building2,
     ChevronRight,
     Cog,
-    GraduationCap,
-    Home,
     LineChart,
-    Package,
     TrendingUp,
 } from 'lucide-react';
 import Link from 'next/link';
   
 const categories = [
-    { icon: <Building2 />, label: 'MNC', href: '#' },
-    { icon: <Activity />, label: 'Analytics', href: '#' },
-    { icon: <Briefcase />, label: 'Project Mgmt', href: '#' },
-    { icon: <TrendingUp />, label: 'Sales', href: '#' },
-    { icon: <Banknote />, label: 'Banking & Finance', href: '#' },
-    { icon: <LineChart />, label: 'Marketing', href: '#' },
-    { icon: <Cog />, label: 'Engineering', href: '#' },
+    { icon: <Building2 />, label: 'MNC', topic: 'mnc' },
+    { icon: <Activity />, label: 'Analytics', topic: 'analytics' },
+    { icon: <Briefcase />, label: 'Project Mgmt', topic: 'project management' },
+    { icon: <TrendingUp />, label: 'Sales', topic: 'sales' },
+    { icon: <Banknote />, label: 'Banking & Finance', topic: 'banking and finance' },
+    { icon: <LineChart />, label: 'Marketing', topic: 'marketing' },
+    { icon: <Cog />, label: 'Engineering', topic: 'engineering' },
 ];
   
 export function Categories() {
@@ -32,7 +29,7 @@ export function Categories() {
         {categories.map((category, index) => (
           <Link
             key={index}
-            href={category.href}
+            href={`/quiz/create?topic=${encodeURIComponent(category.topic)}`}
             className="flex items-center justify-between p-4 rounded-lg bg-card shadow-sm hover:bg-accent hover:text-accent-foreground transition-colors"
           >
             <div className="flex items-center gap-3">
