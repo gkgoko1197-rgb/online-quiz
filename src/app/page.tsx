@@ -10,6 +10,7 @@ import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from "@/components/ui/carousel";
 import { Categories } from "@/components/categories";
 import { Faq } from "./faq/page";
+import { Footer } from "@/components/footer";
 
 const popularTopics = placeholderImages.placeholderImages.slice(0, 5);
 const heroImage = placeholderImages.creepyAnimeGirl;
@@ -274,47 +275,6 @@ export default function Home() {
         </div>
       </section>
 
-      <section id="how-it-works" className="py-16 md:py-24 bg-background">
-        <div className="container mx-auto px-4">
-          <h2 className="text-3xl font-bold text-center mb-12 font-headline">How It Works</h2>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 text-center">
-            <Card>
-              <CardHeader>
-                <div className="mx-auto bg-primary/20 text-primary p-3 rounded-full w-fit">
-                  <Lightbulb className="h-8 w-8" />
-                </div>
-              </CardHeader>
-              <CardContent>
-                <h3 className="text-xl font-semibold mb-2">1. Choose a Topic</h3>
-                <p className="text-muted-foreground">Select from a wide variety of topics or create your own custom quiz.</p>
-              </CardContent>
-            </Card>
-            <Card>
-              <CardHeader>
-                <div className="mx-auto bg-primary/20 text-primary p-3 rounded-full w-fit">
-                  <Zap className="h-8 w-8" />
-                </div>
-              </CardHeader>
-              <CardContent>
-                <h3 className="text-xl font-semibold mb-2">2. Take the Quiz</h3>
-                <p className="text-muted-foreground">Answer questions and challenge your knowledge with adaptive difficulty.</p>
-              </CardContent>
-            </Card>
-            <Card>
-              <CardHeader>
-                <div className="mx-auto bg-primary/20 text-primary p-3 rounded-full w-fit">
-                  <CheckCircle className="h-8 w-8" />
-                </div>
-              </CardHeader>
-              <CardContent>
-                <h3 className="text-xl font-semibold mb-2">3. See Your Results</h3>
-                <p className="text-muted-foreground">Get instant feedback, track your progress, and see where you can improve.</p>
-              </CardContent>
-            </Card>
-          </div>
-        </div>
-      </section>
-
       <section id="features" className="py-16 md:py-24 bg-card">
         <div className="container mx-auto px-4">
           <h2 className="text-3xl font-bold text-center mb-12 font-headline">Features</h2>
@@ -338,6 +298,8 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      <Footer />
 
       <section className="py-16 md:py-24 bg-primary text-primary-foreground">
         <div className="container mx-auto px-4 text-center">
