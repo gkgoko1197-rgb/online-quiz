@@ -8,6 +8,7 @@ import placeholderImages from "@/lib/placeholder-images.json";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from "@/components/ui/carousel";
 import { Categories } from "@/components/categories";
+import { Faq } from "@/components/faq";
 
 const popularTopics = placeholderImages.placeholderImages.slice(0, 5);
 const heroImage = placeholderImages.creepyAnimeGirl;
@@ -262,6 +263,12 @@ export default function Home() {
                     </Link>
                 </Button>
             </div>
+        </div>
+      </section>
+
+      <section id="faq" className="py-16 md:py-24 bg-card">
+        <div className="container mx-auto px-4">
+          <Faq />
         </div>
       </section>
 
