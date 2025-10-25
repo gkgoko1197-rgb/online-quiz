@@ -6,8 +6,9 @@ import { Card, CardContent, CardHeader, CardTitle, CardFooter } from "@/componen
 import { ArrowRight, Check, CheckCircle, Lightbulb, Users, Zap } from "lucide-react";
 import placeholderImages from "@/lib/placeholder-images.json";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from "@/components/ui/carousel";
 
-const popularTopics = placeholderImages.placeholderImages.slice(0, 3);
+const popularTopics = placeholderImages.placeholderImages.slice(0, 5);
 const heroImage = placeholderImages.creepyAnimeGirl;
 const scoredQuizImage = placeholderImages.scoredQuiz;
 const personalityQuizImage = placeholderImages.personalityQuiz;
@@ -140,31 +141,48 @@ export default function Home() {
       <section id="popular-topics" className="py-16 md:py-24 bg-background">
         <div className="container mx-auto px-4">
           <h2 className="text-3xl font-bold text-center mb-12 font-headline">Popular Topics</h2>
-          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-8">
-            {popularTopics.map((topic) => (
-              <Link key={topic.id} href={`/quiz/create?topic=${topic.id}`}>
-                <Card className="h-full transform transition-transform hover:-translate-y-2">
-                    <CardContent className="p-4 flex flex-col items-center justify-center text-center">
-                        <div className="mb-4">
-                            <Image
-                                src={topic.imageUrl}
-                                alt={topic.description}
-                                width={80}
-                                height={80}
-                                className="object-contain"
-                                data-ai-hint={topic.imageHint}
-                            />
-                        </div>
-                        <p className="font-semibold text-lg capitalize">{topic.id}</p>
-                    </CardContent>
-                </Card>
-              </Link>
-            ))}
-          </div>
-          <div className="text-center mt-12">
+          <Carousel
+            opts={{
+              align: "start",
+              loop: true,
+            }}
+            className="w-full"
+          >
+            <CarouselContent>
+              {popularTopics.map((topic) => (
+                <CarouselItem key={topic.id} className="md:basis-1/3 lg:basis-1/5">
+                   <Link href={`/quiz/create?topic=${topic.id}`}>
+                    <Card className="h-full transform transition-transform hover:-translate-y-2">
+                        <CardContent className="p-4 flex flex-col items-center justify-center text-center h-48">
+                            <div className="mb-4">
+                                <Image
+                                    src={topic.imageUrl}
+                                    alt={topic.description}
+                                    width={80}
+                                    height={80}
+                                    className="object-contain"
+                                    data-ai-hint={topic.imageHint}
+                                />
+                            </div>
+                            <p className="font-semibold text-lg capitalize">{topic.id.replace(/-/g, ' ')}</p>
+                        </CardContent>
+                    </Card>
+                  </Link>
+                </CarouselItem>
+              ))}
+            </CarouselContent>
+            <CarouselPrevious />
+            <CarouselNext />
+          </Carousel>
+          <div className="text-center mt-12 flex justify-center items-center gap-4">
             <Button asChild>
                 <Link href="/quiz/create">
                     Get Started Free
+                </Link>
+            </Button>
+            <Button asChild variant="link">
+                <Link href="/solutions">
+                    View All Solutions <ArrowRight className="ml-2 h-4 w-4" />
                 </Link>
             </Button>
           </div>

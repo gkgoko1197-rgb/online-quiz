@@ -37,31 +37,31 @@
   },
   "placeholderImages": [
     {
-      "id": "space",
+      "id": "employee-training",
       "description": "A person pointing at a whiteboard",
       "imageUrl": "https://images.unsplash.com/photo-1574073763042-9dbe6ae03853?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxlbXBsb3llZSUyMHRyYWluaW5nfGVufDB8fHx8MTc2MTQyNTA2Mnww&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "employee training"
     },
     {
-      "id": "history",
+      "id": "secure-exams",
       "description": "A shield icon for a secure exam",
       "imageUrl": "https://images.unsplash.com/photo-1574660430686-b2a255cfce68?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxzZWN1cmUlMjBleGFtfGVufDB8fHx8MTc2MTQyNTA2Mnww&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "secure exam"
     },
     {
-      "id": "science",
+      "id": "compliance-assessments",
       "description": "A checklist for a compliance assessment",
       "imageUrl": "https://images.unsplash.com/photo-1577722422778-cdfac7de2493?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxjb21wbGlhbmNlJTIwYXNzZXNzbWVudHxlbnwwfHx8fDE3NjE0MjUwNjJ8MA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "compliance assessment"
     },
     {
-      "id": "geography",
+      "id": "pre-employment-tests",
       "description": "A test paper for a pre-employment test",
       "imageUrl": "https://images.unsplash.com/photo-1587116987928-21e47bd76cd2?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxlbXBsb3ltZW50JTIwdGVzdHxlbnwwfHx8fDE3NjE0MjUwNjJ8MA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "employment test"
     },
     {
-      "id": "literature",
+      "id": "personality-quizzes",
       "description": "A question mark icon for a personality quiz",
       "imageUrl": "https://picsum.photos/seed/personality/100/100",
       "imageHint": "personality quiz"
