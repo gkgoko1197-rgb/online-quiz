@@ -1,3 +1,40 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "space",
+      "description": "A vibrant nebula in deep space",
+      "imageUrl": "https://images.unsplash.com/photo-1709408635158-8d735f0395c4?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxnYWxheHklMjBuZWJ1bGF8ZW58MHx8fHwxNzYxMzM1MTE4fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "galaxy nebula"
+    },
+    {
+      "id": "history",
+      "description": "Ancient ruins of a forgotten civilization",
+      "imageUrl": "https://images.unsplash.com/photo-1717518213995-455025e3b0bf?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxhbmNpZW50JTIwcnVpbnN8ZW58MHx8fHwxNzYxMzEwNjQyfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "ancient ruins"
+    },
+    {
+      "id": "science",
+      "description": "A scientist looking through a microscope in a lab",
+      "imageUrl": "https://images.unsplash.com/photo-1738778151585-36b19054059a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxsYWJvcmF0b3J5JTIwbWljcm9zY29wZXxlbnwwfHx8fDE3NjEzNzAyMDB8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "laboratory microscope"
+    },
+    {
+      "id": "geography",
+      "description": "A world map with pins on various locations",
+      "imageUrl": "https://images.unsplash.com/photo-1650526087824-163941841b52?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHx3b3JsZCUyMG1hcHxlbnwwfHx8fDE3NjEzNDQzNzZ8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "world map"
+    },
+    {
+      "id": "literature",
+      "description": "A stack of old books in a library",
+      "imageUrl": "https://images.unsplash.com/photo-1576414160011-98dfab3aa889?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxvbGQlMjBib29rc3xlbnwwfHx8fDE3NjEzNjM5Nzl8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "old books"
+    },
+    {
+      "id": "movies",
+      "description": "A vintage film camera",
+      "imageUrl": "https://images.unsplash.com/photo-1571842226003-838de89d59f6?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxmaWxtJTIwY2FtZXJhfGVufDB8fHx8MTc2MTMxODk0Nnww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "film camera"
+    }
+  ]
 }
