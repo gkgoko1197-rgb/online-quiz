@@ -137,6 +137,40 @@ export default function Home() {
         </div>
       </section>
 
+      <section id="popular-topics" className="py-16 md:py-24 bg-background">
+        <div className="container mx-auto px-4">
+          <h2 className="text-3xl font-bold text-center mb-12 font-headline">Popular Topics</h2>
+          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-8">
+            {popularTopics.map((topic) => (
+              <Link key={topic.id} href={`/quiz/create?topic=${topic.id}`}>
+                <Card className="h-full transform transition-transform hover:-translate-y-2">
+                    <CardContent className="p-4 flex flex-col items-center justify-center text-center">
+                        <div className="mb-4">
+                            <Image
+                                src={topic.imageUrl}
+                                alt={topic.description}
+                                width={80}
+                                height={80}
+                                className="object-contain"
+                                data-ai-hint={topic.imageHint}
+                            />
+                        </div>
+                        <p className="font-semibold text-lg capitalize">{topic.id}</p>
+                    </CardContent>
+                </Card>
+              </Link>
+            ))}
+          </div>
+          <div className="text-center mt-12">
+            <Button asChild>
+                <Link href="/quiz/create">
+                    Get Started Free
+                </Link>
+            </Button>
+          </div>
+        </div>
+      </section>
+
       <section id="how-it-works" className="py-16 md:py-24 bg-background">
         <div className="container mx-auto px-4">
           <h2 className="text-3xl font-bold text-center mb-12 font-headline">How It Works</h2>
