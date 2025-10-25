@@ -14,6 +14,7 @@ const popularTopics = placeholderImages.placeholderImages.slice(0, 5);
 const heroImage = placeholderImages.creepyAnimeGirl;
 const scoredQuizImage = placeholderImages.scoredQuiz;
 const personalityQuizImage = placeholderImages.personalityQuiz;
+const happyPeopleImages = placeholderImages.happyPeople;
 
 
 export default function Home() {
@@ -266,7 +267,37 @@ export default function Home() {
         </div>
       </section>
 
-      <section id="faq" className="py-16 md:py-24 bg-card">
+      <section id="customer-delight" className="py-16 md:py-24 bg-card">
+        <div className="container mx-auto px-4">
+          <div className="text-center max-w-3xl mx-auto mb-12">
+            <h2 className="text-3xl md:text-4xl font-bold font-headline mb-4">
+              We Believe Software Should Make You <span className="text-yellow-400">Happy</span>
+            </h2>
+            <h3 className="text-xl md:text-2xl text-muted-foreground mb-4">
+              We are building a 100-year company with awesome human support
+            </h3>
+            <p className="text-muted-foreground">
+              We are building a 100-year company with a mission to DELIGHT customers. People think we're crazy to offer phone, chat, and email support. We still do it. When it comes to awesome support & building delightful software, we go the distance - try it, and you will love it.
+            </p>
+          </div>
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+            {happyPeopleImages.map((img, index) => (
+              <div key={img.id} className={`rounded-lg overflow-hidden ${index === 0 || index === 4 ? 'col-span-1 md:row-span-2' : ''}`}>
+                <Image
+                  src={img.imageUrl}
+                  alt={img.description}
+                  width={img.width}
+                  height={img.height}
+                  className="w-full h-full object-cover"
+                  data-ai-hint={img.imageHint}
+                />
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section id="faq" className="py-16 md:py-24 bg-background">
         <div className="container mx-auto px-4">
           <Faq />
         </div>
