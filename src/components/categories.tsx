@@ -17,17 +17,13 @@ import {
 import Link from 'next/link';
   
 const categories = [
-    { icon: <Home />, label: 'Remote', href: '#' },
     { icon: <Building2 />, label: 'MNC', href: '#' },
     { icon: <Activity />, label: 'Analytics', href: '#' },
-    { icon: <GraduationCap />, label: 'Fresher', href: '#' },
     { icon: <Briefcase />, label: 'Project Mgmt', href: '#' },
     { icon: <TrendingUp />, label: 'Sales', href: '#' },
-    { icon: <Package />, label: 'Internship', href: '#' },
     { icon: <Banknote />, label: 'Banking & Finance', href: '#' },
     { icon: <LineChart />, label: 'Marketing', href: '#' },
     { icon: <Cog />, label: 'Engineering', href: '#' },
-    { icon: <Package />, label: 'Supply Chain', href: '#' },
 ];
   
 export function Categories() {
