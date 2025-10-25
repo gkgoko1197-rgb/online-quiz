@@ -26,8 +26,8 @@
   "scoredQuiz": {
     "id": "scoredQuiz",
     "description": "A person thinking about a quiz.",
-    "imageUrl": "https://images.unsplash.com/photo-1531379410502-63bfe8cdaf6f?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHx0aGlua2luZ3xlbnwwfHx8fDE3NjE0MjM4MTB8MA&ixlib=rb-4.1.0&q=80&w=1080",
-    "imageHint": "person thinking"
+    "imageUrl": "https://images.unsplash.com/photo-1589561253898-768105ca91a8?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8aWRlYXxlbnwwfHx8fDE3NjE0MjUxODd8MA&ixlib=rb-4.1.0&q=80&w=1080",
+    "imageHint": "idea lightbulb"
   },
   "personalityQuiz": {
     "id": "personalityQuiz",
@@ -51,7 +51,7 @@
     {
       "id": "compliance-assessments",
       "description": "A checklist for a compliance assessment",
-      "imageUrl": "https://images.unsplash.com/photo-1577722422778-cdfac7de2493?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxjb21wbGlhbmNlJTIwYXNzZXNzbWVudHxlbnwwfHx8fDE3NjE0MjUwNjJ8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1577722422778-cdfac7de2493?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxjb21wbGlhbmNlJTIwYXNzZXNzbWVudHxlbnwwfHx8fDE3NjE0MjUwNjJ8MA&ixlibrb-4.1.0&q=80&w=1080",
       "imageHint": "compliance assessment"
     },
     {
