@@ -47,11 +47,11 @@ export default function Home() {
         </div>
       </section>
 
-      <section id="quiz-types" className="py-16 md:py-24 bg-card">
+      <section id="quiz-types" className="py-16 md:py-24 bg-background">
         <div className="container mx-auto px-4">
           <h2 className="text-3xl font-bold text-center mb-12 font-headline">What Types of Quizzes Can You Create?</h2>
           <div className="grid md:grid-cols-2 gap-12 items-center">
-            <div className="bg-white/10 p-8 rounded-lg" style={{ maskImage: 'radial-gradient(circle, black 80%, transparent 100%)', WebkitMaskImage: 'radial-gradient(circle, black 80%, transparent 100%)' }}>
+            <div className="p-8 rounded-lg" style={{ maskImage: 'radial-gradient(circle, black 80%, transparent 100%)', WebkitMaskImage: 'radial-gradient(circle, black 80%, transparent 100%)' }}>
               <Image 
                 src={scoredQuizImage.imageUrl}
                 alt={scoredQuizImage.description}
@@ -91,7 +91,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section id="how-it-works" className="py-16 md:py-24 bg-background">
+      <section id="how-it-works" className="py-16 md:py-24 bg-card">
         <div className="container mx-auto px-4">
           <h2 className="text-3xl font-bold text-center mb-12 font-headline">How It Works</h2>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8 text-center">
@@ -132,7 +132,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section id="features" className="py-16 md:py-24 bg-card">
+      <section id="features" className="py-16 md:py-24 bg-background">
         <div className="container mx-auto px-4">
           <h2 className="text-3xl font-bold text-center mb-12 font-headline">Features</h2>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
@@ -156,7 +156,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section id="testimonials" className="py-16 md:py-24 bg-background">
+      <section id="testimonials" className="py-16 md:py-24 bg-card">
         <div className="container mx-auto px-4">
           <h2 className="text-3xl font-bold text-center mb-12 font-headline">What Our Users Say</h2>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
