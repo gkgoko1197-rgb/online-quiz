@@ -2,93 +2,173 @@
 import Link from "next/link";
 import Image from "next/image";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardTitle, CardHeader } from "@/components/ui/card";
-import { ArrowRight, CheckCircle } from "lucide-react";
+import { Card, CardContent, CardHeader, CardTitle, CardFooter } from "@/components/ui/card";
+import { ArrowRight, CheckCircle, Lightbulb, Users, Zap } from "lucide-react";
 import placeholderImages from "@/lib/placeholder-images.json";
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 
 const popularTopics = placeholderImages.placeholderImages.slice(0, 3);
 
 export default function Home() {
   return (
     <div className="flex flex-col min-h-screen">
-      <section className="bg-background text-foreground py-16 md:py-24">
+      <section className="relative w-full h-[50vh] md:h-[60vh] text-white">
+        <Image
+          src={placeholderImages.superhero.imageUrl}
+          alt={placeholderImages.superhero.description}
+          fill
+          className="object-cover"
+          data-ai-hint={placeholderImages.superhero.imageHint}
+          priority
+        />
+        <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/50 to-transparent" />
+        <div className="relative container mx-auto px-4 h-full flex flex-col justify-end pb-12 md:pb-24 text-left">
+          <h1 className="text-4xl md:text-6xl font-bold tracking-tighter mb-4 font-headline">
+            USE YOUR SUPER POWER
+          </h1>
+          <p className="text-lg md:text-xl text-slate-200 mb-8 max-w-2xl">
+            Sharpen your mind — it’s quiz time!
+          </p>
+          <div className="flex gap-4">
+            <Button asChild size="lg" variant="secondary" className="bg-yellow-400 hover:bg-yellow-500 text-black">
+              <Link href="/quiz/create">
+                Start Now <ArrowRight className="ml-2 h-5 w-5" />
+              </Link>
+            </Button>
+          </div>
+        </div>
+      </section>
+
+      <section id="how-it-works" className="py-16 md:py-24 bg-background">
         <div className="container mx-auto px-4">
-          <div className="grid md:grid-cols-2 gap-12 items-center">
-            <div className="flex flex-col items-start text-left">
-              <h1 className="text-4xl md:text-5xl font-bold tracking-tighter mb-4 font-headline">
-                Learn Something New, Go One Better
-              </h1>
-              <p className="text-lg md:text-xl text-muted-foreground mb-8">
-                Generate quizzes on any topic and challenge yourself with adaptive difficulty. Track your progress and become a master of all subjects.
-              </p>
-              <div className="flex gap-4">
-                <Button asChild size="lg">
-                  <Link href="/quiz/create">
-                    Start a Quiz
-                  </Link>
-                </Button>
-                <Button asChild size="lg" variant="outline">
-                  <Link href="/profile">
-                    View Your Profile
-                  </Link>
-                </Button>
-              </div>
+          <h2 className="text-3xl font-bold text-center mb-12 font-headline">How It Works</h2>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 text-center">
+            <Card>
+              <CardHeader>
+                <div className="mx-auto bg-primary/20 text-primary p-3 rounded-full w-fit">
+                  <Lightbulb className="h-8 w-8" />
+                </div>
+              </CardHeader>
+              <CardContent>
+                <h3 className="text-xl font-semibold mb-2">1. Choose a Topic</h3>
+                <p className="text-muted-foreground">Select from a wide variety of topics or create your own custom quiz.</p>
+              </CardContent>
+            </Card>
+            <Card>
+              <CardHeader>
+                <div className="mx-auto bg-primary/20 text-primary p-3 rounded-full w-fit">
+                  <Zap className="h-8 w-8" />
+                </div>
+              </CardHeader>
+              <CardContent>
+                <h3 className="text-xl font-semibold mb-2">2. Take the Quiz</h3>
+                <p className="text-muted-foreground">Answer questions and challenge your knowledge with adaptive difficulty.</p>
+              </CardContent>
+            </Card>
+            <Card>
+              <CardHeader>
+                <div className="mx-auto bg-primary/20 text-primary p-3 rounded-full w-fit">
+                  <CheckCircle className="h-8 w-8" />
+                </div>
+              </CardHeader>
+              <CardContent>
+                <h3 className="text-xl font-semibold mb-2">3. See Your Results</h3>
+                <p className="text-muted-foreground">Get instant feedback, track your progress, and see where you can improve.</p>
+              </CardContent>
+            </Card>
+          </div>
+        </div>
+      </section>
+
+      <section id="features" className="py-16 md:py-24 bg-white dark:bg-slate-900">
+        <div className="container mx-auto px-4">
+          <h2 className="text-3xl font-bold text-center mb-12 font-headline">Features</h2>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+            <div className="text-center">
+              <h3 className="font-semibold text-lg mb-2">AI-Powered Generation</h3>
+              <p className="text-muted-foreground text-sm">Generate unique quizzes on any subject in seconds.</p>
             </div>
-            <div className="grid grid-cols-1 gap-6">
-                <Card className="border-primary/50 shadow-lg">
-                    <CardHeader>
-                        <CardTitle className="text-lg font-semibold">QuizMe Features</CardTitle>
-                    </CardHeader>
-                    <CardContent>
-                        <ul className="space-y-3 text-muted-foreground">
-                            <li className="flex items-center gap-2"><CheckCircle className="text-primary h-5 w-5" /> AI-Powered Quiz Generation</li>
-                            <li className="flex items-center gap-2"><CheckCircle className="text-primary h-5 w-5" /> Adaptive Difficulty</li>
-                            <li className="flex items-center gap-2"><CheckCircle className="text-primary h-5 w-5" /> Multiple Question Types</li>
-                            <li className="flex items-center gap-2"><CheckCircle className="text-primary h-5 w-5" /> Performance Tracking</li>
-                        </ul>
-                    </CardContent>
-                </Card>
+            <div className="text-center">
+              <h3 className="font-semibold text-lg mb-2">Adaptive Difficulty</h3>
+              <p className="text-muted-foreground text-sm">The quiz adjusts to your skill level for a perfect challenge.</p>
+            </div>
+            <div className="text-center">
+              <h3 className="font-semibold text-lg mb-2">Progress Tracking</h3>
+              <p className="text-muted-foreground text-sm">Monitor your scores and see your knowledge grow over time.</p>
+            </div>
+            <div className="text-center">
+              <h3 className="font-semibold text-lg mb-2">Multiple Question Types</h3>
+              <p className="text-muted-foreground text-sm">Engage with various formats like multiple choice and true/false.</p>
             </div>
           </div>
         </div>
       </section>
 
-      <section className="py-16 md:py-24 bg-slate-50 dark:bg-slate-900/50">
+      <section id="testimonials" className="py-16 md:py-24 bg-background">
         <div className="container mx-auto px-4">
-            <h2 className="text-3xl font-bold text-center mb-12 font-headline">
-                Explore Popular Topics
-            </h2>
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {popularTopics.map((topic) => (
-                <Card key={topic.id} className="flex flex-col overflow-hidden hover:shadow-xl transition-shadow duration-300 group">
-                <CardHeader className="p-0">
-                    <div className="relative h-48 w-full">
-                    <Image
-                        src={topic.imageUrl}
-                        alt={topic.description}
-                        fill
-                        sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-                        className="object-cover"
-                        data-ai-hint={topic.imageHint}
-                    />
-                    </div>
-                </CardHeader>
-                <CardContent className="p-6 flex-grow">
-                    <CardTitle className="capitalize font-headline text-xl mb-2">{topic.id}</CardTitle>
-                    <p className="text-muted-foreground text-sm">Start a quiz on this popular topic and test your knowledge.</p>
-                </CardContent>
-                <div className="p-6 pt-0">
-                    <Button asChild className="w-full" variant="outline">
-                        <Link href={`/quiz/create?topic=${topic.id}`}>
-                            Start Quiz <ArrowRight className="ml-2 h-4 w-4 transform transition-transform group-hover:translate-x-1" />
-                        </Link>
-                    </Button>
+          <h2 className="text-3xl font-bold text-center mb-12 font-headline">What Our Users Say</h2>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <Card>
+              <CardContent className="p-6">
+                <p className="text-muted-foreground mb-4">"QuizMe has transformed the way I study. The adaptive quizzes keep me on my toes!"</p>
+                <div className="flex items-center gap-4">
+                  <Avatar className="h-10 w-10">
+                    <AvatarImage src="https://picsum.photos/seed/user1/40/40" alt="User 1" />
+                    <AvatarFallback>U1</AvatarFallback>
+                  </Avatar>
+                  <div>
+                    <p className="font-semibold">Sarah J.</p>
+                    <p className="text-sm text-muted-foreground">Student</p>
+                  </div>
                 </div>
-                </Card>
-            ))}
-            </div>
+              </CardContent>
+            </Card>
+            <Card>
+              <CardContent className="p-6">
+                <p className="text-muted-foreground mb-4">"An amazing tool for lifelong learners. I've learned so much on so many different topics."</p>
+                <div className="flex items-center gap-4">
+                  <Avatar className="h-10 w-10">
+                    <AvatarImage src="https://picsum.photos/seed/user2/40/40" alt="User 2" />
+                    <AvatarFallback>U2</AvatarFallback>
+                  </Avatar>
+                  <div>
+                    <p className="font-semibold">Mike T.</p>
+                    <p className="text-sm text-muted-foreground">Teacher</p>
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
+            <Card>
+              <CardContent className="p-6">
+                <p className="text-muted-foreground mb-4">"I use it to create fun quizzes for my family and friends. It's a huge hit!"</p>
+                <div className="flex items-center gap-4">
+                  <Avatar className="h-10 w-10">
+                    <AvatarImage src="https://picsum.photos/seed/user3/40/40" alt="User 3" />
+                    <AvatarFallback>U3</AvatarFallback>
+                  </Avatar>
+                  <div>
+                    <p className="font-semibold">Chloe L.</p>
+                    <p className="text-sm text-muted-foreground">Quiz Enthusiast</p>
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
+          </div>
         </div>
       </section>
+
+      <section className="py-16 md:py-24 bg-primary text-primary-foreground">
+        <div className="container mx-auto px-4 text-center">
+          <h2 className="text-3xl font-bold mb-4 font-headline">Ready to Test Your Knowledge?</h2>
+          <p className="text-lg mb-8">Create your first quiz and start your learning adventure today.</p>
+          <Button asChild size="lg" variant="secondary" className="bg-yellow-400 hover:bg-yellow-500 text-black">
+            <Link href="/quiz/create">
+              Get Started for Free
+            </Link>
+          </Button>
+        </div>
+      </section>
+
     </div>
   );
 }
