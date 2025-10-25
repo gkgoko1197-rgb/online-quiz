@@ -12,7 +12,7 @@ const popularTopics = placeholderImages.placeholderImages.slice(0, 3);
 export default function Home() {
   return (
     <div className="flex flex-col min-h-screen">
-      <section className="relative w-full h-[50vh] md:h-[60vh] text-white">
+      <section className="relative w-full h-[50vh] md:h-[60vh]">
         <Image
           src={placeholderImages.superhero.imageUrl}
           alt={placeholderImages.superhero.description}
@@ -23,7 +23,7 @@ export default function Home() {
         />
         <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/50 to-transparent" />
         <div className="relative container mx-auto px-4 h-full flex flex-col justify-end pb-12 md:pb-24 text-left">
-          <h1 className="text-4xl md:text-6xl font-bold tracking-tighter mb-4 font-headline">
+          <h1 className="text-4xl md:text-6xl font-bold tracking-tighter mb-4 font-headline text-white">
             USE YOUR SUPER POWER
           </h1>
           <p className="text-lg md:text-xl text-slate-200 mb-8 max-w-2xl">
@@ -80,7 +80,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section id="features" className="py-16 md:py-24 bg-white dark:bg-slate-900">
+      <section id="features" className="py-16 md:py-24 bg-card">
         <div className="container mx-auto px-4">
           <h2 className="text-3xl font-bold text-center mb-12 font-headline">Features</h2>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
