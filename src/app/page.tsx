@@ -14,6 +14,7 @@ export default function Home() {
     <div className="flex flex-col min-h-screen">
       <section className="relative w-full overflow-hidden bg-background">
         <div className="container mx-auto px-4 h-[60vh] md:h-[70vh] lg:h-[80vh] flex items-center">
+          <div className="grid md:grid-cols-2 gap-8 items-center">
             <div className="flex-1 max-w-2xl">
               <h1 className="text-4xl md:text-6xl font-bold tracking-tighter mb-4 font-headline text-white">
                 USE YOUR SUPER POWER
@@ -29,6 +30,17 @@ export default function Home() {
                 </Button>
               </div>
             </div>
+            <div className="hidden md:flex justify-center">
+              <Image 
+                src={placeholderImages.superhero.imageUrl}
+                alt={placeholderImages.superhero.description}
+                width={400}
+                height={400}
+                className="rounded-lg object-cover"
+                data-ai-hint={placeholderImages.superhero.imageHint}
+              />
+            </div>
+          </div>
         </div>
       </section>
 
