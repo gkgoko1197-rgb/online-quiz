@@ -34,7 +34,6 @@ export default function Home() {
               </div>
             </div>
             <div className="hidden md:flex justify-center items-center pt-[100px] relative">
-               <div className="absolute bg-white w-[600px] h-[588px] transform rotate-12 rounded-lg"></div>
                <div className="relative" style={{ maskImage: 'radial-gradient(circle, black 60%, transparent 100%)', WebkitMaskImage: 'radial-gradient(circle, black 60%, transparent 100%)' }}>
                   <Image
                     src={heroImage.imageUrl}
@@ -227,3 +226,5 @@ export default function Home() {
     </div>
   );
 }
+
+    
