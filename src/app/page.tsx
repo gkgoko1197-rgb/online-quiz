@@ -8,7 +8,7 @@ import placeholderImages from "@/lib/placeholder-images.json";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 
 const popularTopics = placeholderImages.placeholderImages.slice(0, 3);
-const heroImage = placeholderImages.glitchAlien;
+const heroImage = placeholderImages.glitchyAlienFigure;
 
 export default function Home() {
   return (

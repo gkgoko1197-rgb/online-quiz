@@ -11,6 +11,12 @@
     "imageUrl": "https://picsum.photos/seed/glitchAlien/236/517",
     "imageHint": "glitch alien"
   },
+  "glitchyAlienFigure": {
+    "id": "glitchyAlienFigure",
+    "description": "A stylized, abstract drawing of an alien-like figure with glowing eyes and a 'shushing' gesture, with a glitchy, chromatic aberration effect.",
+    "imageUrl": "https://storage.googleapis.com/aai-web-samples/projects/12256c70-2292-4f10-9175-274819a5b51a.jpeg",
+    "imageHint": "glitch alien"
+  },
   "placeholderImages": [
     {
       "id": "space",
