@@ -56,7 +56,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section id="quiz-types" className="py-16 md:py-24 bg-background" style={{ marginTop: '100px' }}>
+      <section id="quiz-types" className="py-16 md:py-24 bg-background" style={{ marginTop: '0' }}>
         <div className="container mx-auto px-4">
           
           <div className="grid md:grid-cols-2 gap-12 items-center">
