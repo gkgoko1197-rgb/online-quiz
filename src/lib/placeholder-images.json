@@ -1,4 +1,10 @@
 {
+  "superhero": {
+    "id": "superhero",
+    "description": "A cartoon superhero character",
+    "imageUrl": "https://storage.googleapis.com/aifirebase-70da7.appspot.com/preview_images/3d-superhero-character.png",
+    "imageHint": "superhero character"
+  },
   "placeholderImages": [
     {
       "id": "space",
