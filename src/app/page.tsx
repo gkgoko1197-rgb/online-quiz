@@ -280,76 +280,80 @@ export default function Home() {
               We are building a 100-year company with a mission to DELIGHT customers. People think we're crazy to offer phone, chat, and email support. We still do it. When it comes to awesome support & building delightful software, we go the distance - try it, and you will love it.
             </p>
           </div>
-          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
-            <div className="relative rounded-lg overflow-hidden row-span-2 col-span-2">
-                <Image
-                    src={happyPeopleImages[0].imageUrl}
-                    alt={happyPeopleImages[0].description}
-                    width={happyPeopleImages[0].width}
-                    height={happyPeopleImages[0].height}
-                    className="object-cover w-full h-full"
-                    data-ai-hint={happyPeopleImages[0].imageHint}
-                />
+          <div className="flex flex-col items-center gap-4">
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+                <div className="relative rounded-lg overflow-hidden h-96">
+                    <Image
+                        src={happyPeopleImages[2].imageUrl}
+                        alt={happyPeopleImages[2].description}
+                        width={happyPeopleImages[2].width}
+                        height={happyPeopleImages[2].height}
+                        className="object-cover w-full h-full"
+                        data-ai-hint={happyPeopleImages[2].imageHint}
+                    />
+                </div>
+                <div className="relative rounded-lg overflow-hidden h-96">
+                    <Image
+                        src={happyPeopleImages[0].imageUrl}
+                        alt={happyPeopleImages[0].description}
+                        width={happyPeopleImages[0].width}
+                        height={happyPeopleImages[0].height}
+                        className="object-cover w-full h-full"
+                        data-ai-hint={happyPeopleImages[0].imageHint}
+                    />
+                </div>
+                <div className="relative rounded-lg overflow-hidden h-96">
+                    <Image
+                        src={happyPeopleImages[1].imageUrl}
+                        alt={happyPeopleImages[1].description}
+                        width={happyPeopleImages[1].width}
+                        height={happyPeopleImages[1].height}
+                        className="object-cover w-full h-full"
+                        data-ai-hint={happyPeopleImages[1].imageHint}
+                    />
+                </div>
+                <div className="relative rounded-lg overflow-hidden h-96">
+                    <Image
+                        src={happyPeopleImages[3].imageUrl}
+                        alt={happyPeopleImages[3].description}
+                        width={happyPeopleImages[3].width}
+                        height={happyPeopleImages[3].height}
+                        className="object-cover w-full h-full"
+                        data-ai-hint={happyPeopleImages[3].imageHint}
+                    />
+                </div>
             </div>
-            <div className="relative rounded-lg overflow-hidden col-span-2">
-                 <Image
-                    src={happyPeopleImages[1].imageUrl}
-                    alt={happyPeopleImages[1].description}
-                    width={happyPeopleImages[1].width}
-                    height={happyPeopleImages[1].height}
-                    className="object-cover w-full h-full"
-                    data-ai-hint={happyPeopleImages[1].imageHint}
-                />
-            </div>
-            <div className="relative rounded-lg overflow-hidden">
-                 <Image
-                    src={happyPeopleImages[2].imageUrl}
-                    alt={happyPeopleImages[2].description}
-                    width={happyPeopleImages[2].width}
-                    height={happyPeopleImages[2].height}
-                    className="object-cover w-full h-full"
-                    data-ai-hint={happyPeopleImages[2].imageHint}
-                />
-            </div>
-            <div className="relative rounded-lg overflow-hidden">
-                <Image
-                    src={happyPeopleImages[3].imageUrl}
-                    alt={happyPeopleImages[3].description}
-                    width={happyPeopleImages[3].width}
-                    height={happyPeopleImages[3].height}
-                    className="object-cover w-full h-full"
-                    data-ai-hint={happyPeopleImages[3].imageHint}
-                />
-            </div>
-            <div className="relative rounded-lg overflow-hidden col-span-2 md:col-span-3">
-                <Image
-                    src={happyPeopleImages[4].imageUrl}
-                    alt={happyPeopleImages[4].description}
-                    width={happyPeopleImages[4].width}
-                    height={happyPeopleImages[4].height}
-                    className="object-cover w-full h-full"
-                    data-ai-hint={happyPeopleImages[4].imageHint}
-                />
-            </div>
-            <div className="relative rounded-lg overflow-hidden">
-                <Image
-                    src={happyPeopleImages[5].imageUrl}
-                    alt={happyPeopleImages[5].description}
-                    width={happyPeopleImages[5].width}
-                    height={happyPeopleImages[5].height}
-                    className="object-cover w-full h-full"
-                    data-ai-hint={happyPeopleImages[5].imageHint}
-                />
-            </div>
-            <div className="relative rounded-lg overflow-hidden col-span-2 md:col-span-1">
-                 <Image
-                    src={happyPeopleImages[6].imageUrl}
-                    alt={happyPeopleImages[6].description}
-                    width={happyPeopleImages[6].width}
-                    height={happyPeopleImages[6].height}
-                    className="object-cover w-full h-full"
-                    data-ai-hint={happyPeopleImages[6].imageHint}
-                />
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div className="relative rounded-lg overflow-hidden h-80">
+                     <Image
+                        src={happyPeopleImages[4].imageUrl}
+                        alt={happyPeopleImages[4].description}
+                        width={happyPeopleImages[4].width}
+                        height={happyPeopleImages[4].height}
+                        className="object-cover w-full h-full"
+                        data-ai-hint={happyPeopleImages[4].imageHint}
+                    />
+                </div>
+                 <div className="relative rounded-lg overflow-hidden h-80">
+                    <Image
+                        src={happyPeopleImages[5].imageUrl}
+                        alt={happyPeopleImages[5].description}
+                        width={happyPeopleImages[5].width}
+                        height={happyPeopleImages[5].height}
+                        className="object-cover w-full h-full"
+                        data-ai-hint={happyPeopleImages[5].imageHint}
+                    />
+                </div>
+                <div className="relative rounded-lg overflow-hidden h-80">
+                     <Image
+                        src={happyPeopleImages[6].imageUrl}
+                        alt={happyPeopleImages[6].description}
+                        width={happyPeopleImages[6].width}
+                        height={happyPeopleImages[6].height}
+                        className="object-cover w-full h-full"
+                        data-ai-hint={happyPeopleImages[6].imageHint}
+                    />
+                </div>
             </div>
           </div>
         </div>
