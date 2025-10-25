@@ -13,7 +13,7 @@ export function Header() {
           <Link href="/" className="mr-6 flex items-center space-x-2">
             <BrainCircuit className="h-6 w-6 text-primary" />
             <span className="hidden font-bold sm:inline-block text-xl">
-              QuizMe
+              Vortex
             </span>
           </Link>
           <nav className="flex items-center space-x-6 text-sm font-medium">
@@ -61,7 +61,7 @@ export function Header() {
                 <Link href="/" className="mr-6 flex items-center space-x-2 mb-6">
                     <BrainCircuit className="h-6 w-6 text-primary" />
                     <span className="font-bold text-xl">
-                    QuizMe
+                    Vortex
                     </span>
                 </Link>
                 <div className="flex flex-col space-y-3">
