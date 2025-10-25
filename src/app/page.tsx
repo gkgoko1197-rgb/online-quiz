@@ -32,14 +32,7 @@ export default function Home() {
               </div>
             </div>
             <div className="hidden md:flex justify-center pt-[100px]">
-              <Image 
-                src={heroImage.imageUrl}
-                alt={heroImage.description}
-                width={236}
-                height={517}
-                className="rounded-lg object-cover"
-                data-ai-hint={heroImage.imageHint}
-              />
+              <iframe src="https://assets.pinterest.com/ext/embed.html?id=226587424997982200" height="520" width="236" frameBorder="0" scrolling="no" ></iframe>
             </div>
           </div>
         </div>
