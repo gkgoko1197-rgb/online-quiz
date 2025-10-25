@@ -39,14 +39,6 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="py-16 md:py-24 bg-white text-gray-800">
-        <div className="container mx-auto px-4 text-center max-w-3xl">
-            <p className="text-lg md:text-xl">
-                Marketing can feel overwhelming, but everyone has a superpower. Take this fun, insightful quiz to reveal your Marketing Superpower and get personalized advice to optimize your strategy.
-            </p>
-        </div>
-      </section>
-
       <section className="py-16 md:py-24 bg-slate-100">
         <div className="container mx-auto px-4">
             <h2 className="text-3xl font-bold text-center mb-8 font-headline text-gray-800">
