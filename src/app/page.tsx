@@ -1,7 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle, CardFooter } from "@/components/ui/card";
+import { Card, CardContent, CardTitle, CardFooter, CardHeader } from "@/components/ui/card";
 import { ArrowRight } from "lucide-react";
 import placeholderImages from "@/lib/placeholder-images.json";
 
@@ -11,31 +11,29 @@ const heroImage = placeholderImages.superhero;
 export default function Home() {
   return (
     <div className="flex flex-col min-h-screen">
-      <section className="bg-background text-foreground">
-        <div className="container mx-auto px-4 py-16 md:py-24">
-          <div className="grid md:grid-cols-2 gap-8 items-center">
-            <div className="flex flex-col items-start text-left">
-              <h1 className="text-4xl md:text-6xl font-bold tracking-tighter mb-4 font-headline text-white">
-                What's Your Marketing Superpower?
-              </h1>
-              <p className="text-lg md:text-xl text-slate-300 mb-8">
-                Discover Your Marketing Strengths and Maximize Your Business Growth
-              </p>
-              <Button asChild size="lg" variant="primary">
-                <Link href="/quiz/create">
-                  Start Now <ArrowRight className="ml-2" />
-                </Link>
-              </Button>
-            </div>
-            <div className="relative h-64 md:h-96">
-                <Image
-                    src={heroImage.imageUrl}
-                    alt={heroImage.description}
-                    fill
-                    className="object-contain"
-                    data-ai-hint={heroImage.imageHint}
-                />
-            </div>
+      <section className="relative bg-background text-foreground h-[60vh] md:h-[70vh] flex items-center justify-center text-center">
+        <Image
+          src={heroImage.imageUrl}
+          alt={heroImage.description}
+          fill
+          className="object-cover z-0"
+          data-ai-hint={heroImage.imageHint}
+          priority
+        />
+        <div className="absolute inset-0 bg-black/50 z-10" />
+        <div className="container mx-auto px-4 relative z-20">
+          <div className="max-w-3xl mx-auto">
+            <h1 className="text-4xl md:text-6xl font-bold tracking-tighter mb-4 font-headline text-white">
+              What's Your Marketing Superpower?
+            </h1>
+            <p className="text-lg md:text-xl text-slate-200 mb-8">
+              Discover Your Marketing Strengths and Maximize Your Business Growth
+            </p>
+            <Button asChild size="lg" variant="primary">
+              <Link href="/quiz/create">
+                Start Now <ArrowRight className="ml-2" />
+              </Link>
+            </Button>
           </div>
         </div>
       </section>
