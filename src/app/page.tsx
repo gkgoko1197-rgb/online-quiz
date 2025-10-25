@@ -7,6 +7,7 @@ import { ArrowRight, Check, CheckCircle, Lightbulb, Users, Zap } from "lucide-re
 import placeholderImages from "@/lib/placeholder-images.json";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from "@/components/ui/carousel";
+import { Categories } from "@/components/categories";
 
 const popularTopics = placeholderImages.placeholderImages.slice(0, 5);
 const heroImage = placeholderImages.creepyAnimeGirl;
@@ -135,6 +136,12 @@ export default function Home() {
               />
             </div>
           </div>
+        </div>
+      </section>
+
+      <section id="job-categories" className="py-16 md:py-24 bg-background">
+        <div className="container mx-auto px-4">
+          <Categories />
         </div>
       </section>
 
