@@ -30,16 +30,16 @@ export default function Home() {
                 </Button>
               </div>
             </div>
-            <div className="flex items-center justify-center h-[500px] w-full overflow-hidden">
-               <div className="w-[340px] h-[500px] overflow-hidden rounded-2xl">
+            <div className="flex items-start justify-center h-full w-full">
+               <div className="w-[300px] h-[450px] overflow-hidden rounded-2xl">
                 <iframe 
                   src="https://assets.pinterest.com/ext/embed.html?id=186195765840000671" 
-                  height="600" 
-                  width="340" 
+                  height="510" 
+                  width="300" 
                   frameBorder="0" 
                   scrolling="no"
-                  className="w-full h-full"
-                  style={{transform: 'translateY(-50px)'}}
+                  className="w-full"
+                  style={{transform: 'translateY(-10px)'}}
                 ></iframe>
               </div>
             </div>
