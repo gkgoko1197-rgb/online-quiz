@@ -30,7 +30,7 @@ export default function Home() {
                 </Button>
               </div>
             </div>
-            <div className="hidden md:flex justify-center">
+            <div className="hidden md:flex justify-center pt-[100px]">
               <iframe src="https://assets.pinterest.com/ext/embed.html?id=109986415894504362" height="517" width="236" frameBorder="0" scrolling="no" ></iframe>
             </div>
           </div>
