@@ -52,7 +52,7 @@ export default function Home() {
 
       <section id="quiz-types" className="py-16 md:py-24 bg-background">
         <div className="container mx-auto px-4">
-          <h2 className="text-3xl font-bold text-center mb-12 font-headline">What Types of Quizzes Can You Create?</h2>
+          
           <div className="grid md:grid-cols-2 gap-12 items-center">
             <div className="md:col-span-1 p-8 rounded-lg" style={{ maskImage: 'radial-gradient(circle, black 80%, transparent 100%)', WebkitMaskImage: 'radial-gradient(circle, black 80%, transparent 100%)' }}>
               <Image 
