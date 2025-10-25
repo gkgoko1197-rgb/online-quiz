@@ -2,7 +2,7 @@
   "superhero": {
     "id": "superhero",
     "description": "A cartoon superhero character",
-    "imageUrl": "https://images.unsplash.com/photo-1708034677699-6f39d9c59f6e?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxhbmltZSUyMGNoYXJhY3RlcnxlbnwwfHx8fDE3NjE0MTYwNzV8MA&ixlib=rb-4.1.0&q=80&w=1080",
+    "imageUrl": "https://images.unsplash.com/photo-1578632767115-351597cf2477?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMXx8YW5pbWV8ZW58MHx8fHwxNzYxNDE2MDU3fDA&ixlib=rb-4.1.0&q=80&w=1080",
     "imageHint": "superhero character"
   },
   "placeholderImages": [
