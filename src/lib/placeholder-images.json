@@ -29,6 +29,12 @@
     "imageUrl": "https://images.unsplash.com/photo-1531379410502-63bfe8cdaf6f?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHx0aGlua2luZ3xlbnwwfHx8fDE3NjE0MjM4MTB8MA&ixlib=rb-4.1.0&q=80&w=1080",
     "imageHint": "person thinking"
   },
+  "personalityQuiz": {
+    "id": "personalityQuiz",
+    "description": "A woman smiling, with text overlay for a personality quiz video.",
+    "imageUrl": "https://picsum.photos/seed/personalityQuiz/600/400",
+    "imageHint": "woman smiling"
+  },
   "placeholderImages": [
     {
       "id": "space",

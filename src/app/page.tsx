@@ -10,6 +10,7 @@ import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 const popularTopics = placeholderImages.placeholderImages.slice(0, 3);
 const heroImage = placeholderImages.creepyAnimeGirl;
 const scoredQuizImage = placeholderImages.scoredQuiz;
+const personalityQuizImage = placeholderImages.personalityQuiz;
 
 
 export default function Home() {
@@ -52,8 +53,8 @@ export default function Home() {
       <section id="quiz-types" className="py-16 md:py-24 bg-background">
         <div className="container mx-auto px-4">
           <h2 className="text-3xl font-bold text-center mb-12 font-headline">What Types of Quizzes Can You Create?</h2>
-          <div className="grid md:grid-cols-5 gap-12 items-center">
-            <div className="md:col-span-2 p-8 rounded-lg" style={{ maskImage: 'radial-gradient(circle, black 80%, transparent 100%)', WebkitMaskImage: 'radial-gradient(circle, black 80%, transparent 100%)' }}>
+          <div className="grid md:grid-cols-2 gap-12 items-center">
+            <div className="md:col-span-1 p-8 rounded-lg" style={{ maskImage: 'radial-gradient(circle, black 80%, transparent 100%)', WebkitMaskImage: 'radial-gradient(circle, black 80%, transparent 100%)' }}>
               <Image 
                 src={scoredQuizImage.imageUrl}
                 alt={scoredQuizImage.description}
@@ -63,7 +64,7 @@ export default function Home() {
                 data-ai-hint={scoredQuizImage.imageHint}
               />
             </div>
-            <div className="md:col-span-3">
+            <div className="md:col-span-1">
               <h3 className="text-2xl font-semibold mb-2">Create a Scored Quiz</h3>
               <p className="text-lg text-muted-foreground mb-4">Test skills & track learning progress</p>
               <p className="text-muted-foreground mb-6">
@@ -93,7 +94,50 @@ export default function Home() {
         </div>
       </section>
 
-      <section id="how-it-works" className="py-16 md:py-24 bg-card">
+      <section id="personality-quiz" className="py-16 md:py-24 bg-card">
+        <div className="container mx-auto px-4">
+          <div className="grid md:grid-cols-2 gap-12 items-center">
+            <div className="order-2 md:order-1">
+              <h3 className="text-2xl font-semibold mb-2">Create a Personality Quiz</h3>
+              <p className="text-lg text-muted-foreground mb-4">Assess personality & behavioral traits</p>
+              <p className="text-muted-foreground mb-6">
+                Analyze employees' or job candidates' personality and temperament. Ensure you hire people that fit your company culture and values and improve team management by understanding employees' leadership, communication, and conflict management styles.
+              </p>
+              <ul className="space-y-3 mb-8">
+                <li className="flex items-center gap-2">
+                  <Check className="h-5 w-5 text-green-500" />
+                  <span>Evaluate employees' or candidates' personality</span>
+                </li>
+                <li className="flex items-center gap-2">
+                  <Check className="h-5 w-5 text-green-500" />
+                  <span>Improve culture fit & reduce turnover</span>
+                </li>
+                <li className="flex items-center gap-2">
+                  <Check className="h-5 w-5 text-green-500" />
+                  <span>Enhance leadership & team management</span>
+                </li>
+              </ul>
+              <Button asChild>
+                <Link href="/quiz/create?type=personality">
+                  Create a Personality Quiz
+                </Link>
+              </Button>
+            </div>
+            <div className="order-1 md:order-2 p-8 rounded-lg" style={{ maskImage: 'radial-gradient(circle, black 80%, transparent 100%)', WebkitMaskImage: 'radial-gradient(circle, black 80%, transparent 100%)' }}>
+              <Image 
+                src={personalityQuizImage.imageUrl}
+                alt={personalityQuizImage.description}
+                width={600}
+                height={400}
+                className="rounded-lg object-cover"
+                data-ai-hint={personalityQuizImage.imageHint}
+              />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="how-it-works" className="py-16 md:py-24 bg-background">
         <div className="container mx-auto px-4">
           <h2 className="text-3xl font-bold text-center mb-12 font-headline">How It Works</h2>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8 text-center">
@@ -134,7 +178,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section id="features" className="py-16 md:py-24 bg-background">
+      <section id="features" className="py-16 md:py-24 bg-card">
         <div className="container mx-auto px-4">
           <h2 className="text-3xl font-bold text-center mb-12 font-headline">Features</h2>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
@@ -158,7 +202,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section id="testimonials" className="py-16 md:py-24 bg-card">
+      <section id="testimonials" className="py-16 md:py-24 bg-background">
         <div className="container mx-auto px-4">
           <h2 className="text-3xl font-bold text-center mb-12 font-headline">What Our Users Say</h2>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
@@ -226,7 +270,3 @@ export default function Home() {
     </div>
   );
 }
-
-    
-
-    
