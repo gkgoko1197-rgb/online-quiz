@@ -56,7 +56,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section id="quiz-types" className="py-8 md:py-12 bg-background">
+      <section id="quiz-types" className="py-16 md:py-24 bg-background">
         <div className="container mx-auto px-4">
           
           <div className="grid md:grid-cols-2 gap-12 items-center">
@@ -100,7 +100,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section id="personality-quiz" className="py-8 md:py-12 bg-card">
+      <section id="personality-quiz" className="py-16 md:py-24 bg-card">
         <div className="container mx-auto px-4">
           <div className="grid md:grid-cols-2 gap-12 items-center">
             <div className="order-2 md:order-1">
@@ -143,13 +143,13 @@ export default function Home() {
         </div>
       </section>
 
-      <section id="job-categories" className="py-8 md:py-12 bg-background">
+      <section id="job-categories" className="py-16 md:py-24 bg-background">
         <div className="container mx-auto px-4">
           <Categories />
         </div>
       </section>
 
-      <section id="all-in-one-features" className="py-8 md:py-12 bg-background">
+      <section id="all-in-one-features" className="py-16 md:py-24 bg-background">
         <div className="container mx-auto px-4">
             <h2 className="text-3xl font-bold text-center mb-2 font-headline">Everything You Need to Create Online Quizzes,</h2>
             <p className="text-xl font-bold text-center mb-8 text-primary">Exams & Assessments</p>
@@ -269,13 +269,13 @@ export default function Home() {
         </div>
       </section>
 
-      <section id="faq" className="py-8 md:py-12 bg-background">
+      <section id="faq" className="py-16 md:py-24 bg-background">
         <div className="container mx-auto px-4">
           <Faq />
         </div>
       </section>
 
-      <section id="features" className="py-8 md:py-12 bg-card">
+      <section id="features" className="py-16 md:py-24 bg-card">
         <div className="container mx-auto px-4">
           <h2 className="text-3xl font-bold text-center mb-12 font-headline">Features</h2>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
