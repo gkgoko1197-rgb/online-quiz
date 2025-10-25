@@ -28,7 +28,7 @@ export default function Home() {
               USE YOUR SUPER POWER
             </h1>
             <p className="text-lg md:text-xl text-slate-200 mb-8">
-              Discover Your Marketing Strengths and Maximize Your Business Growth
+              Sharpen your mind — it’s quiz time!
             </p>
             <Button asChild size="lg" variant="primary">
               <Link href="/quiz/create">
