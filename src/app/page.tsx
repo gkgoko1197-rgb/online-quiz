@@ -8,7 +8,7 @@ import placeholderImages from "@/lib/placeholder-images.json";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from "@/components/ui/carousel";
 import { Categories } from "@/components/categories";
-import { Faq } from "@/components/faq";
+import { Faq } from "./faq/page";
 
 const popularTopics = placeholderImages.placeholderImages.slice(0, 5);
 const heroImage = placeholderImages.creepyAnimeGirl;
@@ -280,19 +280,70 @@ export default function Home() {
               We are building a 100-year company with a mission to DELIGHT customers. People think we're crazy to offer phone, chat, and email support. We still do it. When it comes to awesome support & building delightful software, we go the distance - try it, and you will love it.
             </p>
           </div>
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-            {happyPeopleImages.map((img, index) => (
-              <div key={img.id} className={`rounded-lg overflow-hidden ${index === 0 || index === 4 ? 'col-span-1 md:row-span-2' : ''}`}>
+          <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-4">
+            <div className="relative rounded-lg overflow-hidden md:col-span-2 lg:col-span-2 lg:row-span-2">
                 <Image
-                  src={img.imageUrl}
-                  alt={img.description}
-                  width={img.width}
-                  height={img.height}
-                  className="w-full h-full object-cover"
-                  data-ai-hint={img.imageHint}
+                    src={happyPeopleImages[0].imageUrl}
+                    alt={happyPeopleImages[0].description}
+                    fill
+                    className="object-cover"
+                    data-ai-hint={happyPeopleImages[0].imageHint}
                 />
-              </div>
-            ))}
+            </div>
+            <div className="relative rounded-lg overflow-hidden md:col-span-2 lg:col-span-2">
+                 <Image
+                    src={happyPeopleImages[1].imageUrl}
+                    alt={happyPeopleImages[1].description}
+                    fill
+                    className="object-cover"
+                    data-ai-hint={happyPeopleImages[1].imageHint}
+                />
+            </div>
+            <div className="relative rounded-lg overflow-hidden h-40 md:h-auto">
+                 <Image
+                    src={happyPeopleImages[2].imageUrl}
+                    alt={happyPeopleImages[2].description}
+                    fill
+                    className="object-cover"
+                    data-ai-hint={happyPeopleImages[2].imageHint}
+                />
+            </div>
+            <div className="relative rounded-lg overflow-hidden h-40 md:h-auto">
+                <Image
+                    src={happyPeopleImages[3].imageUrl}
+                    alt={happyPeopleImages[3].description}
+                    fill
+                    className="object-cover"
+                    data-ai-hint={happyPeopleImages[3].imageHint}
+                />
+            </div>
+            <div className="relative rounded-lg overflow-hidden md:col-span-2 lg:col-span-3">
+                <Image
+                    src={happyPeopleImages[4].imageUrl}
+                    alt={happyPeopleImages[4].description}
+                    fill
+                    className="object-cover"
+                    data-ai-hint={happyPeopleImages[4].imageHint}
+                />
+            </div>
+            <div className="relative rounded-lg overflow-hidden">
+                <Image
+                    src={happyPeopleImages[5].imageUrl}
+                    alt={happyPeopleImages[5].description}
+                    fill
+                    className="object-cover"
+                    data-ai-hint={happyPeopleImages[5].imageHint}
+                />
+            </div>
+            <div className="relative rounded-lg overflow-hidden">
+                 <Image
+                    src={happyPeopleImages[6].imageUrl}
+                    alt={happyPeopleImages[6].description}
+                    fill
+                    className="object-cover"
+                    data-ai-hint={happyPeopleImages[6].imageHint}
+                />
+            </div>
           </div>
         </div>
       </section>

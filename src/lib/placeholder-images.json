@@ -39,58 +39,58 @@
     {
       "id": "happy-person-1",
       "description": "A smiling woman with a laptop",
-      "imageUrl": "https://picsum.photos/seed/person1/400/600",
+      "imageUrl": "https://picsum.photos/seed/person1/600/600",
       "imageHint": "smiling person laptop",
-      "width": 400,
+      "width": 600,
       "height": 600
     },
     {
       "id": "happy-person-2",
       "description": "A smiling man at a table with a laptop",
-      "imageUrl": "https://picsum.photos/seed/person2/400/400",
+      "imageUrl": "https://picsum.photos/seed/person2/600/400",
       "imageHint": "smiling man laptop",
-      "width": 400,
+      "width": 600,
       "height": 400
     },
     {
       "id": "happy-person-3",
       "description": "A smiling woman holding a coffee cup",
-      "imageUrl": "https://picsum.photos/seed/person3/400/400",
+      "imageUrl": "https://picsum.photos/seed/person3/300/400",
       "imageHint": "smiling woman coffee",
-      "width": 400,
+      "width": 300,
       "height": 400
     },
     {
       "id": "happy-person-4",
       "description": "A smiling woman with headphones",
-      "imageUrl": "https://picsum.photos/seed/person4/400/400",
+      "imageUrl": "https://picsum.photos/seed/person4/300/400",
       "imageHint": "smiling woman headphones",
-      "width": 400,
+      "width": 300,
       "height": 400
     },
     {
       "id": "happy-person-5",
       "description": "A laughing woman",
-      "imageUrl": "https://picsum.photos/seed/person5/400/400",
+      "imageUrl": "https://picsum.photos/seed/person5/900/400",
       "imageHint": "laughing woman",
-      "width": 400,
+      "width": 900,
       "height": 400
     },
     {
       "id": "happy-person-6",
       "description": "A smiling man",
-      "imageUrl": "https://picsum.photos/seed/person6/400/400",
+      "imageUrl": "https://picsum.photos/seed/person6/300/400",
       "imageHint": "smiling man",
-      "width": 400,
+      "width": 300,
       "height": 400
     },
     {
       "id": "happy-person-7",
       "description": "A smiling man with glasses",
-      "imageUrl": "https://picsum.photos/seed/person7/400/600",
+      "imageUrl": "https://picsum.photos/seed/person7/300/400",
       "imageHint": "man glasses",
-      "width": 400,
-      "height": 600
+      "width": 300,
+      "height": 400
     }
   ],
   "placeholderImages": [
