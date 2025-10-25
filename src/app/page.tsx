@@ -268,90 +268,9 @@ export default function Home() {
         </div>
       </section>
 
-      <section id="customer-delight" className="py-16 md:py-24 bg-card">
-        <div className="container mx-auto px-4">
-          <div className="text-center max-w-3xl mx-auto mb-12">
-            <h2 className="text-3xl md:text-4xl font-bold font-headline mb-4">
-              We Believe Software Should Make You <span className="text-yellow-400">Happy</span>
-            </h2>
-            <h3 className="text-xl md:text-2xl text-muted-foreground mb-4">
-              We are building a 100-year company with awesome human support
-            </h3>
-            <p className="text-muted-foreground">
-              We are building a 100-year company with a mission to DELIGHT customers. People think we're crazy to offer phone, chat, and email support. We still do it. When it comes to awesome support & building delightful software, we go the distance - try it, and you will love it.
-            </p>
-          </div>
-          <div className="grid grid-cols-2 md:grid-cols-4 justify-center gap-4">
-            {happyPeopleImages.map((image) => (
-              <div key={image.id} className="relative rounded-lg overflow-hidden aspect-square">
-                <Image
-                  src={image.imageUrl}
-                  alt={image.description}
-                  width={image.width}
-                  height={image.height}
-                  className="object-cover w-full h-full"
-                  data-ai-hint={image.imageHint}
-                />
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
       <section id="faq" className="py-16 md:py-24 bg-background">
         <div className="container mx-auto px-4">
           <Faq />
-        </div>
-      </section>
-
-      <section id="popular-topics" className="py-16 md:py-24 bg-background">
-        <div className="container mx-auto px-4">
-          <h2 className="text-3xl font-bold text-center mb-12 font-headline">Popular Topics</h2>
-          <Carousel
-            opts={{
-              align: "start",
-              loop: true,
-            }}
-            className="w-full"
-          >
-            <CarouselContent>
-              {popularTopics.map((topic) => (
-                <CarouselItem key={topic.id} className="md:basis-1/3 lg:basis-1/5">
-                   <Link href={`/quiz/create?topic=${topic.id}`}>
-                    <Card className="h-full transform transition-transform hover:-translate-y-2">
-                        <CardContent className="p-4 flex flex-col items-center justify-center text-center h-48">
-                            <div className="mb-4">
-                                <Image
-                                    src={topic.imageUrl}
-                                    alt={topic.description}
-                                    width={80}
-                                    height={80}
-                                    className="object-contain"
-                                    data-ai-hint={topic.imageHint}
-                                />
-                            </div>
-                            <p className="font-semibold text-lg capitalize">{topic.id.replace(/-/g, ' ')}</p>
-                        </CardContent>
-                    </Card>
-                  </Link>
-                </CarouselItem>
-              ))}
-            </CarouselContent>
-            <CarouselPrevious />
-            <CarouselNext />
-          </Carousel>
-          <div className="text-center mt-12 flex justify-center items-center gap-4">
-            <Button asChild>
-                <Link href="/quiz/create">
-                    Get Started Free
-                </Link>
-            </Button>
-            <Button asChild variant="link">
-                <Link href="/solutions">
-                    View All Solutions <ArrowRight className="ml-2 h-4 w-4" />
-                </Link>
-            </Button>
-          </div>
         </div>
       </section>
 
@@ -420,59 +339,6 @@ export default function Home() {
         </div>
       </section>
 
-      <section id="testimonials" className="py-16 md:py-24 bg-background">
-        <div className="container mx-auto px-4">
-          <h2 className="text-3xl font-bold text-center mb-12 font-headline">What Our Users Say</h2>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            <Card>
-              <CardContent className="p-6">
-                <p className="text-muted-foreground mb-4">"QuizMe has transformed the way I study. The adaptive quizzes keep me on my toes!"</p>
-                <div className="flex items-center gap-4">
-                  <Avatar className="h-10 w-10">
-                    <AvatarImage src="https://picsum.photos/seed/user1/40/40" alt="User 1" />
-                    <AvatarFallback>U1</AvatarFallback>
-                  </Avatar>
-                  <div>
-                    <p className="font-semibold">Sarah J.</p>
-                    <p className="text-sm text-muted-foreground">Student</p>
-                  </div>
-                </div>
-              </CardContent>
-            </Card>
-            <Card>
-              <CardContent className="p-6">
-                <p className="text-muted-foreground mb-4">"An amazing tool for lifelong learners. I've learned so much on so many different topics."</p>
-                <div className="flex items-center gap-4">
-                  <Avatar className="h-10 w-10">
-                    <AvatarImage src="https://picsum.photos/seed/user2/40/40" alt="User 2" />
-                    <AvatarFallback>U2</AvatarFallback>
-                  </Avatar>
-                  <div>
-                    <p className="font-semibold">Mike T.</p>
-                    <p className="text-sm text-muted-foreground">Teacher</p>
-                  </div>
-                </div>
-              </CardContent>
-            </Card>
-            <Card>
-              <CardContent className="p-6">
-                <p className="text-muted-foreground mb-4">"I use it to create fun quizzes for my family and friends. It's a huge hit!"</p>
-                <div className="flex items-center gap-4">
-                  <Avatar className="h-10 w-10">
-                    <AvatarImage src="https://picsum.photos/seed/user3/40/40" alt="User 3" />
-                    <AvatarFallback>U3</AvatarFallback>
-                  </Avatar>
-                  <div>
-                    <p className="font-semibold">Chloe L.</p>
-                    <p className="text-sm text-muted-foreground">Quiz Enthusiast</p>
-                  </div>
-                </div>
-              </CardContent>
-            </Card>
-          </div>
-        </div>
-      </section>
-
       <section className="py-16 md:py-24 bg-primary text-primary-foreground">
         <div className="container mx-auto px-4 text-center">
           <h2 className="text-3xl font-bold mb-4 font-headline">Ready to Test Your Knowledge?</h2>
@@ -488,8 +354,3 @@ export default function Home() {
     </div>
   );
 }
-
-    
-    
-
-    
