@@ -12,36 +12,29 @@ const popularTopics = placeholderImages.placeholderImages.slice(0, 3);
 export default function Home() {
   return (
     <div className="flex flex-col min-h-screen">
-      <section className="w-full py-12 md:py-24 lg:py-32">
-        <div className="container px-4 md:px-6">
-          <div className="grid gap-6 lg:grid-cols-2 lg:gap-12 xl:grid-cols-2 items-center">
-            <div className="flex flex-col justify-center space-y-4">
-              <h1 className="text-4xl md:text-6xl font-bold tracking-tighter mb-4 font-headline">
-                USE YOUR SUPER POWER
-              </h1>
-              <p className="text-lg md:text-xl text-muted-foreground mb-8 max-w-2xl">
-                Sharpen your mind — it’s quiz time!
-              </p>
-              <div className="flex gap-4">
-                <Button asChild size="lg" variant="secondary" className="bg-yellow-400 hover:bg-yellow-500 text-black">
-                  <Link href="/quiz/create">
-                    Start Now <ArrowRight className="ml-2 h-5 w-5" />
-                  </Link>
-                </Button>
-              </div>
-            </div>
-            <div className="flex items-start justify-end h-full w-full">
-               <div className="w-[300px] h-[450px] overflow-hidden rounded-2xl">
-                <iframe 
-                  src="https://assets.pinterest.com/ext/embed.html?id=186195765840000671" 
-                  height="510" 
-                  width="300" 
-                  frameBorder="0" 
-                  scrolling="no"
-                  className="w-full"
-                  style={{transform: 'translateY(-20px)'}}
-                ></iframe>
-              </div>
+      <section className="relative w-full h-[60vh] md:h-[70vh] lg:h-[80vh] overflow-hidden">
+        <iframe 
+          src="https://assets.pinterest.com/ext/embed.html?id=186195765840000671" 
+          frameBorder="0" 
+          scrolling="no"
+          className="absolute top-0 left-0 w-full h-full object-cover"
+          style={{ transform: 'scale(1.5)' }}
+        ></iframe>
+        <div className="absolute inset-0 bg-black/50" />
+        <div className="relative container mx-auto px-4 h-full flex flex-col justify-center text-left">
+          <div className="max-w-2xl">
+            <h1 className="text-4xl md:text-6xl font-bold tracking-tighter mb-4 font-headline text-white">
+              USE YOUR SUPER POWER
+            </h1>
+            <p className="text-lg md:text-xl text-slate-200 mb-8">
+              Sharpen your mind — it’s quiz time!
+            </p>
+            <div className="flex gap-4">
+              <Button asChild size="lg" variant="secondary" className="bg-yellow-400 hover:bg-yellow-500 text-black">
+                <Link href="/quiz/create">
+                  Start Now <ArrowRight className="ml-2 h-5 w-5" />
+                </Link>
+              </Button>
             </div>
           </div>
         </div>
