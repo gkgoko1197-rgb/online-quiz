@@ -29,17 +29,6 @@ export default function Home() {
                 </Button>
               </div>
             </div>
-            <div className="hidden lg:block flex-shrink-0 ml-8">
-              <div className="w-[450px] h-full overflow-hidden relative">
-                  <iframe 
-                      src="https://assets.pinterest.com/ext/embed.html?id=186195765840000671" 
-                      frameBorder="0" 
-                      scrolling="no"
-                      className="absolute top-[-20px] left-0 w-[600px] h-[1167px]"
-                      style={{ transform: 'scale(0.75)', transformOrigin: 'top left' }}
-                  ></iframe>
-              </div>
-            </div>
         </div>
       </section>
 
