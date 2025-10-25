@@ -285,8 +285,9 @@ export default function Home() {
                 <Image
                     src={happyPeopleImages[0].imageUrl}
                     alt={happyPeopleImages[0].description}
-                    fill
-                    className="object-cover"
+                    width={happyPeopleImages[0].width}
+                    height={happyPeopleImages[0].height}
+                    className="object-cover w-full h-full"
                     data-ai-hint={happyPeopleImages[0].imageHint}
                 />
             </div>
@@ -294,26 +295,29 @@ export default function Home() {
                  <Image
                     src={happyPeopleImages[1].imageUrl}
                     alt={happyPeopleImages[1].description}
-                    fill
-                    className="object-cover"
+                    width={happyPeopleImages[1].width}
+                    height={happyPeopleImages[1].height}
+                    className="object-cover w-full h-full"
                     data-ai-hint={happyPeopleImages[1].imageHint}
                 />
             </div>
-            <div className="relative rounded-lg overflow-hidden h-40 md:h-auto">
+            <div className="relative rounded-lg overflow-hidden">
                  <Image
                     src={happyPeopleImages[2].imageUrl}
                     alt={happyPeopleImages[2].description}
-                    fill
-                    className="object-cover"
+                    width={happyPeopleImages[2].width}
+                    height={happyPeopleImages[2].height}
+                    className="object-cover w-full h-full"
                     data-ai-hint={happyPeopleImages[2].imageHint}
                 />
             </div>
-            <div className="relative rounded-lg overflow-hidden h-40 md:h-auto">
+            <div className="relative rounded-lg overflow-hidden">
                 <Image
                     src={happyPeopleImages[3].imageUrl}
                     alt={happyPeopleImages[3].description}
-                    fill
-                    className="object-cover"
+                    width={happyPeopleImages[3].width}
+                    height={happyPeopleImages[3].height}
+                    className="object-cover w-full h-full"
                     data-ai-hint={happyPeopleImages[3].imageHint}
                 />
             </div>
@@ -321,8 +325,9 @@ export default function Home() {
                 <Image
                     src={happyPeopleImages[4].imageUrl}
                     alt={happyPeopleImages[4].description}
-                    fill
-                    className="object-cover"
+                    width={happyPeopleImages[4].width}
+                    height={happyPeopleImages[4].height}
+                    className="object-cover w-full h-full"
                     data-ai-hint={happyPeopleImages[4].imageHint}
                 />
             </div>
@@ -330,8 +335,9 @@ export default function Home() {
                 <Image
                     src={happyPeopleImages[5].imageUrl}
                     alt={happyPeopleImages[5].description}
-                    fill
-                    className="object-cover"
+                    width={happyPeopleImages[5].width}
+                    height={happyPeopleImages[5].height}
+                    className="object-cover w-full h-full"
                     data-ai-hint={happyPeopleImages[5].imageHint}
                 />
             </div>
@@ -339,8 +345,9 @@ export default function Home() {
                  <Image
                     src={happyPeopleImages[6].imageUrl}
                     alt={happyPeopleImages[6].description}
-                    fill
-                    className="object-cover"
+                    width={happyPeopleImages[6].width}
+                    height={happyPeopleImages[6].height}
+                    className="object-cover w-full h-full"
                     data-ai-hint={happyPeopleImages[6].imageHint}
                 />
             </div>
@@ -538,3 +545,5 @@ export default function Home() {
     </div>
   );
 }
+
+    
