@@ -31,8 +31,15 @@ export default function Home() {
               </div>
             </div>
             <div className="flex items-center justify-center h-[500px] w-full overflow-hidden">
-              <div className="h-[600px] w-[340px] overflow-hidden relative">
-                 <iframe src="https://assets.pinterest.com/ext/embed.html?id=186195765840000671" height="600" width="340" frameBorder="0" scrolling="no" className="absolute top-0 left-0"></iframe>
+              <div className="h-[600px] w-[340px] overflow-hidden relative rounded-2xl">
+                 <video 
+                  src="https://videos.pexels.com/video-files/3843431/3843431-hd_720_1366_25fps.mp4" 
+                  autoPlay 
+                  loop 
+                  muted
+                  playsInline
+                  className="absolute top-0 left-0 w-full h-full object-cover"
+                 />
               </div>
             </div>
           </div>
