@@ -3,7 +3,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle, CardFooter } from "@/components/ui/card";
-import { ArrowRight, Check, CheckCircle, Lightbulb, Users, Zap } from "lucide-react";
+import { ArrowRight, Check, CheckCircle, Lightbulb, Users, Zap, Palette, Cog, ShieldCheck, MonitorSmartphone, Presentation, Puzzle, Award, Languages, BarChart } from "lucide-react";
 import placeholderImages from "@/lib/placeholder-images.json";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from "@/components/ui/carousel";
@@ -142,6 +142,126 @@ export default function Home() {
       <section id="job-categories" className="py-16 md:py-24 bg-background">
         <div className="container mx-auto px-4">
           <Categories />
+        </div>
+      </section>
+
+      <section id="all-in-one-features" className="py-16 md:py-24 bg-background">
+        <div className="container mx-auto px-4">
+            <h2 className="text-3xl font-bold text-center mb-4 font-headline">Everything You Need to Create Online Quizzes,</h2>
+            <p className="text-3xl font-bold text-center mb-12 text-primary">Exams & Assessments</p>
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <Card className="text-center">
+                    <CardHeader>
+                        <div className="mx-auto bg-primary/20 text-primary p-3 rounded-lg w-fit">
+                            <Palette className="h-8 w-8" />
+                        </div>
+                        <CardTitle className="text-xl pt-2">Branding & Themes</CardTitle>
+                    </CardHeader>
+                    <CardContent>
+                        <p className="text-muted-foreground">Personalize your quizzes by adding a beautiful custom theme featuring your brand's logo & colors.</p>
+                    </CardContent>
+                </Card>
+                <Card className="text-center">
+                    <CardHeader>
+                        <div className="mx-auto bg-primary/20 text-primary p-3 rounded-lg w-fit">
+                            <Cog className="h-8 w-8" />
+                        </div>
+                        <CardTitle className="text-xl pt-2">Automate Scoring & Grading</CardTitle>
+                    </CardHeader>
+                    <CardContent>
+                        <p className="text-muted-foreground">Get instant results for every quiz taker by pre-scoring your quiz questions.</p>
+                    </CardContent>
+                </Card>
+                <Card className="text-center">
+                    <CardHeader>
+                        <div className="mx-auto bg-primary/20 text-primary p-3 rounded-lg w-fit">
+                            <ShieldCheck className="h-8 w-8" />
+                        </div>
+                        <CardTitle className="text-xl pt-2">Secure Exams & Cheating Prevention</CardTitle>
+                    </CardHeader>
+                    <CardContent>
+                        <p className="text-muted-foreground">Create secure exams with single sign-on and anti-cheating settings, such as proctoring, shuffling & more.</p>
+                    </CardContent>
+                </Card>
+                <Card className="text-center">
+                    <CardHeader>
+                        <div className="mx-auto bg-primary/20 text-primary p-3 rounded-lg w-fit">
+                            <MonitorSmartphone className="h-8 w-8" />
+                        </div>
+                        <CardTitle className="text-xl pt-2">Mobile & Desktop</CardTitle>
+                    </CardHeader>
+                    <CardContent>
+                        <p className="text-muted-foreground">ProProfs quizzes work great on any device, including computers, tablets, and smartphones.</p>
+                    </CardContent>
+                </Card>
+                <Card className="text-center">
+                    <CardHeader>
+                        <div className="mx-auto bg-primary/20 text-primary p-3 rounded-lg w-fit">
+                            <Presentation className="h-8 w-8" />
+                        </div>
+                        <CardTitle className="text-xl pt-2">LMS, Instructors & Classrooms</CardTitle>
+                    </CardHeader>
+                    <CardContent>
+                        <p className="text-muted-foreground">Learning Management System complete with multiple instructors, online classroom & learner groups & management.</p>
+                    </CardContent>
+                </Card>
+                <Card className="text-center">
+                    <CardHeader>
+                        <div className="mx-auto bg-primary/20 text-primary p-3 rounded-lg w-fit">
+                            <Puzzle className="h-8 w-8" />
+                        </div>
+                        <CardTitle className="text-xl pt-2">Integrations & API</CardTitle>
+                    </CardHeader>
+                    <CardContent>
+                        <p className="text-muted-foreground">Integrate with your favorite marketing tools, such as Mailchimp, Salesforce, and more.</p>
+                    </CardContent>
+                </Card>
+                 <Card className="text-center">
+                    <CardHeader>
+                        <div className="mx-auto bg-primary/20 text-primary p-3 rounded-lg w-fit">
+                            <Award className="h-8 w-8" />
+                        </div>
+                        <CardTitle className="text-xl pt-2">Automated Certification</CardTitle>
+                    </CardHeader>
+                    <CardContent>
+                        <p className="text-muted-foreground">Automatically award custom certificates featuring your logo and signature based on the score achieved.</p>
+                    </CardContent>
+                </Card>
+                <Card className="text-center">
+                    <CardHeader>
+                        <div className="mx-auto bg-primary/20 text-primary p-3 rounded-lg w-fit">
+                            <Languages className="h-8 w-8" />
+                        </div>
+                        <CardTitle className="text-xl pt-2">English, Spanish & 70+ Languages</CardTitle>
+                    </CardHeader>
+                    <CardContent>
+                        <p className="textmuted-foreground">Train and assess your globally distributed teams in 70+ interface languages.</p>
+                    </CardContent>
+                </Card>
+                <Card className="text-center">
+                    <CardHeader>
+                        <div className="mx-auto bg-primary/20 text-primary p-3 rounded-lg w-fit">
+                            <BarChart className="h-8 w-8" />
+                        </div>
+                        <CardTitle className="text-xl pt-2">Reports & Analytics</CardTitle>
+                    </CardHeader>
+                    <CardContent>
+                        <p className="text-muted-foreground">Get in-depth AI reports and insightful statistics on question difficulty, learner behavior, etc.</p>
+                    </CardContent>
+                </Card>
+            </div>
+            <div className="text-center mt-12 flex justify-center items-center gap-4">
+                <Button asChild>
+                    <Link href="/quiz/create">
+                        Get Started Free
+                    </Link>
+                </Button>
+                <Button asChild variant="link">
+                    <Link href="/features">
+                        View All Features <ArrowRight className="ml-2 h-4 w-4" />
+                    </Link>
+                </Button>
+            </div>
         </div>
       </section>
 
