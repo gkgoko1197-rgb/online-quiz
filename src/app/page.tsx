@@ -301,10 +301,10 @@ export default function Home() {
 
       <Footer />
 
-      <section className="py-16 md:py-24 bg-primary text-primary-foreground">
+      <section className="py-16 md:py-24 bg-black text-white">
         <div className="container mx-auto px-4 text-center">
           <h2 className="text-3xl font-bold mb-4 font-headline">Ready to Test Your Knowledge?</h2>
-          <p className="text-lg mb-8">Create your first quiz and start your learning adventure today.</p>
+          <p className="text-lg mb-8 opacity-80">Create your first quiz and start your learning adventure today.</p>
           <Button asChild size="lg" variant="secondary" className="bg-yellow-400 hover:bg-yellow-500 text-black">
             <Link href="/quiz/create">
               Get Started for Free
