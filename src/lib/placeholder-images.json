@@ -13,15 +13,15 @@
   },
   "glitchyAlienFigure": {
     "id": "glitchyAlienFigure",
-    "description": "A stylized, abstract drawing of an alien-like figure with glowing eyes and a 'shushing' gesture, with a glitchy, chromatic aberration effect.",
-    "imageUrl": "https://storage.googleapis.com/aai-web-samples/projects/12256c70-2292-4f10-9175-274819a5b51a.jpeg",
-    "imageHint": "glitch alien"
+    "description": "A dark forest path at night.",
+    "imageUrl": "https://images.unsplash.com/photo-1504903271097-d7e7c7f5f7ad?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8ZGFya3xlbnwwfHx8fDE3NjE0MjE4OTN8MA&ixlib=rb-4.1.0&q=80&w=1080",
+    "imageHint": "dark forest"
   },
   "creepyAnimeGirl": {
     "id": "creepyAnimeGirl",
-    "description": "A creepy anime girl with red eyes in the dark.",
-    "imageUrl": "https://picsum.photos/seed/creepyAnimeGirl/236/490",
-    "imageHint": "anime girl"
+    "description": "A dark forest path at night.",
+    "imageUrl": "https://images.unsplash.com/photo-1504903271097-d7e7c7f5f7ad?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8ZGFya3xlbnwwfHx8fDE3NjE0MjE4OTN8MA&ixlib=rb-4.1.0&q=80&w=1080",
+    "imageHint": "dark forest"
   },
   "placeholderImages": [
     {
@@ -33,31 +33,31 @@
     {
       "id": "history",
       "description": "Ancient ruins of a forgotten civilization",
-      "imageUrl": "https://images.unsplash.com/photo-1717518213995-455025e3b0bf?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxhbmNpZW50JTIwcnVpbnN8ZW58MHx8fHwxNzYxMzEwNjQyfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1717518213995-455025e3b0bf?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxhbmNpZW50JTIwcnVpbnN8ZW58MHx8fHwxNzYxMzEwNjQyfDA&ixlibrb-4.1.0&q=80&w=1080",
       "imageHint": "ancient ruins"
     },
     {
       "id": "science",
       "description": "A scientist looking through a microscope in a lab",
-      "imageUrl": "https://images.unsplash.com/photo-1738778151585-36b19054059a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxsYWJvcmF0b3J5JTIwbWljcm9zY29wZXxlbnwwfHx8fDE3NjEzNzAyMDB8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1738778151585-36b19054059a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxsYWJvcmF0b3J5JTIwbWljcm9zY29wZXxlbnwwfHx8fDE3NjEzNzAyMDB8MA&ixlibrb-4.1.0&q=80&w=1080",
       "imageHint": "laboratory microscope"
     },
     {
       "id": "geography",
       "description": "A world map with pins on various locations",
-      "imageUrl": "https://images.unsplash.com/photo-1650526087824-163941841b52?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHx3b3JsZCUyMG1hcHxlbnwwfHx8fDE3NjEzNDQzNzZ8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1650526087824-163941841b52?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHx3b3JsZCUyMG1hcHxlbnwwfHx8fDE3NjEzNDQzNzZ8MA&ixlibrb-4.1.0&q=80&w=1080",
       "imageHint": "world map"
     },
     {
       "id": "literature",
       "description": "A stack of old books in a library",
-      "imageUrl": "https://images.unsplash.com/photo-1576414160011-98dfab3aa889?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxvbGQlMjBib29rc3xlbnwwfHx8fDE3NjEzNjM5Nzl8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1576414160011-98dfab3aa889?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxvbGQlMjBib29rc3xlbnwwfHx8fDE3NjEzNjM5Nzl8MA&ixlibrb-4.1.0&q=80&w=1080",
       "imageHint": "old books"
     },
     {
       "id": "movies",
       "description": "A vintage film camera",
-      "imageUrl": "https://images.unsplash.com/photo-1571842226003-838de89d59f6?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxmaWxtJTIwY2FtZXJhfGVufDB8fHx8MTc2MTMxODk0Nnww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1571842226003-838de89d59f6?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxmaWxtJTIwY2FtZXJhfGVufDB8fHx8MTc2MTMxODk0Nnww&ixlibrb-4.1.0&q=80&w=1080",
       "imageHint": "film camera"
     }
   ]
