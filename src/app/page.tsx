@@ -31,8 +31,8 @@ export default function Home() {
                 </Button>
               </div>
             </div>
-            <div className="hidden md:flex justify-center pt-[100px]">
-              <iframe src="https://assets.pinterest.com/ext/embed.html?id=226587424997982200" height="510" width="236" frameBorder="0" scrolling="no" ></iframe>
+            <div className="hidden md:flex justify-center pt-[100px]" style={{ maskImage: 'radial-gradient(circle, black 60%, transparent 100%)', WebkitMaskImage: 'radial-gradient(circle, black 60%, transparent 100%)' }}>
+              <iframe src="https://assets.pinterest.com/ext/embed.html?id=226587424997982200" height="500" width="236" frameBorder="0" scrolling="no" ></iframe>
             </div>
           </div>
         </div>
