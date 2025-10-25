@@ -50,8 +50,8 @@ export default function Home() {
       <section id="quiz-types" className="py-16 md:py-24 bg-background">
         <div className="container mx-auto px-4">
           <h2 className="text-3xl font-bold text-center mb-12 font-headline">What Types of Quizzes Can You Create?</h2>
-          <div className="grid md:grid-cols-2 gap-12 items-center">
-            <div className="p-8 rounded-lg" style={{ maskImage: 'radial-gradient(circle, black 80%, transparent 100%)', WebkitMaskImage: 'radial-gradient(circle, black 80%, transparent 100%)' }}>
+          <div className="grid md:grid-cols-5 gap-12 items-center">
+            <div className="md:col-span-2 p-8 rounded-lg" style={{ maskImage: 'radial-gradient(circle, black 80%, transparent 100%)', WebkitMaskImage: 'radial-gradient(circle, black 80%, transparent 100%)' }}>
               <Image 
                 src={scoredQuizImage.imageUrl}
                 alt={scoredQuizImage.description}
@@ -61,7 +61,7 @@ export default function Home() {
                 data-ai-hint={scoredQuizImage.imageHint}
               />
             </div>
-            <div>
+            <div className="md:col-span-3">
               <h3 className="text-2xl font-semibold mb-2">Create a Scored Quiz</h3>
               <p className="text-lg text-muted-foreground mb-4">Test skills & track learning progress</p>
               <p className="text-muted-foreground mb-6">
