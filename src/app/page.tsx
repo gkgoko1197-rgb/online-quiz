@@ -24,7 +24,7 @@ export default function Home() {
     <div className="flex flex-col min-h-screen">
       <section className="relative w-full overflow-hidden bg-background">
         <div className="container mx-auto px-4 h-[50vh] flex items-center">
-          <div className="grid md:grid-cols-2 gap-8 items-center" style={{ marginTop: "0%" }}>
+          <div className="grid md:grid-cols-2 gap-8 items-center" style={{ marginTop: "0%", paddingBottom: "200px" }}>
             <div className="flex-1 max-w-2xl">
               <h1 className="text-4xl md:text-6xl font-bold tracking-tighter mb-4 font-headline text-white">
                 USE YOUR SUPER POWER
