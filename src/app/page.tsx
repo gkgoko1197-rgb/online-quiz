@@ -34,16 +34,19 @@ export default function Home() {
               </div>
             </div>
             <div className="hidden md:flex justify-center items-center pt-[100px] relative">
-               <div className="relative" style={{ maskImage: 'radial-gradient(circle, black 60%, transparent 100%)', WebkitMaskImage: 'radial-gradient(circle, black 60%, transparent 100%)' }}>
-                  <Image
-                    src={heroImage.imageUrl}
-                    alt={heroImage.description}
-                    width={600}
-                    height={588}
-                    className="object-cover"
-                    data-ai-hint={heroImage.imageHint}
-                  />
-                </div>
+              <div className="relative w-[600px] h-[588px]">
+                <div className="absolute inset-0 bg-white opacity-10 transform rotate-12 rounded-lg"></div>
+                <div className="relative" style={{ maskImage: 'radial-gradient(circle, black 60%, transparent 100%)', WebkitMaskImage: 'radial-gradient(circle, black 60%, transparent 100%)' }}>
+                    <Image
+                      src={heroImage.imageUrl}
+                      alt={heroImage.description}
+                      width={600}
+                      height={588}
+                      className="object-cover"
+                      data-ai-hint={heroImage.imageHint}
+                    />
+                  </div>
+              </div>
             </div>
           </div>
         </div>
@@ -226,5 +229,7 @@ export default function Home() {
     </div>
   );
 }
+
+    
 
     
