@@ -1,3 +1,4 @@
+
 import Link from "next/link";
 import Image from "next/image";
 import { Button } from "@/components/ui/button";
@@ -22,9 +23,9 @@ export default function Home() {
         />
         <div className="absolute inset-0 bg-black/50 z-10" />
         <div className="container mx-auto px-4 relative z-20">
-          <div className="max-w-3xl">
+          <div className="max-w-3xl text-left">
             <h1 className="text-4xl md:text-6xl font-bold tracking-tighter mb-4 font-headline text-white">
-              What's Your Marketing Superpower?
+              USE YOUR SUPER POWER
             </h1>
             <p className="text-lg md:text-xl text-slate-200 mb-8">
               Discover Your Marketing Strengths and Maximize Your Business Growth
