@@ -12,31 +12,34 @@ const popularTopics = placeholderImages.placeholderImages.slice(0, 3);
 export default function Home() {
   return (
     <div className="flex flex-col min-h-screen">
-      <section className="relative w-full h-[60vh] md:h-[70vh] lg:h-[80vh] overflow-hidden">
-        <iframe 
-          src="https://assets.pinterest.com/ext/embed.html?id=186195765840000671" 
-          frameBorder="0" 
-          scrolling="no"
-          className="absolute top-0 left-0 w-full h-full object-cover"
-          style={{ transform: 'scale(1.5)' }}
-        ></iframe>
-        <div className="absolute inset-0 bg-black/50" />
-        <div className="relative container mx-auto px-4 h-full flex flex-col justify-center text-left">
-          <div className="max-w-2xl">
-            <h1 className="text-4xl md:text-6xl font-bold tracking-tighter mb-4 font-headline text-white">
-              USE YOUR SUPER POWER
-            </h1>
-            <p className="text-lg md:text-xl text-slate-200 mb-8">
-              Sharpen your mind — it’s quiz time!
-            </p>
-            <div className="flex gap-4">
-              <Button asChild size="lg" variant="secondary" className="bg-yellow-400 hover:bg-yellow-500 text-black">
-                <Link href="/quiz/create">
-                  Start Now <ArrowRight className="ml-2 h-5 w-5" />
-                </Link>
-              </Button>
+      <section className="relative w-full overflow-hidden bg-background">
+        <div className="container mx-auto px-4 h-[60vh] md:h-[70vh] lg:h-[80vh] flex items-center">
+            <div className="flex-1 max-w-2xl">
+              <h1 className="text-4xl md:text-6xl font-bold tracking-tighter mb-4 font-headline text-white">
+                USE YOUR SUPER POWER
+              </h1>
+              <p className="text-lg md:text-xl text-slate-200 mb-8">
+                Sharpen your mind — it’s quiz time!
+              </p>
+              <div className="flex gap-4">
+                <Button asChild size="lg" variant="secondary" className="bg-yellow-400 hover:bg-yellow-500 text-black">
+                  <Link href="/quiz/create">
+                    Start Now <ArrowRight className="ml-2 h-5 w-5" />
+                  </Link>
+                </Button>
+              </div>
             </div>
-          </div>
+            <div className="hidden lg:block flex-shrink-0 ml-8">
+              <div className="w-[450px] h-full overflow-hidden relative">
+                  <iframe 
+                      src="https://assets.pinterest.com/ext/embed.html?id=186195765840000671" 
+                      frameBorder="0" 
+                      scrolling="no"
+                      className="absolute top-[-20px] left-0 w-[600px] h-[1167px]"
+                      style={{ transform: 'scale(0.75)', transformOrigin: 'top left' }}
+                  ></iframe>
+              </div>
+            </div>
         </div>
       </section>
 
