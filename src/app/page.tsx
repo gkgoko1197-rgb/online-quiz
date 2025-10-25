@@ -8,6 +8,7 @@ import placeholderImages from "@/lib/placeholder-images.json";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 
 const popularTopics = placeholderImages.placeholderImages.slice(0, 3);
+const heroImage = placeholderImages.glitchAlien;
 
 export default function Home() {
   return (
@@ -31,7 +32,14 @@ export default function Home() {
               </div>
             </div>
             <div className="hidden md:flex justify-center pt-[100px]">
-              <iframe src="https://assets.pinterest.com/ext/embed.html?id=109986415894504362" height="517" width="236" frameBorder="0" scrolling="no" ></iframe>
+              <Image 
+                src={heroImage.imageUrl}
+                alt={heroImage.description}
+                width={236}
+                height={517}
+                className="rounded-lg object-cover"
+                data-ai-hint={heroImage.imageHint}
+              />
             </div>
           </div>
         </div>
