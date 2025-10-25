@@ -37,8 +37,8 @@ export default function Home() {
                <Image
                 src={heroImage.imageUrl}
                 alt={heroImage.description}
-                width={8000}
-                height={7840}
+                width={600}
+                height={588}
                 className="object-cover"
                 data-ai-hint={heroImage.imageHint}
               />
