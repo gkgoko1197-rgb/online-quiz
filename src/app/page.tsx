@@ -3,12 +3,14 @@ import Link from "next/link";
 import Image from "next/image";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle, CardFooter } from "@/components/ui/card";
-import { ArrowRight, CheckCircle, Lightbulb, Users, Zap } from "lucide-react";
+import { ArrowRight, Check, CheckCircle, Lightbulb, Users, Zap } from "lucide-react";
 import placeholderImages from "@/lib/placeholder-images.json";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 
 const popularTopics = placeholderImages.placeholderImages.slice(0, 3);
 const heroImage = placeholderImages.creepyAnimeGirl;
+const scoredQuizImage = placeholderImages.scoredQuiz;
+
 
 export default function Home() {
   return (
@@ -40,6 +42,50 @@ export default function Home() {
                 className="object-cover"
                 data-ai-hint={heroImage.imageHint}
               />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="quiz-types" className="py-16 md:py-24 bg-card">
+        <div className="container mx-auto px-4">
+          <h2 className="text-3xl font-bold text-center mb-12 font-headline">What Types of Quizzes Can You Create?</h2>
+          <div className="grid md:grid-cols-2 gap-12 items-center">
+            <div className="bg-white/10 p-8 rounded-lg" style={{ maskImage: 'radial-gradient(circle, black 80%, transparent 100%)', WebkitMaskImage: 'radial-gradient(circle, black 80%, transparent 100%)' }}>
+              <Image 
+                src={scoredQuizImage.imageUrl}
+                alt={scoredQuizImage.description}
+                width={600}
+                height={400}
+                className="rounded-lg object-cover"
+                data-ai-hint={scoredQuizImage.imageHint}
+              />
+            </div>
+            <div>
+              <h3 className="text-2xl font-semibold mb-2">Create a Scored Quiz</h3>
+              <p className="text-lg text-muted-foreground mb-4">Test skills & track learning progress</p>
+              <p className="text-muted-foreground mb-6">
+                Create assessments, secure exams, and practice tests with automated grading and cheating prevention. Assess knowledge, skills, understanding, retention, and learning challenges with auto-generated reports and stats.
+              </p>
+              <ul className="space-y-3 mb-8">
+                <li className="flex items-center gap-2">
+                  <Check className="h-5 w-5 text-green-500" />
+                  <span>Test knowledge, skills & cognitive ability</span>
+                </li>
+                <li className="flex items-center gap-2">
+                  <Check className="h-5 w-5 text-green-500" />
+                  <span>Create training assessments or quizzes</span>
+                </li>
+                <li className="flex items-center gap-2">
+                  <Check className="h-5 w-5 text-green-500" />
+                  <span>Streamline & empower your hiring process</span>
+                </li>
+              </ul>
+              <Button asChild>
+                <Link href="/quiz/create">
+                  Create a Scored Quiz
+                </Link>
+              </Button>
             </div>
           </div>
         </div>
