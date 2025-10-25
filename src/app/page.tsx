@@ -14,7 +14,7 @@ export default function Home() {
     <div className="flex flex-col min-h-screen">
       <section className="w-full py-12 md:py-24 lg:py-32">
         <div className="container px-4 md:px-6">
-          <div className="grid gap-6 lg:grid-cols-2 lg:gap-12 xl:grid-cols-2">
+          <div className="grid gap-6 lg:grid-cols-2 lg:gap-12 xl:grid-cols-2 items-center">
             <div className="flex flex-col justify-center space-y-4">
               <h1 className="text-4xl md:text-6xl font-bold tracking-tighter mb-4 font-headline">
                 USE YOUR SUPER POWER
@@ -30,8 +30,10 @@ export default function Home() {
                 </Button>
               </div>
             </div>
-            <div className="flex items-center justify-center">
-              <iframe src="https://assets.pinterest.com/ext/embed.html?id=186195765840000671" height="1167" width="600" frameBorder="0" scrolling="no" style={{maxWidth: '100%'}} ></iframe>
+            <div className="flex items-center justify-center h-[500px] w-full overflow-hidden">
+              <div className="h-[600px] w-[340px] overflow-hidden relative">
+                 <iframe src="https://assets.pinterest.com/ext/embed.html?id=186195765840000671" height="600" width="340" frameBorder="0" scrolling="no" className="absolute top-0 left-0"></iframe>
+              </div>
             </div>
           </div>
         </div>
