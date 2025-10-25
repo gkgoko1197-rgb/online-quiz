@@ -17,6 +17,12 @@
     "imageUrl": "https://storage.googleapis.com/aai-web-samples/projects/12256c70-2292-4f10-9175-274819a5b51a.jpeg",
     "imageHint": "glitch alien"
   },
+  "creepyAnimeGirl": {
+    "id": "creepyAnimeGirl",
+    "description": "A creepy anime girl with red eyes in the dark.",
+    "imageUrl": "https://storage.googleapis.com/aai-web-samples/projects/f9e9a25e-3da8-48b4-947a-1144d183d47c.png",
+    "imageHint": "anime girl"
+  },
   "placeholderImages": [
     {
       "id": "space",

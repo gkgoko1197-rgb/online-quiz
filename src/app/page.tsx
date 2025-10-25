@@ -8,7 +8,7 @@ import placeholderImages from "@/lib/placeholder-images.json";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 
 const popularTopics = placeholderImages.placeholderImages.slice(0, 3);
-const heroImage = placeholderImages.glitchyAlienFigure;
+const heroImage = placeholderImages.creepyAnimeGirl;
 
 export default function Home() {
   return (
@@ -32,7 +32,14 @@ export default function Home() {
               </div>
             </div>
             <div className="hidden md:flex justify-center pt-[100px]" style={{ maskImage: 'radial-gradient(circle, black 60%, transparent 100%)', WebkitMaskImage: 'radial-gradient(circle, black 60%, transparent 100%)' }}>
-              <iframe className="pointer-events-auto" src="https://assets.pinterest.com/ext/embed.html?id=226587424997982200" height="490" width="236" frameBorder="0" scrolling="no" ></iframe>
+               <Image
+                src={heroImage.imageUrl}
+                alt={heroImage.description}
+                width={236}
+                height={490}
+                className="object-cover"
+                data-ai-hint={heroImage.imageHint}
+              />
             </div>
           </div>
         </div>
