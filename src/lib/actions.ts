@@ -14,7 +14,8 @@ export async function getAdaptiveDifficulty(input: AdaptQuizDifficultyInput) {
     return result;
   } catch (error) {
     console.error("Error adapting quiz difficulty:", error);
-    return null;
+    // Re-throwing the error to be handled by the caller or a global error boundary
+    throw error;
   }
 }
 
@@ -29,6 +30,7 @@ export async function createQuiz(input: GenerateQuizFromTopicInput) {
         return quiz;
     } catch (error) {
         console.error("Error generating quiz:", error);
-        return null;
+        // Re-throwing the error to be handled by the caller or a global error boundary
+        throw error;
     }
 }
