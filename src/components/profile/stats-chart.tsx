@@ -10,12 +10,20 @@ type StatsChartProps = {
 };
 
 export function StatsChart({ data }: StatsChartProps) {
-  const chartData = useMemo(() => data.map(item => ({
-    date: new Date(item.date).toLocaleDateString('en-US', { month: 'short', day: 'numeric' }),
-    yourScore: (item.score / item.totalQuestions) * 100,
-    averageScore: (item.averageScore / item.totalQuestions) * 100,
-    topic: item.topic,
-  })).reverse(), [data]);
+  const { chartData, topicMap } = useMemo(() => {
+    const uniqueTopics = [...new Set(data.map(item => item.topic))];
+    const topicMap = new Map(uniqueTopics.map((topic, index) => [topic, (index / (uniqueTopics.length -1 || 1)) * 25 ]));
+    
+    const chartData = data.map(item => ({
+      date: new Date(item.date).toLocaleDateString('en-US', { month: 'short', day: 'numeric' }),
+      yourScore: (item.score / item.totalQuestions) * 100,
+      averageScore: (item.averageScore / item.totalQuestions) * 100,
+      topicValue: topicMap.get(item.topic) ?? 0,
+      topic: item.topic,
+    })).reverse();
+    
+    return { chartData, topicMap };
+  }, [data]);
 
   const CustomTooltip = ({ active, payload, label }: any) => {
     if (active && payload && payload.length) {
@@ -45,6 +53,10 @@ export function StatsChart({ data }: StatsChartProps) {
         <div className="w-3 h-3 rounded-full" style={{ backgroundColor: 'hsl(var(--chart-2))' }} />
         <span>Average Score</span>
       </div>
+       <div className="flex items-center gap-2">
+        <div className="w-3 h-3 rounded-full" style={{ backgroundColor: 'hsl(var(--chart-3))' }} />
+        <span>Topic</span>
+      </div>
     </div>
   );
 
@@ -66,6 +78,10 @@ export function StatsChart({ data }: StatsChartProps) {
                 <linearGradient id="colorAverageScore" x1="0" y1="0" x2="0" y2="1">
                   <stop offset="5%" stopColor="hsl(var(--chart-2))" stopOpacity={0.3}/>
                   <stop offset="95%" stopColor="hsl(var(--chart-2))" stopOpacity={0}/>
+                </linearGradient>
+                <linearGradient id="colorTopic" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="5%" stopColor="hsl(var(--chart-3))" stopOpacity={0.2}/>
+                  <stop offset="95%" stopColor="hsl(var(--chart-3))" stopOpacity={0}/>
                 </linearGradient>
               </defs>
               <XAxis 
@@ -99,6 +115,17 @@ export function StatsChart({ data }: StatsChartProps) {
                 fill="url(#colorAverageScore)" 
                 strokeWidth={2.5}
                 dot={false}
+              />
+               <Area 
+                type="step" 
+                dataKey="topicValue"
+                name="Topic"
+                stroke="hsl(var(--chart-3))" 
+                fill="url(#colorTopic)" 
+                strokeWidth={1.5}
+                dot={false}
+                yAxisId={0}
+                hide={true}
               />
             </AreaChart>
           </ResponsiveContainer>
