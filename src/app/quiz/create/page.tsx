@@ -26,14 +26,14 @@ export default function CreateQuizPage() {
 
   return (
     <div className="container mx-auto px-4 py-8 md:py-12">
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
             {/* Left Column: Profile Content */}
-            <div className="lg:col-span-2 space-y-6">
+            <div className="space-y-6">
                 <div className="mb-8">
                     <h1 className="text-3xl font-bold font-headline mb-2">Dashboard</h1>
                 </div>
 
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-6">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 mb-6">
                     <Card className="bg-blue-500 text-blue-50">
                         <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
                             <CardTitle className="text-sm font-medium">Quizzes Taken</CardTitle>
@@ -76,18 +76,14 @@ export default function CreateQuizPage() {
                     </Card>
                 </div>
 
-                <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-                    <div className="lg:col-span-2">
-                        <StatsChart data={quizHistory}/>
-                    </div>
-                    <div className="lg:col-span-1">
-                        <RecentQuizzes data={quizHistory} />
-                    </div>
+                <div className="space-y-6">
+                    <StatsChart data={quizHistory}/>
+                    <RecentQuizzes data={quizHistory} />
                 </div>
             </div>
 
             {/* Right Column: Create Quiz Form */}
-            <div className="lg:col-span-1">
+            <div>
                 <div className="text-center lg:text-left mb-8">
                     <h1 className="text-3xl md:text-4xl font-bold tracking-tight font-headline">Create a New Quiz</h1>
                     <p className="text-muted-foreground mt-2">
