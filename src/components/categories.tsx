@@ -31,10 +31,10 @@ export function Categories() {
                     <Link
                         key={index}
                         href={`/quiz/create?topic=${encodeURIComponent(category.topic)}`}
-                        className="flex items-center justify-between p-4 rounded-lg bg-card shadow-sm hover:bg-accent hover:text-accent-foreground transition-colors"
+                        className="flex items-center justify-between p-4 rounded-lg bg-card text-card-foreground shadow-sm hover:bg-accent hover:text-accent-foreground transition-colors"
                     >
                         <div className="flex items-center gap-3">
-                            <div className="bg-muted p-2 rounded-full">
+                            <div className="bg-muted p-2 rounded-full text-muted-foreground">
                                 {category.icon}
                             </div>
                             <span className="font-medium">{category.label}</span>
@@ -48,10 +48,10 @@ export function Categories() {
                     <Link
                         key={index}
                         href={`/quiz/create?topic=${encodeURIComponent(category.topic)}`}
-                        className="flex items-center justify-between p-4 rounded-lg bg-card shadow-sm hover:bg-accent hover:text-accent-foreground transition-colors"
+                        className="flex items-center justify-between p-4 rounded-lg bg-card text-card-foreground shadow-sm hover:bg-accent hover:text-accent-foreground transition-colors"
                     >
                         <div className="flex items-center gap-3">
-                            <div className="bg-muted p-2 rounded-full">
+                            <div className="bg-muted p-2 rounded-full text-muted-foreground">
                                 {category.icon}
                             </div>
                             <span className="font-medium">{category.label}</span>
@@ -63,3 +63,5 @@ export function Categories() {
         </div>
     );
 }
+
+    

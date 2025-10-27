@@ -143,7 +143,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section id="job-categories" className="py-16 md:py-24 bg-background">
+      <section id="job-categories" className="py-16 md:py-24 bg-foreground text-background">
         <div className="container mx-auto px-4">
           <Categories />
         </div>
@@ -258,5 +258,6 @@ export default function Home() {
   );
 }
 
+    
     
     
