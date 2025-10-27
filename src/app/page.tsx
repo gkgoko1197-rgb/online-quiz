@@ -5,52 +5,26 @@ import Link from "next/link";
 import Image from "next/image";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle, CardFooter } from "@/components/ui/card";
-import { ArrowRight, Check, CheckCircle, Lightbulb, Users, Zap, Palette, Cog, ShieldCheck, MonitorSmartphone, Presentation, Puzzle, Award, Languages, BarChart } from "lucide-react";
+import { ArrowRight, Check } from "lucide-react";
 import placeholderImages from "@/lib/placeholder-images.json";
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from "@/components/ui/carousel";
 import { Categories } from "@/components/categories";
 import { Faq } from "./faq/page";
 import { Footer } from "@/components/footer";
-import { useState } from "react";
-import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
+import { features } from "@/lib/features";
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { ThemeSwitcher } from "@/components/theme-switcher";
 
-const popularTopics = placeholderImages.placeholderImages.slice(0, 5);
 const heroImage = placeholderImages.creepyAnimeGirl;
 const scoredQuizImage = placeholderImages.scoredQuiz;
 const personalityQuizImage = placeholderImages.personalityQuiz;
-const happyPeopleImages = placeholderImages.happyPeople;
-
-const features = [
-    { slug: 'branding', icon: Palette, title: 'Branding & Themes', description: 'Personalize your quizzes by adding a beautiful custom theme featuring your brand\'s logo & colors.' },
-    { slug: 'scoring', icon: CheckCircle, title: 'Automate Scoring & Grading', description: 'Get instant results for every quiz taker by pre-scoring your quiz questions.' },
-    { slug: 'security', icon: ShieldCheck, title: 'Secure Exams & Cheating Prevention', description: 'Create secure exams with single sign-on and anti-cheating settings, such as proctoring, shuffling & more.' },
-    { slug: 'responsive', icon: MonitorSmartphone, title: 'Mobile & Desktop', description: 'ProProfs quizzes work great on any device, including computers, tablets, and smartphones.' },
-    { slug: 'lms', icon: Presentation, title: 'LMS, Instructors & Classrooms', description: 'Learning Management System complete with multiple instructors, online classroom & learner groups & management.' },
-    { slug: 'integrations', icon: Puzzle, title: 'Integrations & API', description: 'Integrate with your favorite marketing tools, such as Mailchimp, Salesforce, and more.' },
-    { slug: 'certificates', icon: Award, title: 'Automated Certification', description: 'Automatically award custom certificates featuring your logo and signature based on the score achieved.' },
-    { slug: 'languages', icon: Languages, title: 'English, Spanish & 70+ Languages', description: 'Train and assess your globally distributed teams in 70+ interface languages.' },
-    { slug: 'analytics', icon: BarChart, title: 'Reports & Analytics', description: 'Get in-depth AI reports and insightful statistics on question difficulty, learner behavior, etc.' },
-];
-
 
 export default function Home() {
-  const [selectedFeature, setSelectedFeature] = useState<string | null>(null);
-
-  const renderFeatureContent = () => {
-    if (selectedFeature === 'branding') {
-      return <ThemeSwitcher />;
-    }
-    // Placeholder for other features
-    return <p>Details about {features.find(f => f.slug === selectedFeature)?.title} will be shown here.</p>;
-  };
 
   return (
     <div className="flex flex-col min-h-screen">
-      <section className="relative w-full overflow-hidden bg-black">
-        <div className="container mx-auto px-4 h-[50vh] flex items-center" style={{paddingBottom: '100px'}}>
-          <div className="grid md:grid-cols-2 gap-8 items-center" style={{ marginTop: "0%", padding: '0%' }}>
+      <section className="relative w-full overflow-hidden bg-background">
+        <div className="container mx-auto px-4 h-[50vh] flex items-center">
+          <div className="grid md:grid-cols-2 gap-8 items-center" style={{ marginTop: "0%", padding: '0' }}>
             <div className="flex-1 max-w-2xl">
               <h1 className="text-4xl md:text-6xl font-bold tracking-tighter mb-4 font-headline text-white">
                 USE YOUR SUPER POWER
@@ -179,14 +153,35 @@ export default function Home() {
         <div className="container mx-auto px-4">
             <h2 className="text-3xl font-bold text-center mb-2 font-headline">Everything You Need to Create Online Quizzes,</h2>
             <p className="text-xl font-bold text-center mb-8 text-primary">Exams &amp; Assessments</p>
-            <Dialog onOpenChange={(isOpen) => !isOpen && setSelectedFeature(null)}>
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                {features.map((feature) => (
-                   <DialogTrigger key={feature.slug} asChild>
-                    <Card 
-                      className="text-center h-full hover:bg-accent transition-colors cursor-pointer"
-                      onClick={() => setSelectedFeature(feature.slug)}
-                    >
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                {features.map((feature) => {
+                  if (feature.slug === 'branding') {
+                    return (
+                      <Dialog key={feature.slug}>
+                        <DialogTrigger asChild>
+                          <Card className="text-center h-full hover:bg-accent transition-colors cursor-pointer">
+                            <CardHeader>
+                                <div className="mx-auto bg-primary/20 text-primary p-2 rounded-lg w-fit">
+                                  <feature.icon className="h-6 w-6" />
+                                </div>
+                                <CardTitle className="text-lg pt-2">{feature.title}</CardTitle>
+                            </CardHeader>
+                            <CardContent>
+                                <p className="text-muted-foreground text-sm">{feature.description}</p>
+                            </CardContent>
+                          </Card>
+                        </DialogTrigger>
+                        <DialogContent>
+                          <DialogHeader>
+                            <DialogTitle>Choose a Theme</DialogTitle>
+                          </DialogHeader>
+                          <ThemeSwitcher />
+                        </DialogContent>
+                      </Dialog>
+                    );
+                  }
+                  return (
+                    <Card key={feature.slug} className="text-center h-full hover:bg-accent transition-colors cursor-pointer">
                       <CardHeader>
                           <div className="mx-auto bg-primary/20 text-primary p-2 rounded-lg w-fit">
                             <feature.icon className="h-6 w-6" />
@@ -197,21 +192,9 @@ export default function Home() {
                           <p className="text-muted-foreground text-sm">{feature.description}</p>
                       </CardContent>
                     </Card>
-                   </DialogTrigger>
-                ))}
+                  )
+                })}
               </div>
-              <DialogContent className="sm:max-w-[425px]">
-                <DialogHeader>
-                  <DialogTitle>{features.find(f => f.slug === selectedFeature)?.title}</DialogTitle>
-                  <DialogDescription>
-                    {features.find(f => f.slug === selectedFeature)?.description}
-                  </DialogDescription>
-                </DialogHeader>
-                <div className="py-4">
-                  {selectedFeature && renderFeatureContent()}
-                </div>
-              </DialogContent>
-            </Dialog>
             <div className="text-center mt-10 flex justify-center items-center gap-4">
                 <Button asChild size="sm">
                     <Link href="/quiz/create">
