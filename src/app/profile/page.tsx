@@ -30,48 +30,6 @@ export default function ProfilePage() {
         <p className="text-muted-foreground">Welcome back, Goko!</p>
       </div>
 
-      <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4 mb-6">
-          <Card>
-              <CardHeader className="flex flex-row items-center justify-between pb-2">
-                  <CardTitle className="text-sm font-medium">Quizzes Taken</CardTitle>
-                  <BrainCircuit className="h-5 w-5 text-muted-foreground" />
-              </CardHeader>
-              <CardContent>
-                  <div className="text-2xl font-bold">{quizHistory.length}</div>
-                  <p className="text-xs text-muted-foreground">Total quizzes completed</p>
-              </CardContent>
-          </Card>
-          <Card>
-              <CardHeader className="flex flex-row items-center justify-between pb-2">
-                  <CardTitle className="text-sm font-medium">Average Score</CardTitle>
-                  <Target className="h-5 w-5 text-muted-foreground" />
-              </CardHeader>
-              <CardContent>
-                  <div className="text-2xl font-bold">{averagePerformance.toFixed(0)}%</div>
-                   <p className="text-xs text-muted-foreground">Across all quizzes</p>
-              </CardContent>
-          </Card>
-          <Card>
-              <CardHeader className="flex flex-row items-center justify-between pb-2">
-                  <CardTitle className="text-sm font-medium">Correct Answers</CardTitle>
-                  <Check className="h-5 w-5 text-muted-foreground" />
-              </CardHeader>
-              <CardContent>
-                  <div className="text-2xl font-bold">{overallScore}</div>
-                  <p className="text-xs text-muted-foreground">Total correct answers</p>
-              </CardContent>
-          </Card>
-           <Card>
-              <CardHeader className="flex flex-row items-center justify-between pb-2">
-                  <CardTitle className="text-sm font-medium">Topics Covered</CardTitle>
-                  <Star className="h-5 w-5 text-muted-foreground" />
-              </CardHeader>
-              <CardContent>
-                  <div className="text-2xl font-bold">{topicsCovered}</div>
-                  <p className="text-xs text-muted-foreground">Number of unique topics</p>
-              </CardContent>
-          </Card>
-      </div>
       
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         <div className="lg:col-span-2">
