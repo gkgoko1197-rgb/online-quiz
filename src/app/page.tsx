@@ -113,7 +113,7 @@ export default function Home() {
               />
             </div>
             <div className="md:col-span-1">
-              <h3 className="text-2xl font-semibold mb-2">{t('scoredQuiz.title')}</h3>
+              <h3 className="text-2xl font-semibold mb-2 font-headline">{t('scoredQuiz.title')}</h3>
               <p className="text-lg text-muted-foreground mb-4">{t('scoredQuiz.subtitle')}</p>
               <p className="text-muted-foreground mb-6">
                 {t('scoredQuiz.description')}
@@ -146,7 +146,7 @@ export default function Home() {
         <div className="container mx-auto px-4">
           <div className="grid md:grid-cols-2 gap-12 items-center">
             <div className="order-2 md:order-1">
-              <h3 className="text-2xl font-semibold mb-2">{t('personalityQuiz.title')}</h3>
+              <h3 className="text-2xl font-semibold mb-2 font-headline">{t('personalityQuiz.title')}</h3>
               <p className="text-lg text-muted-foreground mb-4">{t('personalityQuiz.subtitle')}</p>
               <p className="text-muted-foreground mb-6">
                 {t('personalityQuiz.description')}
@@ -194,7 +194,7 @@ export default function Home() {
       <section id="all-in-one-features" className="py-16 md:py-24 bg-background">
         <div className="container mx-auto px-4">
             <h2 className="text-3xl font-bold text-center mb-2 font-headline">{t('allInOne.title')}</h2>
-            <p className="text-xl font-bold text-center mb-8 text-primary">{t('allInOne.subtitle')}</p>
+            <p className="text-xl font-bold text-center mb-8 text-primary font-headline">{t('allInOne.subtitle')}</p>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                 {features.map((feature) => (
                     <Dialog key={feature.slug}>
@@ -204,7 +204,7 @@ export default function Home() {
                               <div className="mx-auto bg-primary/20 text-primary p-2 rounded-lg w-fit">
                                 <feature.icon className="h-6 w-6" />
                               </div>
-                              <CardTitle className="text-lg pt-2">{t(`features.${feature.slug}.title`)}</CardTitle>
+                              <CardTitle className="text-lg pt-2 font-headline">{t(`features.${feature.slug}.title`)}</CardTitle>
                           </CardHeader>
                           <CardContent>
                               <p className="text-muted-foreground text-sm">{t(`features.${feature.slug}.description`)}</p>
@@ -237,19 +237,19 @@ export default function Home() {
           <h2 className="text-3xl font-bold text-center mb-12 font-headline">Features</h2>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
             <div className="text-center">
-              <h3 className="font-semibold text-lg mb-2">AI-Powered Generation</h3>
+              <h3 className="font-semibold text-lg mb-2 font-headline">AI-Powered Generation</h3>
               <p className="text-muted-foreground text-sm">Generate unique quizzes on any subject in seconds.</p>
             </div>
             <div className="text-center">
-              <h3 className="font-semibold text-lg mb-2">Adaptive Difficulty</h3>
+              <h3 className="font-semibold text-lg mb-2 font-headline">Adaptive Difficulty</h3>
               <p className="text-muted-foreground text-sm">The quiz adjusts to your skill level for a perfect challenge.</p>
             </div>
             <div className="text-center">
-              <h3 className="font-semibold text-lg mb-2">Progress Tracking</h3>
+              <h3 className="font-semibold text-lg mb-2 font-headline">Progress Tracking</h3>
               <p className="text-muted-foreground text-sm">Monitor your scores and see your knowledge grow over time.</p>
             </div>
             <div className="text-center">
-              <h3 className="font-semibold text-lg mb-2">Multiple Question Types</h3>
+              <h3 className="font-semibold text-lg mb-2 font-headline">Multiple Question Types</h3>
               <p className="text-muted-foreground text-sm">Engage with various formats like multiple choice and true/false.</p>
             </div>
           </div>
