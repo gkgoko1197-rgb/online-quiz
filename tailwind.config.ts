@@ -17,8 +17,8 @@ export default {
     },
     extend: {
       fontFamily: {
-        sans: ["var(--font-inter)", "sans-serif"],
-        headline: ["var(--font-inter)", "sans-serif"],
+        sans: ["var(--font-bebas-neue)", "sans-serif"],
+        headline: ["var(--font-bebas-neue)", "sans-serif"],
         code: ['monospace'],
       },
       colors: {
