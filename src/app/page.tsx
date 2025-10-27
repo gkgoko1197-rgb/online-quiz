@@ -11,14 +11,63 @@ import { Categories } from "@/components/categories";
 import { Faq } from "./faq/page";
 import { Footer } from "@/components/footer";
 import { features } from "@/lib/features";
-import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
+import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { ThemeSwitcher } from "@/components/theme-switcher";
+import { LanguageSwitcher } from "@/components/language-switcher";
+import { CertificateViewer } from "@/components/certificate-viewer";
 
 const heroImage = placeholderImages.creepyAnimeGirl;
 const scoredQuizImage = placeholderImages.scoredQuiz;
 const personalityQuizImage = placeholderImages.personalityQuiz;
 
 export default function Home() {
+
+  const renderFeatureContent = (slug: string) => {
+    switch (slug) {
+      case 'branding':
+        return (
+          <DialogContent>
+            <DialogHeader>
+              <DialogTitle>Choose a Theme</DialogTitle>
+            </DialogHeader>
+            <ThemeSwitcher />
+          </DialogContent>
+        );
+      case 'languages':
+        return (
+          <DialogContent>
+            <DialogHeader>
+              <DialogTitle>Change Language</DialogTitle>
+              <DialogDescription>Select your preferred language for the interface.</DialogDescription>
+            </DialogHeader>
+            <LanguageSwitcher />
+          </DialogContent>
+        );
+      case 'certificates':
+        return (
+          <DialogContent className="max-w-3xl">
+            <DialogHeader>
+              <DialogTitle>Automated Certification</DialogTitle>
+              <DialogDescription>Award custom certificates upon quiz completion.</DialogDescription>
+            </DialogHeader>
+            <CertificateViewer />
+          </DialogContent>
+        );
+      default:
+        const feature = features.find(f => f.slug === slug);
+        return (
+           <DialogContent>
+            <DialogHeader>
+              <DialogTitle>{feature?.title}</DialogTitle>
+              <DialogDescription>{feature?.description}</DialogDescription>
+            </DialogHeader>
+            <div className="py-4">
+                <p>This is a placeholder for the {feature?.title} feature. More interactive content can be added here!</p>
+            </div>
+          </DialogContent>
+        )
+    }
+  }
 
   return (
     <div className="flex flex-col min-h-screen">
@@ -154,46 +203,25 @@ export default function Home() {
             <h2 className="text-3xl font-bold text-center mb-2 font-headline">Everything You Need to Create Online Quizzes,</h2>
             <p className="text-xl font-bold text-center mb-8 text-primary">Exams &amp; Assessments</p>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                {features.map((feature) => {
-                  if (feature.slug === 'branding') {
-                    return (
-                      <Dialog key={feature.slug}>
-                        <DialogTrigger asChild>
-                          <Card className="text-center h-full hover:bg-accent transition-colors cursor-pointer">
-                            <CardHeader>
-                                <div className="mx-auto bg-primary/20 text-primary p-2 rounded-lg w-fit">
-                                  <feature.icon className="h-6 w-6" />
-                                </div>
-                                <CardTitle className="text-lg pt-2">{feature.title}</CardTitle>
-                            </CardHeader>
-                            <CardContent>
-                                <p className="text-muted-foreground text-sm">{feature.description}</p>
-                            </CardContent>
-                          </Card>
-                        </DialogTrigger>
-                        <DialogContent>
-                          <DialogHeader>
-                            <DialogTitle>Choose a Theme</DialogTitle>
-                          </DialogHeader>
-                          <ThemeSwitcher />
-                        </DialogContent>
-                      </Dialog>
-                    );
-                  }
-                  return (
-                    <Card key={feature.slug} className="text-center h-full hover:bg-accent transition-colors cursor-pointer">
-                      <CardHeader>
-                          <div className="mx-auto bg-primary/20 text-primary p-2 rounded-lg w-fit">
-                            <feature.icon className="h-6 w-6" />
-                          </div>
-                          <CardTitle className="text-lg pt-2">{feature.title}</CardTitle>
-                      </CardHeader>
-                      <CardContent>
-                          <p className="text-muted-foreground text-sm">{feature.description}</p>
-                      </CardContent>
-                    </Card>
+                {features.map((feature) => (
+                    <Dialog key={feature.slug}>
+                      <DialogTrigger asChild>
+                        <Card className="text-center h-full hover:bg-accent transition-colors cursor-pointer flex flex-col">
+                          <CardHeader className="flex-grow">
+                              <div className="mx-auto bg-primary/20 text-primary p-2 rounded-lg w-fit">
+                                <feature.icon className="h-6 w-6" />
+                              </div>
+                              <CardTitle className="text-lg pt-2">{feature.title}</CardTitle>
+                          </CardHeader>
+                          <CardContent>
+                              <p className="text-muted-foreground text-sm">{feature.description}</p>
+                          </CardContent>
+                        </Card>
+                      </DialogTrigger>
+                      {renderFeatureContent(feature.slug)}
+                    </Dialog>
                   )
-                })}
+                )}
               </div>
             <div className="text-center mt-10 flex justify-center items-center gap-4">
                 <Button asChild size="sm">
@@ -257,7 +285,3 @@ export default function Home() {
     </div>
   );
 }
-
-    
-    
-    

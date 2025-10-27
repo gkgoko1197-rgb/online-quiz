@@ -35,6 +35,12 @@
     "imageUrl": "https://images.unsplash.com/photo-1539628399213-d6aa89c93074?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxxdWl6enxlbnwwfHx8fDE3NjE0MjQ4ODh8MA&ixlib=rb-4.1.0&q=80&w=1080",
     "imageHint": "quiz"
   },
+  "certificate": {
+    "id": "certificate",
+    "description": "A golden medal for a certificate.",
+    "imageUrl": "https://picsum.photos/seed/certificate-medal/100/100",
+    "imageHint": "golden medal"
+  },
   "happyPeople": [
     {
       "id": "happy-person-1",
