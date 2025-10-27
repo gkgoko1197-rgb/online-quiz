@@ -20,23 +20,6 @@ export const features = [
         }
     },
     { 
-        slug: 'scoring', 
-        icon: CheckCircle, 
-        title: 'Automate Scoring & Grading', 
-        description: 'Get instant results, track performance over time, and set custom grading criteria.',
-        longDescription: 'Our platform automatically calculates quiz results as soon as a user submits answers, providing instant feedback and detailed performance analysis. Set up complex scoring rules to fit any assessment type.',
-        benefits: [
-            'Displays marks, percentage, and grade instantly.',
-            'Allows setting up weighted scores for different question types.',
-            'Track performance over time with charts to identify strengths and weaknesses.',
-            'Define custom grading scales and pass/fail criteria.'
-        ],
-        image: {
-            src: 'https://picsum.photos/seed/score-tracking/1200/630',
-            hint: 'analytics chart graph'
-        }
-    },
-    { 
         slug: 'security', 
         icon: ShieldCheck, 
         title: 'Secure Exams & Cheating Prevention', 
@@ -51,23 +34,6 @@ export const features = [
         image: {
             src: 'https://picsum.photos/seed/security/1200/630',
             hint: 'security shield'
-        }
-    },
-    { 
-        slug: 'responsive', 
-        icon: MonitorSmartphone, 
-        title: 'Mobile & Desktop', 
-        description: 'Fully responsive quizzes that work smoothly on phones, tablets, and PCs with offline support.',
-        longDescription: 'Deliver a seamless quiz-taking experience on any device. Our platform is fully responsive, automatically optimizing the layout for phones, tablets, and desktops. Progress is saved locally, so users won\'t lose their work if their connection drops.',
-        benefits: [
-            'Fully responsive — works smoothly on phones, tablets, and PCs.',
-            'Detects device type and optimizes layout automatically.',
-            'Saves quiz progress locally if the device goes offline.',
-            'Touch-friendly interface for mobile users.'
-        ],
-        image: {
-            src: 'https://picsum.photos/seed/responsive/1200/630',
-            hint: 'devices responsive'
         }
     },
     { 
