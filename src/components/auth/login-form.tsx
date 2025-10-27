@@ -16,11 +16,11 @@ import { Input } from "@/components/ui/input";
 import { useToast } from "@/hooks/use-toast";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { Mail, Lock } from 'lucide-react';
+import { User, Lock } from 'lucide-react';
 import { useAuth } from "@/hooks/use-auth";
 
 const formSchema = z.object({
-  email: z.string().email({ message: "Invalid email address." }),
+  usernameOrEmail: z.string().min(1, { message: "Email or username is required." }),
   password: z.string().min(4, { message: "Password must be at least 4 characters." }),
 });
 
@@ -32,14 +32,18 @@ export function LoginForm() {
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
     defaultValues: {
-      email: "",
+      usernameOrEmail: "",
       password: "",
     },
   });
 
   async function onSubmit(values: z.infer<typeof formSchema>) {
+    const { usernameOrEmail, password } = values;
+    
     // Hardcoded credentials check
-    if (values.email.toLowerCase() === 'goko@quizme.com' && values.password === '1197') {
+    const isGoko = (usernameOrEmail.toLowerCase() === 'goko' || usernameOrEmail.toLowerCase() === 'goko@quizme.com') && password === '1197';
+
+    if (isGoko) {
       login();
       toast({
         title: "Login Successful",
@@ -50,7 +54,7 @@ export function LoginForm() {
       toast({
         variant: "destructive",
         title: "Login Failed",
-        description: "Invalid email or password.",
+        description: "Invalid credentials.",
       });
     }
   }
@@ -60,14 +64,14 @@ export function LoginForm() {
       <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
         <FormField
           control={form.control}
-          name="email"
+          name="usernameOrEmail"
           render={({ field }) => (
             <FormItem>
-              <FormLabel>Email</FormLabel>
+              <FormLabel>Email or Username</FormLabel>
               <div className="relative">
-                <Mail className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+                <User className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
                 <FormControl>
-                  <Input placeholder="goko@quizme.com" {...field} className="pl-10" />
+                  <Input placeholder="goko or goko@quizme.com" {...field} className="pl-10" />
                 </FormControl>
               </div>
               <FormMessage />
