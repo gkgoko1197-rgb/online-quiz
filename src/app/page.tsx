@@ -15,6 +15,7 @@ import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, Di
 import { ThemeSwitcher } from "@/components/theme-switcher";
 import { LanguageSwitcher } from "@/components/language-switcher";
 import { CertificateViewer } from "@/components/certificate-viewer";
+import { ScoreChart } from "@/components/quiz/score-chart";
 
 const heroImage = placeholderImages.creepyAnimeGirl;
 const scoredQuizImage = placeholderImages.scoredQuiz;
@@ -52,6 +53,16 @@ export default function Home() {
             </DialogHeader>
             <CertificateViewer />
           </DialogContent>
+        );
+      case 'scoring':
+        return (
+            <DialogContent>
+                <DialogHeader>
+                    <DialogTitle>Automate Scoring & Grading</DialogTitle>
+                    <DialogDescription>Get instant results, track performance over time, and set custom grading criteria.</DialogDescription>
+                </DialogHeader>
+                <ScoreChart />
+            </DialogContent>
         );
       default:
         const feature = features.find(f => f.slug === slug);
