@@ -68,7 +68,7 @@ export default function Home() {
         <div className="container mx-auto px-4 h-[calc(50vh+200px)] flex items-center">
           <div className="grid md:grid-cols-2 gap-8 items-center" style={{ marginTop: "0%", padding: '0' }}>
             <div className="flex-1 max-w-2xl">
-              <h1 className="text-4xl md:text-6xl font-bold tracking-tighter mb-4 font-headline text-white">
+              <h1 className="text-4xl md:text-6xl font-bold tracking-tighter mb-4 text-white">
                 {t('hero.title')}
               </h1>
               <p className="text-lg md:text-xl text-slate-200 mb-8">
