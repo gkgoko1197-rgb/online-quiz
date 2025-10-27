@@ -15,6 +15,7 @@ export function StatsChart({ data }: StatsChartProps) {
   const chartData = data.map(item => ({
     date: new Date(item.date).toLocaleDateString('en-US', { month: 'short', day: 'numeric' }),
     score: (item.score / item.totalQuestions) * 100,
+    topic: item.topic,
   })).reverse();
 
   return (
@@ -48,13 +49,18 @@ export function StatsChart({ data }: StatsChartProps) {
               />
               <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="hsl(var(--border) / 0.5)" />
               <Tooltip 
-                contentStyle={{
-                    backgroundColor: resolvedTheme === 'dark' ? 'hsl(var(--background))' : '#fff',
-                    borderColor: 'hsl(var(--border))',
-                    borderRadius: 'var(--radius)',
+                content={({ active, payload, label }) => {
+                  if (active && payload && payload.length) {
+                    return (
+                      <div className="bg-background/80 backdrop-blur-sm p-2 border rounded-lg shadow-lg">
+                        <p className="label font-bold">{label}</p>
+                        <p className="text-sm">Score: {`${payload[0].value?.toFixed(0)}%`}</p>
+                        <p className="text-sm capitalize">Topic: {payload[0].payload.topic}</p>
+                      </div>
+                    );
+                  }
+                  return null;
                 }}
-                labelClassName='font-bold'
-                formatter={(value: number) => [`${value.toFixed(0)}%`, 'Score']}
                 />
               <Area type="monotone" dataKey="score" stroke="hsl(var(--primary))" fill="url(#colorScore)" strokeWidth={2} />
             </AreaChart>
