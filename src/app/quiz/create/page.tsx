@@ -28,7 +28,7 @@ export default function CreateQuizPage() {
     const topicsCovered = new Set(quizHistory.map(q => q.topic)).size;
 
   return (
-    <div className="grid grid-cols-1 lg:grid-cols-2 h-[calc(100vh-4rem)]">
+    <div className="grid grid-cols-1 lg:grid-cols-2 h-[calc(100vh-4rem)] gap-5">
         <div className="overflow-y-auto p-8 no-scrollbar">
             <div className="space-y-6">
                 <div className="mb-8">
