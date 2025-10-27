@@ -20,4 +20,5 @@ export type QuizHistory = {
   score: number;
   totalQuestions: number;
   date: string;
+  averageScore: number;
 };

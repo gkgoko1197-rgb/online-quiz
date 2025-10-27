@@ -10,11 +10,11 @@ import { RecentQuizzes } from "@/components/profile/recent-quizzes";
 
 // Mock data for quiz history
 const quizHistory: QuizHistory[] = [
-  { id: '1', topic: 'Space', score: 8, totalQuestions: 10, date: '2024-05-20' },
-  { id: '2', topic: 'History', score: 6, totalQuestions: 10, date: '2024-05-18' },
-  { id: '3', topic: 'Science', score: 9, totalQuestions: 10, date: '2024-05-15' },
-  { id: '4', topic: 'Geography', score: 7, totalQuestions: 10, date: '2024-05-12' },
-  { id: '5', topic: 'Art', score: 5, totalQuestions: 10, date: '2024-05-10' },
+  { id: '1', topic: 'Space', score: 8, totalQuestions: 10, date: '2024-05-20', averageScore: 6 },
+  { id: '2', topic: 'History', score: 6, totalQuestions: 10, date: '2024-05-18', averageScore: 7 },
+  { id: '3', topic: 'Science', score: 9, totalQuestions: 10, date: '2024-05-15', averageScore: 8 },
+  { id: '4', topic: 'Geography', score: 7, totalQuestions: 10, date: '2024-05-12', averageScore: 9 },
+  { id: '5', topic: 'Art', score: 5, totalQuestions: 10, date: '2024-05-10', averageScore: 5 },
 ];
 
 export default function ProfilePage() {
