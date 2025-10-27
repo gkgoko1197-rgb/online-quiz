@@ -1,4 +1,4 @@
-
+'use client';
 
 import Link from "next/link";
 import Image from "next/image";
@@ -11,6 +11,9 @@ import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious
 import { Categories } from "@/components/categories";
 import { Faq } from "./faq/page";
 import { Footer } from "@/components/footer";
+import { useState } from "react";
+import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
+import { ThemeSwitcher } from "@/components/theme-switcher";
 
 const popularTopics = placeholderImages.placeholderImages.slice(0, 5);
 const heroImage = placeholderImages.creepyAnimeGirl;
@@ -32,11 +35,21 @@ const features = [
 
 
 export default function Home() {
+  const [selectedFeature, setSelectedFeature] = useState<string | null>(null);
+
+  const renderFeatureContent = () => {
+    if (selectedFeature === 'branding') {
+      return <ThemeSwitcher />;
+    }
+    // Placeholder for other features
+    return <p>Details about {features.find(f => f.slug === selectedFeature)?.title} will be shown here.</p>;
+  };
+
   return (
     <div className="flex flex-col min-h-screen">
       <section className="relative w-full overflow-hidden bg-background">
         <div className="container mx-auto px-4 h-[50vh] flex items-center">
-          <div className="grid md:grid-cols-2 gap-8 items-center" style={{ marginTop: "0%", padding: '0' }}>
+          <div className="grid md:grid-cols-2 gap-8 items-center" style={{ marginTop: "0%", padding: '0%' }}>
             <div className="flex-1 max-w-2xl">
               <h1 className="text-4xl md:text-6xl font-bold tracking-tighter mb-4 font-headline text-white">
                 USE YOUR SUPER POWER
@@ -84,14 +97,14 @@ export default function Home() {
             </div>
             <div className="md:col-span-1">
               <h3 className="text-2xl font-semibold mb-2">Create a Scored Quiz</h3>
-              <p className="text-lg text-muted-foreground mb-4">Test skills & track learning progress</p>
+              <p className="text-lg text-muted-foreground mb-4">Test skills &amp; track learning progress</p>
               <p className="text-muted-foreground mb-6">
                 Create assessments, secure exams, and practice tests with automated grading and cheating prevention. Assess knowledge, skills, understanding, retention, and learning challenges with auto-generated reports and stats.
               </p>
               <ul className="space-y-3 mb-8">
                 <li className="flex items-center gap-2">
                   <Check className="h-5 w-5 text-green-500" />
-                  <span>Test knowledge, skills & cognitive ability</span>
+                  <span>Test knowledge, skills &amp; cognitive ability</span>
                 </li>
                 <li className="flex items-center gap-2">
                   <Check className="h-5 w-5 text-green-500" />
@@ -99,7 +112,7 @@ export default function Home() {
                 </li>
                 <li className="flex items-center gap-2">
                   <Check className="h-5 w-5 text-green-500" />
-                  <span>Streamline & empower your hiring process</span>
+                  <span>Streamline &amp; empower your hiring process</span>
                 </li>
               </ul>
               <Button asChild>
@@ -117,7 +130,7 @@ export default function Home() {
           <div className="grid md:grid-cols-2 gap-12 items-center">
             <div className="order-2 md:order-1">
               <h3 className="text-2xl font-semibold mb-2">Create a Personality Quiz</h3>
-              <p className="text-lg text-muted-foreground mb-4">Assess personality & behavioral traits</p>
+              <p className="text-lg text-muted-foreground mb-4">Assess personality &amp; behavioral traits</p>
               <p className="text-muted-foreground mb-6">
                 Analyze employees' or job candidates' personality and temperament. Ensure you hire people that fit your company culture and values and improve team management by understanding employees' leadership, communication, and conflict management styles.
               </p>
@@ -128,11 +141,11 @@ export default function Home() {
                 </li>
                 <li className="flex items-center gap-2">
                   <Check className="h-5 w-5 text-green-500" />
-                  <span>Improve culture fit & reduce turnover</span>
+                  <span>Improve culture fit &amp; reduce turnover</span>
                 </li>
                 <li className="flex items-center gap-2">
                   <Check className="h-5 w-5 text-green-500" />
-                  <span>Enhance leadership & team management</span>
+                  <span>Enhance leadership &amp; team management</span>
                 </li>
               </ul>
               <Button asChild>
@@ -164,22 +177,40 @@ export default function Home() {
       <section id="all-in-one-features" className="py-16 md:py-24 bg-background">
         <div className="container mx-auto px-4">
             <h2 className="text-3xl font-bold text-center mb-2 font-headline">Everything You Need to Create Online Quizzes,</h2>
-            <p className="text-xl font-bold text-center mb-8 text-primary">Exams & Assessments</p>
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {features.map((feature) => (
-                <Card key={feature.slug} className="text-center h-full hover:bg-accent transition-colors">
-                  <CardHeader>
-                      <div className="mx-auto bg-primary/20 text-primary p-2 rounded-lg w-fit">
-                        <feature.icon className="h-6 w-6" />
-                      </div>
-                      <CardTitle className="text-lg pt-2">{feature.title}</CardTitle>
-                  </CardHeader>
-                  <CardContent>
-                      <p className="text-muted-foreground text-sm">{feature.description}</p>
-                  </CardContent>
-                </Card>
-              ))}
-            </div>
+            <p className="text-xl font-bold text-center mb-8 text-primary">Exams &amp; Assessments</p>
+            <Dialog onOpenChange={(isOpen) => !isOpen && setSelectedFeature(null)}>
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                {features.map((feature) => (
+                   <DialogTrigger key={feature.slug} asChild>
+                    <Card 
+                      className="text-center h-full hover:bg-accent transition-colors cursor-pointer"
+                      onClick={() => setSelectedFeature(feature.slug)}
+                    >
+                      <CardHeader>
+                          <div className="mx-auto bg-primary/20 text-primary p-2 rounded-lg w-fit">
+                            <feature.icon className="h-6 w-6" />
+                          </div>
+                          <CardTitle className="text-lg pt-2">{feature.title}</CardTitle>
+                      </CardHeader>
+                      <CardContent>
+                          <p className="text-muted-foreground text-sm">{feature.description}</p>
+                      </CardContent>
+                    </Card>
+                   </DialogTrigger>
+                ))}
+              </div>
+              <DialogContent className="sm:max-w-[425px]">
+                <DialogHeader>
+                  <DialogTitle>{features.find(f => f.slug === selectedFeature)?.title}</DialogTitle>
+                  <DialogDescription>
+                    {features.find(f => f.slug === selectedFeature)?.description}
+                  </DialogDescription>
+                </DialogHeader>
+                <div className="py-4">
+                  {selectedFeature && renderFeatureContent()}
+                </div>
+              </DialogContent>
+            </Dialog>
             <div className="text-center mt-10 flex justify-center items-center gap-4">
                 <Button asChild size="sm">
                     <Link href="/quiz/create">
