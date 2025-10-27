@@ -27,7 +27,7 @@ export default function CreateQuizPage() {
   return (
     <div className="container mx-auto px-4 py-8 md:py-12">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-            {/* Left Column: Profile Content */}
+            {/* Left Column: Dashboard Content */}
             <div className="space-y-6">
                 <div className="mb-8">
                     <h1 className="text-3xl font-bold font-headline mb-2">Dashboard</h1>
