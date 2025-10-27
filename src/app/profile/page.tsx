@@ -72,14 +72,6 @@ export default function ProfilePage() {
         </Card>
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        <div className="lg:col-span-2">
-            <StatsChart data={quizHistory}/>
-        </div>
-        <div className="lg:col-span-1">
-            <RecentQuizzes data={quizHistory} />
-        </div>
-      </div>
     </div>
   );
 }

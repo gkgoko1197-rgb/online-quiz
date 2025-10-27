@@ -83,15 +83,6 @@ export default function CreateQuizPage() {
                     </CardContent>
                     </Card>
                 </div>
-
-                <div className="grid grid-cols-1 gap-6">
-                    <div className="lg:col-span-2">
-                        <StatsChart data={quizHistory}/>
-                    </div>
-                    <div className="lg:col-span-2">
-                        <RecentQuizzes data={quizHistory} />
-                    </div>
-                </div>
             </div>
         </div>
 
