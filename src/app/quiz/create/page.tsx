@@ -28,8 +28,8 @@ export default function CreateQuizPage() {
     const topicsCovered = new Set(quizHistory.map(q => q.topic)).size;
 
   return (
-    <div className="container mx-auto px-4 py-8 md:py-12">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+    <div className="grid grid-cols-1 lg:grid-cols-2 h-[calc(100vh-4rem)]">
+        <div className="overflow-y-auto p-8">
             <div className="space-y-6">
                 <div className="mb-8">
                     <Image 
@@ -84,7 +84,7 @@ export default function CreateQuizPage() {
                     </Card>
                 </div>
 
-                <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <div className="grid grid-cols-1 gap-6">
                     <div className="lg:col-span-2">
                         <StatsChart data={quizHistory}/>
                     </div>
@@ -93,17 +93,17 @@ export default function CreateQuizPage() {
                     </div>
                 </div>
             </div>
+        </div>
 
-            <div>
-                <div className="mx-auto flex w-full flex-col justify-center space-y-6 sm:w-[400px] lg:w-full">
-                    <div className="text-center lg:text-left mb-4">
-                        <h1 className="text-3xl md:text-4xl font-bold tracking-tight font-headline">Create a New Quiz</h1>
-                        <p className="text-muted-foreground mt-2">
-                            Tell us what you want to learn, and we'll generate a quiz just for you.
-                        </p>
-                    </div>
-                    <CreateQuizForm />
+        <div className="overflow-y-auto p-8 flex justify-center items-start">
+            <div className="w-full max-w-md space-y-6">
+                <div className="text-center lg:text-left mb-4">
+                    <h1 className="text-3xl md:text-4xl font-bold tracking-tight font-headline">Create a New Quiz</h1>
+                    <p className="text-muted-foreground mt-2">
+                        Tell us what you want to learn, and we'll generate a quiz just for you.
+                    </p>
                 </div>
+                <CreateQuizForm />
             </div>
         </div>
     </div>
