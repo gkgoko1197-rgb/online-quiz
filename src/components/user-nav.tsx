@@ -13,24 +13,17 @@ import {
 } from '@/components/ui/dropdown-menu';
 import Link from 'next/link';
 import { LogIn, LogOut, User, UserPlus, Zap } from 'lucide-react';
-import { usePathname } from 'next/navigation';
-import { useEffect, useState } from 'react';
+import { useAuth } from '@/hooks/use-auth';
+import { useRouter } from 'next/navigation';
 
 export function UserNav() {
-  const pathname = usePathname();
-  // Mock authentication state. In a real app, this would come from a context or session.
-  const [isLoggedIn, setIsLoggedIn] = useState(false);
+  const { isLoggedIn, logout } = useAuth();
+  const router = useRouter();
 
-  useEffect(() => {
-    // A simple mock: if user navigates to profile, they are "logged in".
-    // In a real app, you'd check a session token.
-    if (pathname.startsWith('/profile') || pathname.startsWith('/quiz')) {
-        setIsLoggedIn(true);
-    }
-    if (pathname === '/') {
-        setIsLoggedIn(false);
-    }
-  }, [pathname]);
+  const handleLogout = () => {
+    logout();
+    router.push('/');
+  };
 
   if (!isLoggedIn) {
     return (
@@ -51,16 +44,16 @@ export function UserNav() {
         <Button variant="ghost" className="relative h-9 w-9 rounded-full">
           <Avatar className="h-9 w-9">
             <AvatarImage src="https://picsum.photos/seed/avatar/40/40" alt="@quizmaster" data-ai-hint="person face" />
-            <AvatarFallback>QM</AvatarFallback>
+            <AvatarFallback>GK</AvatarFallback>
           </Avatar>
         </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent className="w-56" align="end" forceMount>
         <DropdownMenuLabel className="font-normal">
           <div className="flex flex-col space-y-1">
-            <p className="text-sm font-medium leading-none">Quiz Master</p>
+            <p className="text-sm font-medium leading-none">Goko</p>
             <p className="text-xs leading-none text-muted-foreground">
-              master@quizme.com
+              goko@quizme.com
             </p>
           </div>
         </DropdownMenuLabel>
@@ -80,11 +73,9 @@ export function UserNav() {
           </DropdownMenuItem>
         </DropdownMenuGroup>
         <DropdownMenuSeparator />
-        <DropdownMenuItem asChild>
-            <Link href="/">
-                <LogOut className="mr-2 h-4 w-4" />
-                <span>Log out</span>
-            </Link>
+        <DropdownMenuItem onClick={handleLogout}>
+            <LogOut className="mr-2 h-4 w-4" />
+            <span>Log out</span>
         </DropdownMenuItem>
       </DropdownMenuContent>
     </DropdownMenu>

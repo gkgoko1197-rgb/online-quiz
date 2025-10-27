@@ -17,15 +17,17 @@ import { useToast } from "@/hooks/use-toast";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { Mail, Lock } from 'lucide-react';
+import { useAuth } from "@/hooks/use-auth";
 
 const formSchema = z.object({
   email: z.string().email({ message: "Invalid email address." }),
-  password: z.string().min(6, { message: "Password must be at least 6 characters." }),
+  password: z.string().min(4, { message: "Password must be at least 4 characters." }),
 });
 
 export function LoginForm() {
   const router = useRouter();
   const { toast } = useToast();
+  const { login } = useAuth();
 
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
@@ -36,17 +38,21 @@ export function LoginForm() {
   });
 
   async function onSubmit(values: z.infer<typeof formSchema>) {
-    // In a real app, you would call your auth API here.
-    console.log("Login submitted", values);
-
-    // Mock successful login
-    toast({
-      title: "Login Successful",
-      description: "Welcome back!",
-    });
-
-    // Redirect to profile page
-    router.push('/profile');
+    // Hardcoded credentials check
+    if (values.email.toLowerCase() === 'goko@quizme.com' && values.password === '1197') {
+      login();
+      toast({
+        title: "Login Successful",
+        description: "Welcome back!",
+      });
+      router.push('/profile');
+    } else {
+      toast({
+        variant: "destructive",
+        title: "Login Failed",
+        description: "Invalid email or password.",
+      });
+    }
   }
 
   return (
@@ -61,7 +67,7 @@ export function LoginForm() {
               <div className="relative">
                 <Mail className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
                 <FormControl>
-                  <Input placeholder="your.email@example.com" {...field} className="pl-10" />
+                  <Input placeholder="goko@quizme.com" {...field} className="pl-10" />
                 </FormControl>
               </div>
               <FormMessage />

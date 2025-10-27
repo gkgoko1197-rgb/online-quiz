@@ -5,14 +5,16 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { cn } from '@/lib/utils';
 
-const routes = [
+const allRoutes = [
   { href: '/', label: 'Home' },
-  { href: '/quiz/create', label: 'Create Quiz' },
-  { href: '/profile', label: 'Profile' },
+  { href: '/quiz/create', label: 'Create Quiz', protected: true },
+  { href: '/profile', label: 'Profile', protected: true },
 ];
 
-export function MainNav({ isMobile = false }: { isMobile?: boolean }) {
+export function MainNav({ isMobile = false, isLoggedIn = false }: { isMobile?: boolean, isLoggedIn?: boolean }) {
   const pathname = usePathname();
+
+  const routes = allRoutes.filter(route => !route.protected || isLoggedIn);
 
   const navClass = cn(
     'flex items-center space-x-4 lg:space-x-6',
