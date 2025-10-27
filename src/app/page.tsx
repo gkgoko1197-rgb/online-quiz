@@ -57,9 +57,9 @@ export default function Home() {
       case 'scoring':
         return (
             <DialogContent>
-                <DialogHeader>
+                <DialogHeader className="text-center">
                     <DialogTitle>Automate Scoring & Grading</DialogTitle>
-                    <DialogDescription>Get instant results, track performance over time, and set custom grading criteria.</DialogDescription>
+                    <DialogDescription>Get instant results and track performance.</DialogDescription>
                 </DialogHeader>
                 <ScoreChart />
             </DialogContent>

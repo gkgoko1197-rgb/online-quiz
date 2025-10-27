@@ -1,10 +1,11 @@
+
 'use client';
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
-import { PieChart, Pie, Cell, ResponsiveContainer, Tooltip } from "recharts";
+import { PieChart, Pie, Cell, ResponsiveContainer, Tooltip, Label } from "recharts";
 import { Linkedin, Twitter, Facebook, Repeat, Lightbulb } from "lucide-react";
 import { getAdaptiveDifficulty } from "@/lib/actions";
 import { Skeleton } from "../ui/skeleton";
@@ -21,7 +22,7 @@ type AdaptiveDifficultyResult = {
   reason: string;
 } | null;
 
-const COLORS = ['#009688', '#F44336']; // Accent for correct, a red for incorrect
+const COLORS = ['hsl(var(--chart-1))', 'hsl(var(--muted))'];
 
 export function ResultsDisplay({ score, total, topic, difficulty }: ResultsDisplayProps) {
   const [adaptiveResult, setAdaptiveResult] = useState<AdaptiveDifficultyResult>(null);
@@ -59,28 +60,53 @@ export function ResultsDisplay({ score, total, topic, difficulty }: ResultsDispl
           <CardDescription>Here's how you did on the "{topic}" quiz.</CardDescription>
         </CardHeader>
         <CardContent className="space-y-8">
-          <div>
-            <div className="text-6xl font-bold text-primary">{percentage}%</div>
-            <p className="text-muted-foreground">You answered {score} out of {total} questions correctly.</p>
-          </div>
-
-          <div className="h-64">
+          <div className="h-64 w-full">
             <ResponsiveContainer width="100%" height="100%">
               <PieChart>
+                 <Tooltip 
+                    cursor={{ fill: 'hsl(var(--accent) / 0.5)'}}
+                    content={({ active, payload }) => {
+                      if (active && payload && payload.length) {
+                        return (
+                          <div className="bg-background/80 backdrop-blur-sm p-2 border rounded-lg shadow-lg">
+                            <p className="label">{`${payload[0].name} : ${payload[0].value}`}</p>
+                          </div>
+                        );
+                      }
+                      return null;
+                    }}
+                  />
                 <Pie
                   data={chartData}
                   cx="50%"
                   cy="50%"
                   labelLine={false}
+                  innerRadius={60}
                   outerRadius={80}
-                  fill="#8884d8"
+                  paddingAngle={2}
                   dataKey="value"
+                  strokeWidth={0}
                 >
                   {chartData.map((entry, index) => (
                     <Cell key={`cell-${index}`} fill={COLORS[index % COLORS.length]} />
                   ))}
+                   <Label
+                    content={({ viewBox }) => {
+                        if (viewBox && 'cx' in viewBox && 'cy' in viewBox) {
+                            return (
+                                <text x={viewBox.cx} y={viewBox.cy} textAnchor="middle" dominantBaseline="middle">
+                                    <tspan x={viewBox.cx} y={viewBox.cy} className="text-3xl font-bold fill-primary">
+                                        {`${percentage}%`}
+                                    </tspan>
+                                     <tspan x={viewBox.cx} y={viewBox.cy + 20} className="text-sm fill-muted-foreground">
+                                        {score}/{total} correct
+                                    </tspan>
+                                </text>
+                            );
+                        }
+                    }}
+                />
                 </Pie>
-                <Tooltip />
               </PieChart>
             </ResponsiveContainer>
           </div>
