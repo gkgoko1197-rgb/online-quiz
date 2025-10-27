@@ -106,14 +106,6 @@ export function StatsChart({ data }: StatsChartProps) {
             </AreaChart>
           </ResponsiveContainer>
         </div>
-        <div className="flex flex-wrap gap-x-4 gap-y-1 mt-4">
-            {topics.map(topic => (
-                <div key={topic} className="flex items-center gap-2 text-xs">
-                    <span className="w-2 h-2 rounded-full" style={{ backgroundColor: getTopicColor(topic) }}></span>
-                    <span className="capitalize">{topic}</span>
-                </div>
-            ))}
-        </div>
       </CardContent>
     </Card>
   );
