@@ -29,7 +29,7 @@ export default function CreateQuizPage() {
 
   return (
     <div className="grid grid-cols-1 lg:grid-cols-2 h-[calc(100vh-4rem)]">
-        <div className="overflow-y-auto p-8">
+        <div className="overflow-y-auto p-8 no-scrollbar">
             <div className="space-y-6">
                 <div className="mb-8">
                     <Image 
@@ -95,7 +95,7 @@ export default function CreateQuizPage() {
             </div>
         </div>
 
-        <div className="overflow-y-auto p-8 flex justify-center items-start">
+        <div className="overflow-y-auto p-8 flex justify-center items-start no-scrollbar">
             <div className="w-full max-w-md space-y-6">
                 <div className="text-center lg:text-left mb-4">
                     <h1 className="text-3xl md:text-4xl font-bold tracking-tight font-headline">Create a New Quiz</h1>
