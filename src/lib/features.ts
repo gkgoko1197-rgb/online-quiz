@@ -23,13 +23,11 @@ export const features = [
         slug: 'scoring', 
         icon: CheckCircle, 
         title: 'Automate Scoring & Grading', 
-        description: 'Get instant results for every quiz taker by pre-scoring your quiz questions.',
-        longDescription: 'Save hours of manual work with our automated scoring and grading system. Simply set the correct answers and assign points when creating your quiz, and we\'ll handle the rest. Results are calculated instantly and can be displayed to the user immediately upon completion.',
+        description: 'Get instant results for every quiz taker with automated scoring and weighted options.',
+        longDescription: 'Automatically calculates quiz results as soon as a user submits answers.',
         benefits: [
-            'Eliminate manual grading and save valuable time.',
-            'Provide immediate feedback to learners, enhancing engagement.',
-            'Ensure consistent and error-free scoring.',
-            'Customize result pages with scores, feedback, and certificates.'
+            'Displays marks, percentage, and grade instantly.',
+            'Allows setting up weighted scores for different question types (MCQ, True/False, etc.).'
         ],
         image: {
             src: 'https://picsum.photos/seed/scoring/1200/630',
@@ -40,13 +38,11 @@ export const features = [
         slug: 'security', 
         icon: ShieldCheck, 
         title: 'Secure Exams & Cheating Prevention', 
-        description: 'Create secure exams with single sign-on and anti-cheating settings, such as proctoring, shuffling & more.',
-        longDescription: 'Ensure the integrity of your assessments with a suite of advanced security features. From password protection to browser lockdown, we provide the tools you need to create a secure testing environment and prevent cheating. Ideal for certifications, pre-employment testing, and official exams.',
+        description: 'Create secure exams with a locked-down browser, AI monitoring, and content shuffling.',
+        longDescription: 'Uses full-screen locked mode — user can’t switch tabs or copy content.',
         benefits: [
-            'Randomize question and answer order to prevent copying.',
-            'Set time limits and prevent users from switching tabs.',
-            'Require login or single sign-on (SSO) for authorized access.',
-            'Utilize AI-powered proctoring for high-stakes exams.'
+            'AI monitors suspicious movements (optional webcam).',
+            'Shuffles question and answer order for every student.'
         ],
         image: {
             src: 'https://picsum.photos/seed/security/1200/630',
@@ -57,13 +53,11 @@ export const features = [
         slug: 'responsive', 
         icon: MonitorSmartphone, 
         title: 'Mobile & Desktop', 
-        description: 'ProProfs quizzes work great on any device, including computers, tablets, and smartphones.',
-        longDescription: 'Reach your audience wherever they are. Our quizzes are fully responsive and optimized for a flawless experience on any screen size, from the largest desktop monitors to the smallest smartphones. No apps to download, just a seamless web experience.',
+        description: 'Fully responsive quizzes that work smoothly on phones, tablets, and PCs with offline support.',
+        longDescription: 'Fully responsive — works smoothly on phones, tablets, and PCs.',
         benefits: [
-            'Deliver a consistent experience across all devices.',
-            'Allow users to take quizzes on the go.',
-            'Optimized for touch and mouse input.',
-            'No compromises on features or functionality for mobile users.'
+            'Detects device type and optimizes layout automatically.',
+            'Saves quiz progress locally if the device goes offline.'
         ],
         image: {
             src: 'https://picsum.photos/seed/responsive/1200/630',
@@ -74,13 +68,11 @@ export const features = [
         slug: 'lms', 
         icon: Presentation, 
         title: 'LMS, Instructors & Classrooms', 
-        description: 'Learning Management System complete with multiple instructors, online classroom & learner groups & management.',
-        longDescription: 'Go beyond simple quizzes with our integrated Learning Management System (LMS) features. Create online classrooms, manage learner groups, assign quizzes, and track progress all in one place. Add multiple instructors and assign them to specific groups or courses.',
+        description: 'Manage classrooms, assign quizzes to learner groups, and track class-wise analytics.',
+        longDescription: 'Instructors can create and manage classrooms.',
         benefits: [
-            'Organize users into groups for targeted learning paths.',
-            'Track completion rates and performance across your organization.',
-            'Collaborate with other instructors and administrators.',
-            'Create a central hub for all your training and assessment materials.'
+            'Assign quizzes to specific groups of learners.',
+            'Track class-wise analytics and performance reports.'
         ],
         image: {
             src: 'https://picsum.photos/seed/lms/1200/630',
@@ -91,13 +83,11 @@ export const features = [
         slug: 'integrations', 
         icon: Puzzle, 
         title: 'Integrations & API', 
-        description: 'Integrate with your favorite marketing tools, such as Mailchimp, Salesforce, and more.',
-        longDescription: 'Connect QuizMe to the tools you already use and love. Our platform supports a wide range of integrations with popular marketing automation, CRM, and email marketing services. You can also leverage our robust API for custom solutions and data synchronization.',
+        description: 'Integrate with popular tools and use our API for custom connections.',
+        longDescription: 'Integrate with Google Classroom, Zoom, or Microsoft Teams.',
         benefits: [
-            'Automatically sync lead data with your CRM.',
-            'Add quiz takers to your email marketing lists.',
-            'Connect with thousands of other apps via Zapier.',
-            'Build custom workflows with our flexible developer API.'
+            'Allow API connections for adding new users or fetching results externally.',
+            'Export scores as CSV or JSON.'
         ],
         image: {
             src: 'https://picsum.photos/seed/integrations/1200/630',
@@ -108,13 +98,11 @@ export const features = [
         slug: 'certificates', 
         icon: Award, 
         title: 'Automated Certification', 
-        description: 'Automatically award custom certificates featuring your logo and signature based on the score achieved.',
-        longDescription: 'Recognize achievement and formalize learning with automated, custom certificates. Award professional-looking certificates to users who pass your quizzes. Customize templates with your branding, and set the passing score required for a certificate to be issued.',
+        description: 'Automatically award custom, downloadable certificates upon quiz completion.',
+        longDescription: 'Generates a digital certificate after quiz completion.',
         benefits: [
-            'Motivate learners with a tangible reward for completion.',
-            'Create beautiful, branded certificates in minutes.',
-            'Automatically email PDF certificates to successful participants.',
-            'Provide verifiable credentials for training and compliance programs.'
+            'Includes logo, signature, and auto-filled name + score.',
+            'Certificates downloadable in PDF or shareable via email.'
         ],
         image: {
             src: 'https://picsum.photos/seed/certificates/1200/630',
@@ -125,13 +113,11 @@ export const features = [
         slug: 'languages', 
         icon: Languages, 
         title: 'English, Spanish & 70+ Languages', 
-        description: 'Train and assess your globally distributed teams in 70+ interface languages.',
-        longDescription: 'Engage a global audience by offering your quizzes in their native language. Our quiz player interface is available in over 70 languages, allowing you to create and deliver assessments to users all around the world with ease and clarity.',
+        description: 'Deliver quizzes in over 70 languages with auto-detection and RTL support.',
+        longDescription: 'Language switcher button available on every page.',
         benefits: [
-            'Improve accessibility and comprehension for a global audience.',
-            'Easily switch between languages from a dropdown menu.',
-            'Support for both left-to-right (LTR) and right-to-left (RTL) languages.',
-            'Manage translations for your quiz content within the platform.'
+            'Auto-detects user’s browser language and applies it.',
+            'Supports RTL (right-to-left) languages like Arabic.'
         ],
         image: {
             src: 'https://picsum.photos/seed/languages/1200/630',
@@ -142,13 +128,11 @@ export const features = [
         slug: 'analytics',
         icon: BarChart, 
         title: 'Reports & Analytics', 
-        description: 'Get in-depth AI reports and insightful statistics on question difficulty, learner behavior, etc.',
-        longDescription: 'Gain deep insights into learner performance and quiz effectiveness with our powerful analytics dashboard. Track scores, completion rates, and user responses. Identify knowledge gaps and improve your content with question-level statistics and AI-generated reports.',
+        description: 'Get AI-powered insights, graphical reports, and exportable data on learner performance.',
+        longDescription: 'AI-powered insights show strong and weak topics per student.',
         benefits: [
-            'View detailed reports for individual users and groups.',
-            'Analyze performance trends over time.',
-            'Identify which questions are most difficult for your learners.',
-            'Export your data for further analysis or reporting.'
+            'Graphs for attempts, accuracy, and completion time.',
+            'Export analytics for admin or teacher review.'
         ],
         image: {
             src: 'https://picsum.photos/seed/analytics/1200/630',
