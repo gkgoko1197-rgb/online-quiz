@@ -1,0 +1,66 @@
+
+[
+  {
+    "slug": "branding-and-themes",
+    "icon": "Palette",
+    "title": "Branding & Themes",
+    "description": "Personalize your quizzes by adding a beautiful custom theme featuring your brand's logo & colors.",
+    "details": "<h3>Fully Customize Your Quizzes</h3><p>Make every quiz your own. With our powerful branding and theme options, you can align the look and feel of your quizzes with your brand identity. Upload your logo, choose your brand colors, and select from a variety of fonts to create a seamless experience for your audience. A consistent brand experience builds trust and recognition.</p>"
+  },
+  {
+    "slug": "automate-scoring-and-grading",
+    "icon": "Cog",
+    "title": "Automate Scoring & Grading",
+    "description": "Get instant results for every quiz taker by pre-scoring your quiz questions.",
+    "details": "<h3>Instant Feedback, Zero Hassle</h3><p>Save countless hours with automated scoring. Set correct answers and assign point values to questions, and we'll do the rest. Quiz takers get their results instantly upon completion, providing immediate feedback and improving the learning experience. You get detailed reports without the manual grading workload.</p>"
+  },
+  {
+    "slug": "secure-exams-and-cheating-prevention",
+    "icon": "ShieldCheck",
+    "title": "Secure Exams & Cheating Prevention",
+    "description": "Create secure exams with single sign-on and anti-cheating settings, such as proctoring, shuffling & more.",
+    "details": "<h3>Maintain Exam Integrity</h3><p>Ensure your assessments are fair and secure. We offer a suite of tools to prevent cheating, including question and answer shuffling, time limits, and browser lockdown. For high-stakes exams, enable single sign-on (SSO) and advanced proctoring features to verify identity and monitor test-takers.</p>"
+  },
+  {
+    "slug": "mobile-and-desktop",
+    "icon": "MonitorSmartphone",
+    "title": "Mobile & Desktop",
+    "description": "ProProfs quizzes work great on any device, including computers, tablets, and smartphones.",
+    "details": "<h3>Accessible Anywhere, Anytime</h3><p>Reach your audience wherever they are. Our quizzes are fully responsive and optimized for a flawless experience on desktops, tablets, and smartphones. No downloads or special apps required. Your quizzes will look and work great on any screen size, ensuring maximum accessibility and completion rates.</p>"
+  },
+  {
+    "slug": "lms-instructors-and-classrooms",
+    "icon": "Presentation",
+    "title": "LMS, Instructors & Classrooms",
+    "description": "Learning Management System complete with multiple instructors, online classroom & learner groups & management.",
+    "details": "<h3>A Complete Learning Ecosystem</h3><p>Go beyond simple quizzes with our integrated Learning Management System (LMS). Create online classrooms, manage learner groups, and assign roles for multiple instructors. Track progress, deliver courses, and manage your entire training program from a single, centralized platform designed for collaboration and scale.</p>"
+  },
+  {
+    "slug": "integrations-and-api",
+    "icon": "Puzzle",
+    "title": "Integrations & API",
+    "description": "Integrate with your favorite marketing tools, such as Mailchimp, Salesforce, and more.",
+    "details": "<h3>Connect Your Workflow</h3><p>Streamline your data and automate your processes. Our platform integrates seamlessly with popular marketing automation, CRM, and email marketing tools. Use our flexible API to build custom connections, send quiz data to your existing systems, and create a fully integrated workflow that saves you time and effort.</p>"
+  },
+  {
+    "slug": "automated-certification",
+    "icon": "Award",
+    "title": "Automated Certification",
+    "description": "Automatically award custom certificates featuring your logo and signature based on the score achieved.",
+    "details": "<h3>Reward Achievement Instantly</h3><p>Recognize and validate learning with custom certificates. Automatically generate and award professional, branded certificates to users who pass your quizzes or courses. Set a passing score, design your certificate with your logo and signature, and let our system handle the rest. It's a great way to motivate learners and provide tangible proof of their accomplishments.</p>"
+  },
+  {
+    "slug": "english-spanish-and-70-plus-languages",
+    "icon": "Languages",
+    "title": "English, Spanish & 70+ Languages",
+    "description": "Train and assess your globally distributed teams in 70+ interface languages.",
+    "details": "<h3>Speak Your Audience's Language</h3><p>Engage a global audience by offering quizzes in their native language. Our platform supports over 70 interface languages, allowing you to create and deliver assessments to your distributed teams and international users. This ensures clarity, improves user experience, and leads to more accurate and reliable results.</p>"
+  },
+  {
+    "slug": "reports-and-analytics",
+    "icon": "BarChart",
+    "title": "Reports & Analytics",
+    "description": "Get in-depth AI reports and insightful statistics on question difficulty, learner behavior, etc.",
+    "details": "<h3>Data-Driven Insights</h3><p>Unlock the power of your quiz data. Dive deep into our comprehensive reports and analytics to understand learner performance, question difficulty, and engagement patterns. Identify knowledge gaps, track progress over time, and make informed decisions to improve your training materials and learning outcomes. Our AI-powered insights help you see what's working and where to focus your efforts.</p>"
+  }
+]
