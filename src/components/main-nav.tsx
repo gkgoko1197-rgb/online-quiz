@@ -7,7 +7,6 @@ import { cn } from '@/lib/utils';
 
 const routes = [
   { href: '/', label: 'Home' },
-  { href: '/features', label: 'Features' },
   { href: '/quiz/create', label: 'Create Quiz' },
   { href: '/profile', label: 'Profile' },
 ];
