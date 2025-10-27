@@ -1,5 +1,5 @@
 
-import { Palette, CheckCircle, ShieldCheck, MonitorSmartphone, Presentation, Puzzle, Award, Languages, BarChart } from "lucide-react";
+import { Palette, CheckCircle, ShieldCheck, MonitorSmartphone, Award, Languages } from "lucide-react";
 
 export const features = [
     { 
@@ -65,36 +65,6 @@ export const features = [
         }
     },
     { 
-        slug: 'lms', 
-        icon: Presentation, 
-        title: 'LMS, Instructors & Classrooms', 
-        description: 'Manage classrooms, assign quizzes to learner groups, and track class-wise analytics.',
-        longDescription: 'Instructors can create and manage classrooms.',
-        benefits: [
-            'Assign quizzes to specific groups of learners.',
-            'Track class-wise analytics and performance reports.'
-        ],
-        image: {
-            src: 'https://picsum.photos/seed/lms/1200/630',
-            hint: 'online classroom'
-        }
-    },
-    { 
-        slug: 'integrations', 
-        icon: Puzzle, 
-        title: 'Integrations & API', 
-        description: 'Integrate with popular tools and use our API for custom connections.',
-        longDescription: 'Integrate with Google Classroom, Zoom, or Microsoft Teams.',
-        benefits: [
-            'Allow API connections for adding new users or fetching results externally.',
-            'Export scores as CSV or JSON.'
-        ],
-        image: {
-            src: 'https://picsum.photos/seed/integrations/1200/630',
-            hint: 'api puzzle'
-        }
-    },
-    { 
         slug: 'certificates', 
         icon: Award, 
         title: 'Automated Certification', 
@@ -122,21 +92,6 @@ export const features = [
         image: {
             src: 'https://picsum.photos/seed/languages/1200/630',
             hint: 'globe languages'
-        }
-    },
-    { 
-        slug: 'analytics',
-        icon: BarChart, 
-        title: 'Reports & Analytics', 
-        description: 'Get AI-powered insights, graphical reports, and exportable data on learner performance.',
-        longDescription: 'AI-powered insights show strong and weak topics per student.',
-        benefits: [
-            'Graphs for attempts, accuracy, and completion time.',
-            'Export analytics for admin or teacher review.'
-        ],
-        image: {
-            src: 'https://picsum.photos/seed/analytics/1200/630',
-            hint: 'dashboard charts'
         }
     },
 ];
