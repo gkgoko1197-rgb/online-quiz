@@ -37,23 +37,6 @@ export const features = [
         }
     },
     { 
-        slug: 'certificates', 
-        icon: Award, 
-        title: 'Automated Certification', 
-        description: 'Automatically award custom, downloadable certificates upon quiz completion.',
-        longDescription: 'Reward achievements and validate learning with automated certification. Our platform generates a professional, custom-branded digital certificate as soon as a user successfully completes a quiz. Certificates can be downloaded or shared directly.',
-        benefits: [
-            'Generates a digital certificate after quiz completion.',
-            'Includes logo, signature, and auto-filled name + score.',
-            'Certificates downloadable in PDF or shareable via email.',
-            'Set custom passing scores to unlock certificates.'
-        ],
-        image: {
-            src: 'https://picsum.photos/seed/certificates/1200/630',
-            hint: 'certificate award'
-        }
-    },
-    { 
         slug: 'languages', 
         icon: Languages, 
         title: 'English, Spanish & 70+ Languages', 
