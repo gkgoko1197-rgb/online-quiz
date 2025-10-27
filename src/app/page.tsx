@@ -11,13 +11,24 @@ import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious
 import { Categories } from "@/components/categories";
 import { Faq } from "./faq/page";
 import { Footer } from "@/components/footer";
-import features from '@/lib/features.json';
 
 const popularTopics = placeholderImages.placeholderImages.slice(0, 5);
 const heroImage = placeholderImages.creepyAnimeGirl;
 const scoredQuizImage = placeholderImages.scoredQuiz;
 const personalityQuizImage = placeholderImages.personalityQuiz;
 const happyPeopleImages = placeholderImages.happyPeople;
+
+const features = [
+    { slug: 'branding', icon: Palette, title: 'Branding & Themes', description: 'Personalize your quizzes by adding a beautiful custom theme featuring your brand\'s logo & colors.' },
+    { slug: 'scoring', icon: CheckCircle, title: 'Automate Scoring & Grading', description: 'Get instant results for every quiz taker by pre-scoring your quiz questions.' },
+    { slug: 'security', icon: ShieldCheck, title: 'Secure Exams & Cheating Prevention', description: 'Create secure exams with single sign-on and anti-cheating settings, such as proctoring, shuffling & more.' },
+    { slug: 'responsive', icon: MonitorSmartphone, title: 'Mobile & Desktop', description: 'ProProfs quizzes work great on any device, including computers, tablets, and smartphones.' },
+    { slug: 'lms', icon: Presentation, title: 'LMS, Instructors & Classrooms', description: 'Learning Management System complete with multiple instructors, online classroom & learner groups & management.' },
+    { slug: 'integrations', icon: Puzzle, title: 'Integrations & API', description: 'Integrate with your favorite marketing tools, such as Mailchimp, Salesforce, and more.' },
+    { slug: 'certificates', icon: Award, title: 'Automated Certification', description: 'Automatically award custom certificates featuring your logo and signature based on the score achieved.' },
+    { slug: 'languages', icon: Languages, title: 'English, Spanish & 70+ Languages', description: 'Train and assess your globally distributed teams in 70+ interface languages.' },
+    { slug: 'analytics', icon: BarChart, title: 'Reports & Analytics', description: 'Get in-depth AI reports and insightful statistics on question difficulty, learner behavior, etc.' },
+];
 
 
 export default function Home() {
@@ -57,7 +68,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section id="quiz-types" className="py-16 md:py-24 bg-background" style={{ marginTop: '0' }}>
+      <section id="quiz-types" className="py-16 md:py-24 bg-background" style={{ marginTop: '0%' }}>
         <div className="container mx-auto px-4">
           
           <div className="grid md:grid-cols-2 gap-12 items-center">
@@ -156,19 +167,17 @@ export default function Home() {
             <p className="text-xl font-bold text-center mb-8 text-primary">Exams & Assessments</p>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
               {features.map((feature) => (
-                <Link href={`/features/${feature.slug}`} key={feature.slug}>
-                  <Card className="text-center h-full hover:bg-accent transition-colors">
-                      <CardHeader>
-                          <div className="mx-auto bg-primary/20 text-primary p-2 rounded-lg w-fit">
-                            <feature.icon className="h-6 w-6" />
-                          </div>
-                          <CardTitle className="text-lg pt-2">{feature.title}</CardTitle>
-                      </CardHeader>
-                      <CardContent>
-                          <p className="text-muted-foreground text-sm">{feature.description}</p>
-                      </CardContent>
-                  </Card>
-                </Link>
+                <Card key={feature.slug} className="text-center h-full hover:bg-accent transition-colors">
+                  <CardHeader>
+                      <div className="mx-auto bg-primary/20 text-primary p-2 rounded-lg w-fit">
+                        <feature.icon className="h-6 w-6" />
+                      </div>
+                      <CardTitle className="text-lg pt-2">{feature.title}</CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                      <p className="text-muted-foreground text-sm">{feature.description}</p>
+                  </CardContent>
+                </Card>
               ))}
             </div>
             <div className="text-center mt-10 flex justify-center items-center gap-4">
@@ -218,7 +227,7 @@ export default function Home() {
 
       <Footer />
 
-      <section className="bg-black text-white py-8">
+      <section className="py-8 bg-black text-white">
         <div className="container mx-auto px-4 text-center">
           <h2 className="text-3xl font-bold mb-4 font-headline">Ready to Test Your Knowledge?</h2>
           <p className="text-lg mb-8 opacity-80">Create your first quiz and start your learning adventure today.</p>
