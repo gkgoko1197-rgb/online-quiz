@@ -1,43 +1,54 @@
+
 'use client';
 
 import { useEffect, useState } from "react";
-import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
-import { Check, Palette } from "lucide-react";
+import { Check, Moon, Palette, Sun } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 const themes = [
-  { name: "Default", class: "theme-default" },
+  { name: "Light", class: "light" },
+  { name: "Dark", class: "dark" },
   { name: "Romantic", class: "theme-romantic" },
   { name: "Oceanic", class: "theme-oceanic" },
   { name: "Forest", class: "theme-forest" },
 ];
 
 export function ThemeSwitcher() {
-  const [activeTheme, setActiveTheme] = useState("theme-default");
+  const [activeTheme, setActiveTheme] = useState("light");
 
   useEffect(() => {
-    // On mount, remove any theme classes to apply default
-    document.documentElement.classList.remove(...themes.map(t => t.class));
-    // Set the theme from localStorage if it exists
-    const savedTheme = localStorage.getItem("theme") || "theme-default";
-    setActiveTheme(savedTheme);
-    if (savedTheme !== "theme-default") {
-      document.documentElement.classList.add(savedTheme);
-    }
+    // On mount, set theme from localStorage or default to light
+    const savedTheme = localStorage.getItem("theme") || "light";
+    handleThemeChange(savedTheme, false);
   }, []);
 
-  const handleThemeChange = (themeClass: string) => {
-    // Remove all other theme classes
-    document.documentElement.classList.remove(...themes.map(t => t.class));
-    // Add the new theme class if it's not the default
-    if (themeClass !== "theme-default") {
+  const handleThemeChange = (themeClass: string, save: boolean = true) => {
+    // Remove all theme classes
+    document.documentElement.classList.remove(...themes.map(t => t.class).filter(c => c !== 'light'));
+    
+    if (themeClass === 'dark') {
+      document.documentElement.classList.add('dark');
+    } else if (themeClass !== 'light') {
       document.documentElement.classList.add(themeClass);
     }
-    // Save to state and localStorage
+    
     setActiveTheme(themeClass);
-    localStorage.setItem("theme", themeClass);
+    if (save) {
+      localStorage.setItem("theme", themeClass);
+    }
   };
+
+  const getIcon = (themeClass: string) => {
+    switch (themeClass) {
+        case 'light':
+            return <Sun className="h-5 w-5" />;
+        case 'dark':
+            return <Moon className="h-5 w-5" />;
+        default:
+            return <Palette className="h-5 w-5" />;
+    }
+  }
 
   return (
     <div className="space-y-4">
@@ -55,7 +66,7 @@ export function ThemeSwitcher() {
             onClick={() => handleThemeChange(theme.class)}
           >
             <div className="flex items-center gap-2">
-              <Palette className="h-5 w-5" />
+              {getIcon(theme.class)}
               <span className="font-medium">{theme.name}</span>
             </div>
             {activeTheme === theme.class && <Check className="h-5 w-5 text-primary" />}
