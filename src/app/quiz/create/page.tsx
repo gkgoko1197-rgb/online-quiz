@@ -2,97 +2,54 @@
 'use client';
 
 import { CreateQuizForm } from "@/components/quiz/create-quiz-form";
-import { BrainCircuit, Check, Percent, Target } from "lucide-react";
-import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
-import { StatsChart } from "@/components/profile/stats-chart";
-import { RecentQuizzes } from "@/components/profile/recent-quizzes";
-import type { QuizHistory } from "@/lib/types";
+import Image from "next/image";
+import placeholderImages from "@/lib/placeholder-images.json";
 
-// Mock data for quiz history (copied from profile page)
-const quizHistory: QuizHistory[] = [
-  { id: '1', topic: 'Space', score: 8, totalQuestions: 10, date: '2024-05-20', averageScore: 6 },
-  { id: '2', topic: 'History', score: 6, totalQuestions: 10, date: '2024-05-18', averageScore: 7 },
-  { id: '3', topic: 'Science', score: 9, totalQuestions: 10, date: '2024-05-15', averageScore: 8 },
-  { id: '4', topic: 'Geography', score: 7, totalQuestions: 10, date: '2024-05-12', averageScore: 9 },
-  { id: '5', topic: 'Art', score: 5, totalQuestions: 10, date: '2024-05-10', averageScore: 5 },
-];
-
+const createQuizImage = placeholderImages.scoredQuiz;
 
 export default function CreateQuizPage() {
-  const overallScore = quizHistory.reduce((acc, q) => acc + q.score, 0);
-  const totalQuestions = quizHistory.reduce((acc, q) => acc + q.totalQuestions, 0);
-  const averagePerformance = totalQuestions > 0 ? (overallScore / totalQuestions) * 100 : 0;
-  const topicsCovered = new Set(quizHistory.map(q => q.topic)).size;
-
   return (
-    <div className="container mx-auto px-4 py-8 md:py-12">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-            {/* Left Column: Dashboard Content */}
-            <div className="space-y-6">
-                <div className="mb-8">
-                    <h1 className="text-3xl font-bold font-headline mb-2">Dashboard</h1>
-                </div>
-
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 mb-6">
-                    <Card className="bg-blue-500 text-blue-50">
-                        <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-                            <CardTitle className="text-sm font-medium">Quizzes Taken</CardTitle>
-                            <Target className="h-4 w-4 text-blue-200" />
-                        </CardHeader>
-                        <CardContent>
-                            <div className="text-2xl font-bold">{quizHistory.length}</div>
-                            <p className="text-xs text-blue-200">Total quizzes completed</p>
-                        </CardContent>
-                    </Card>
-                    <Card className="bg-yellow-500 text-yellow-50">
-                        <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-                            <CardTitle className="text-sm font-medium">Average Score</CardTitle>
-                            <Percent className="h-4 w-4 text-yellow-200" />
-                        </CardHeader>
-                        <CardContent>
-                            <div className="text-2xl font-bold">{averagePerformance.toFixed(0)}%</div>
-                            <p className="text-xs text-yellow-200">Across all quizzes</p>
-                        </CardContent>
-                    </Card>
-                    <Card className="bg-red-500 text-red-50">
-                        <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-                            <CardTitle className="text-sm font-medium">Correct Answers</CardTitle>
-                            <Check className="h-4 w-4 text-red-200" />
-                        </CardHeader>
-                        <CardContent>
-                            <div className="text-2xl font-bold">{overallScore}</div>
-                            <p className="text-xs text-red-200">Total questions answered correctly</p>
-                        </CardContent>
-                    </Card>
-                    <Card className="bg-purple-500 text-purple-50">
-                        <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-                            <CardTitle className="text-sm font-medium">Topics Covered</CardTitle>
-                            <BrainCircuit className="h-4 w-4 text-purple-200" />
-                        </CardHeader>
-                        <CardContent>
-                            <div className="text-2xl font-bold">{topicsCovered}</div>
-                            <p className="text-xs text-purple-200">Unique subjects explored</p>
-                        </CardContent>
-                    </Card>
-                </div>
-
-                <div className="space-y-6">
-                    <StatsChart data={quizHistory}/>
-                    <RecentQuizzes data={quizHistory} />
-                </div>
-            </div>
-
-            {/* Right Column: Create Quiz Form */}
-            <div>
-                <div className="text-center lg:text-left mb-8">
-                    <h1 className="text-3xl md:text-4xl font-bold tracking-tight font-headline">Create a New Quiz</h1>
-                    <p className="text-muted-foreground mt-2">
-                        Tell us what you want to learn, and we'll generate a quiz just for you.
-                    </p>
-                </div>
-                <CreateQuizForm />
-            </div>
+    <div className="relative h-[calc(100vh-4rem)] overflow-hidden md:grid md:grid-cols-2">
+      {/* Left Column: Image */}
+      <div className="relative hidden h-full flex-col bg-muted p-10 text-white dark:border-r md:flex">
+        <div className="absolute inset-0 bg-zinc-900" />
+        <div className="relative z-20 flex items-center text-lg font-medium">
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            className="mr-2 h-6 w-6"
+          >
+            <path d="M15 6v12a3 3 0 1 0 3-3H6a3 3 0 1 0 3 3V6a3 3 0 1 0-3 3h12a3 3 0 1 0-3-3" />
+          </svg>
+          Vortex Quizzes
         </div>
+        <div className="relative z-20 mt-auto">
+          <blockquote className="space-y-2">
+            <p className="text-lg">
+              &ldquo;The beautiful thing about learning is that no one can take it away from you.&rdquo;
+            </p>
+            <footer className="text-sm">B.B. King</footer>
+          </blockquote>
+        </div>
+      </div>
+
+      {/* Right Column: Create Quiz Form */}
+      <div className="container relative flex h-full flex-col items-center justify-center lg:px-0 overflow-y-auto">
+        <div className="mx-auto flex w-full flex-col justify-center space-y-6 sm:w-[400px] py-12">
+            <div className="text-center lg:text-left mb-4">
+                <h1 className="text-3xl md:text-4xl font-bold tracking-tight font-headline">Create a New Quiz</h1>
+                <p className="text-muted-foreground mt-2">
+                    Tell us what you want to learn, and we'll generate a quiz just for you.
+                </p>
+            </div>
+            <CreateQuizForm />
+        </div>
+      </div>
     </div>
   );
 }
