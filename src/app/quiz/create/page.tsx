@@ -7,6 +7,8 @@ import { RecentQuizzes } from "@/components/profile/recent-quizzes";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { BrainCircuit, Check, Percent, Target } from "lucide-react";
 import type { QuizHistory } from "@/lib/types";
+import Image from "next/image";
+import placeholderImages from "@/lib/placeholder-images.json";
 
 // Mock data for quiz history
 const quizHistory: QuizHistory[] = [
@@ -16,6 +18,8 @@ const quizHistory: QuizHistory[] = [
   { id: '4', topic: 'Geography', score: 7, totalQuestions: 10, date: '2024-05-12', averageScore: 9 },
   { id: '5', topic: 'Art', score: 5, totalQuestions: 10, date: '2024-05-10', averageScore: 5 },
 ];
+
+const createImage = placeholderImages.scoredQuiz;
 
 export default function CreateQuizPage() {
     const overallScore = quizHistory.reduce((acc, q) => acc + q.score, 0);
@@ -27,6 +31,16 @@ export default function CreateQuizPage() {
     <div className="container mx-auto px-4 py-8 md:py-12">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
             <div className="space-y-6">
+                <div className="mb-8">
+                    <Image 
+                        src={createImage.imageUrl}
+                        alt={createImage.description}
+                        width={600}
+                        height={400}
+                        className="rounded-lg object-cover w-full"
+                        data-ai-hint={createImage.imageHint}
+                    />
+                </div>
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-2 gap-6">
                     <Card className="bg-blue-500 text-blue-50">
                     <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
