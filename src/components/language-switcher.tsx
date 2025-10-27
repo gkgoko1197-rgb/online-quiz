@@ -3,7 +3,7 @@
 
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
-import { useState } from 'react';
+import { useLanguage } from './language-provider';
 
 const languages = [
   { name: 'English', code: 'en' },
@@ -15,7 +15,7 @@ const languages = [
 ];
 
 export function LanguageSwitcher() {
-  const [selectedLanguage, setSelectedLanguage] = useState('en');
+  const { language, setLanguage } = useLanguage();
 
   return (
     <div className="grid grid-cols-2 gap-4">
@@ -23,10 +23,10 @@ export function LanguageSwitcher() {
         <Button
           key={lang.code}
           variant="outline"
-          onClick={() => setSelectedLanguage(lang.code)}
+          onClick={() => setLanguage(lang.code)}
           className={cn(
             'justify-start',
-            selectedLanguage === lang.code && 'border-primary ring-2 ring-primary'
+            language === lang.code && 'border-primary ring-2 ring-primary'
           )}
         >
           {lang.name}

@@ -1,0 +1,51 @@
+
+{
+  "hero": {
+    "title": "USE YOUR SUPER POWER",
+    "subtitle": "Sharpen your mind — it’s quiz time!",
+    "cta": "Start Now"
+  },
+  "scoredQuiz": {
+    "title": "Create a Scored Quiz",
+    "subtitle": "Test skills & track learning progress",
+    "description": "Create assessments, secure exams, and practice tests with automated grading and cheating prevention. Assess knowledge, skills, understanding, retention, and learning challenges with auto-generated reports and stats.",
+    "benefit1": "Test knowledge, skills & cognitive ability",
+    "benefit2": "Create training assessments or quizzes",
+    "benefit3": "Streamline & empower your hiring process",
+    "cta": "Create a Scored Quiz"
+  },
+  "personalityQuiz": {
+    "title": "Create a Personality Quiz",
+    "subtitle": "Assess personality & behavioral traits",
+    "description": "Analyze employees' or job candidates' personality and temperament. Ensure you hire people that fit your company culture and values and improve team management by understanding employees' leadership, communication, and conflict management styles.",
+    "benefit1": "Evaluate employees' or candidates' personality",
+    "benefit2": "Improve culture fit & reduce turnover",
+    "benefit3": "Enhance leadership & team management",
+    "cta": "Create a Personality Quiz"
+  },
+  "allInOne": {
+    "title": "Everything You Need to Create Online Quizzes,",
+    "subtitle": "Exams & Assessments",
+    "ctaFree": "Get Started Free",
+    "ctaViewAll": "View All Features"
+  },
+  "features": {
+    "branding": {
+      "title": "Branding & Themes",
+      "description": "Personalize your quizzes by adding a beautiful custom theme featuring your brand's logo & colors."
+    },
+    "security": {
+      "title": "Secure Exams & Cheating Prevention",
+      "description": "Create secure exams with a locked-down browser, AI monitoring, and content shuffling."
+    },
+    "languages": {
+      "title": "English, Spanish & 70+ Languages",
+      "description": "Deliver quizzes in over 70 languages with auto-detection and RTL support."
+    }
+  },
+  "finalCta": {
+    "title": "Ready to Test Your Knowledge?",
+    "subtitle": "Create your first quiz and start your learning adventure today.",
+    "cta": "Get Started for Free"
+  }
+}

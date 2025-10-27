@@ -16,12 +16,14 @@ import { ThemeSwitcher } from "@/components/theme-switcher";
 import { LanguageSwitcher } from "@/components/language-switcher";
 import { CertificateViewer } from "@/components/certificate-viewer";
 import { ScoreChart } from "@/components/quiz/score-chart";
+import { useTranslation } from "@/hooks/use-translation";
 
 const heroImage = placeholderImages.creepyAnimeGirl;
 const scoredQuizImage = placeholderImages.scoredQuiz;
 const personalityQuizImage = placeholderImages.personalityQuiz;
 
 export default function Home() {
+  const { t } = useTranslation();
 
   const renderFeatureContent = (slug: string) => {
     switch (slug) {
@@ -43,26 +45,6 @@ export default function Home() {
             </DialogHeader>
             <LanguageSwitcher />
           </DialogContent>
-        );
-      case 'certificates':
-        return (
-          <DialogContent className="max-w-3xl">
-            <DialogHeader>
-              <DialogTitle>Automated Certification</DialogTitle>
-              <DialogDescription>Award custom certificates upon quiz completion.</DialogDescription>
-            </DialogHeader>
-            <CertificateViewer />
-          </DialogContent>
-        );
-      case 'scoring':
-        return (
-            <DialogContent>
-                <DialogHeader className="text-center">
-                    <DialogTitle>Automate Scoring & Grading</DialogTitle>
-                    <DialogDescription>Get instant results and track performance.</DialogDescription>
-                </DialogHeader>
-                <ScoreChart />
-            </DialogContent>
         );
       default:
         const feature = features.find(f => f.slug === slug);
@@ -87,15 +69,15 @@ export default function Home() {
           <div className="grid md:grid-cols-2 gap-8 items-center" style={{ marginTop: "0%", padding: '0' }}>
             <div className="flex-1 max-w-2xl">
               <h1 className="text-4xl md:text-6xl font-bold tracking-tighter mb-4 font-headline text-white">
-                USE YOUR SUPER POWER
+                {t('hero.title')}
               </h1>
               <p className="text-lg md:text-xl text-slate-200 mb-8">
-                Sharpen your mind — it’s quiz time!
+                {t('hero.subtitle')}
               </p>
               <div className="flex gap-4">
                 <Button asChild size="lg" variant="secondary" className="bg-yellow-400 hover:bg-yellow-500 text-black">
                   <Link href="/quiz/create">
-                    Start Now <ArrowRight className="ml-2 h-5 w-5" />
+                    {t('hero.cta')} <ArrowRight className="ml-2 h-5 w-5" />
                   </Link>
                 </Button>
               </div>
@@ -131,28 +113,28 @@ export default function Home() {
               />
             </div>
             <div className="md:col-span-1">
-              <h3 className="text-2xl font-semibold mb-2">Create a Scored Quiz</h3>
-              <p className="text-lg text-muted-foreground mb-4">Test skills &amp; track learning progress</p>
+              <h3 className="text-2xl font-semibold mb-2">{t('scoredQuiz.title')}</h3>
+              <p className="text-lg text-muted-foreground mb-4">{t('scoredQuiz.subtitle')}</p>
               <p className="text-muted-foreground mb-6">
-                Create assessments, secure exams, and practice tests with automated grading and cheating prevention. Assess knowledge, skills, understanding, retention, and learning challenges with auto-generated reports and stats.
+                {t('scoredQuiz.description')}
               </p>
               <ul className="space-y-3 mb-8">
                 <li className="flex items-center gap-2">
                   <Check className="h-5 w-5 text-green-500" />
-                  <span>Test knowledge, skills &amp; cognitive ability</span>
+                  <span>{t('scoredQuiz.benefit1')}</span>
                 </li>
                 <li className="flex items-center gap-2">
                   <Check className="h-5 w-5 text-green-500" />
-                  <span>Create training assessments or quizzes</span>
+                  <span>{t('scoredQuiz.benefit2')}</span>
                 </li>
                 <li className="flex items-center gap-2">
                   <Check className="h-5 w-5 text-green-500" />
-                  <span>Streamline &amp; empower your hiring process</span>
+                  <span>{t('scoredQuiz.benefit3')}</span>
                 </li>
               </ul>
               <Button asChild>
                 <Link href="/quiz/create">
-                  Create a Scored Quiz
+                  {t('scoredQuiz.cta')}
                 </Link>
               </Button>
             </div>
@@ -164,28 +146,28 @@ export default function Home() {
         <div className="container mx-auto px-4">
           <div className="grid md:grid-cols-2 gap-12 items-center">
             <div className="order-2 md:order-1">
-              <h3 className="text-2xl font-semibold mb-2">Create a Personality Quiz</h3>
-              <p className="text-lg text-muted-foreground mb-4">Assess personality &amp; behavioral traits</p>
+              <h3 className="text-2xl font-semibold mb-2">{t('personalityQuiz.title')}</h3>
+              <p className="text-lg text-muted-foreground mb-4">{t('personalityQuiz.subtitle')}</p>
               <p className="text-muted-foreground mb-6">
-                Analyze employees' or job candidates' personality and temperament. Ensure you hire people that fit your company culture and values and improve team management by understanding employees' leadership, communication, and conflict management styles.
+                {t('personalityQuiz.description')}
               </p>
               <ul className="space-y-3 mb-8">
                 <li className="flex items-center gap-2">
                   <Check className="h-5 w-5 text-green-500" />
-                  <span>Evaluate employees' or candidates' personality</span>
+                  <span>{t('personalityQuiz.benefit1')}</span>
                 </li>
                 <li className="flex items-center gap-2">
                   <Check className="h-5 w-5 text-green-500" />
-                  <span>Improve culture fit &amp; reduce turnover</span>
+                  <span>{t('personalityQuiz.benefit2')}</span>
                 </li>
                 <li className="flex items-center gap-2">
                   <Check className="h-5 w-5 text-green-500" />
-                  <span>Enhance leadership &amp; team management</span>
+                  <span>{t('personalityQuiz.benefit3')}</span>
                 </li>
               </ul>
               <Button asChild>
                 <Link href="/quiz/create?type=personality">
-                  Create a Personality Quiz
+                  {t('personalityQuiz.cta')}
                 </Link>
               </Button>
             </div>
@@ -211,8 +193,8 @@ export default function Home() {
 
       <section id="all-in-one-features" className="py-16 md:py-24 bg-background">
         <div className="container mx-auto px-4">
-            <h2 className="text-3xl font-bold text-center mb-2 font-headline">Everything You Need to Create Online Quizzes,</h2>
-            <p className="text-xl font-bold text-center mb-8 text-primary">Exams &amp; Assessments</p>
+            <h2 className="text-3xl font-bold text-center mb-2 font-headline">{t('allInOne.title')}</h2>
+            <p className="text-xl font-bold text-center mb-8 text-primary">{t('allInOne.subtitle')}</p>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                 {features.map((feature) => (
                     <Dialog key={feature.slug}>
@@ -222,10 +204,10 @@ export default function Home() {
                               <div className="mx-auto bg-primary/20 text-primary p-2 rounded-lg w-fit">
                                 <feature.icon className="h-6 w-6" />
                               </div>
-                              <CardTitle className="text-lg pt-2">{feature.title}</CardTitle>
+                              <CardTitle className="text-lg pt-2">{t(`features.${feature.slug}.title`)}</CardTitle>
                           </CardHeader>
                           <CardContent>
-                              <p className="text-muted-foreground text-sm">{feature.description}</p>
+                              <p className="text-muted-foreground text-sm">{t(`features.${feature.slug}.description`)}</p>
                           </CardContent>
                         </Card>
                       </DialogTrigger>
@@ -237,12 +219,12 @@ export default function Home() {
             <div className="text-center mt-10 flex justify-center items-center gap-4">
                 <Button asChild size="sm">
                     <Link href="/quiz/create">
-                        Get Started Free
+                        {t('allInOne.ctaFree')}
                     </Link>
                 </Button>
                 <Button asChild variant="link" size="sm">
                     <Link href="/features">
-                        View All Features <ArrowRight className="ml-2 h-4 w-4" />
+                        {t('allInOne.ctaViewAll')} <ArrowRight className="ml-2 h-4 w-4" />
                     </Link>
                 </Button>
             </div>
@@ -283,11 +265,11 @@ export default function Home() {
 
       <section className="py-8 bg-black text-white">
         <div className="container mx-auto px-4 text-center">
-          <h2 className="text-3xl font-bold mb-4 font-headline">Ready to Test Your Knowledge?</h2>
-          <p className="text-lg mb-8 opacity-80">Create your first quiz and start your learning adventure today.</p>
+          <h2 className="text-3xl font-bold mb-4 font-headline">{t('finalCta.title')}</h2>
+          <p className="text-lg mb-8 opacity-80">{t('finalCta.subtitle')}</p>
           <Button asChild size="lg" variant="secondary" className="bg-yellow-400 hover:bg-yellow-500 text-black">
             <Link href="/quiz/create">
-              Get Started for Free
+              {t('finalCta.cta')}
             </Link>
           </Button>
         </div>

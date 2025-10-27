@@ -1,0 +1,51 @@
+
+{
+  "hero": {
+    "title": "USA TU SÚPER PODER",
+    "subtitle": "Agudiza tu mente: ¡es la hora del cuestionario!",
+    "cta": "Empieza Ahora"
+  },
+  "scoredQuiz": {
+    "title": "Crear un Cuestionario Calificado",
+    "subtitle": "Evalúa habilidades y sigue el progreso del aprendizaje",
+    "description": "Cree evaluaciones, exámenes seguros y pruebas de práctica con calificación automatizada y prevención de trampas. Evalúe el conocimiento, las habilidades, la comprensión, la retención y los desafíos de aprendizaje con informes y estadísticas generados automáticamente.",
+    "benefit1": "Evaluar conocimientos, habilidades y capacidad cognitiva",
+    "benefit2": "Crear evaluaciones o cuestionarios de formación",
+    "benefit3": "Agilice y potencie su proceso de contratación",
+    "cta": "Crear un Cuestionario Calificado"
+  },
+  "personalityQuiz": {
+    "title": "Crear un Cuestionario de Personalidad",
+    "subtitle": "Evaluar la personalidad y los rasgos de comportamiento",
+    "description": "Analice la personalidad y el temperamento de los empleados o candidatos a un puesto de trabajo. Asegúrese de contratar a personas que se ajusten a la cultura y los valores de su empresa y mejore la gestión de equipos al comprender los estilos de liderazgo, comunicación y gestión de conflictos de los empleados.",
+    "benefit1": "Evaluar la personalidad de los empleados o candidatos",
+    "benefit2": "Mejorar el ajuste cultural y reducir la rotación",
+    "benefit3": "Mejorar el liderazgo y la gestión de equipos",
+    "cta": "Crear un Cuestionario de Personalidad"
+  },
+  "allInOne": {
+    "title": "Todo lo que Necesitas para Crear Cuestionarios en Línea,",
+    "subtitle": "Exámenes y Evaluaciones",
+    "ctaFree": "Comienza Gratis",
+    "ctaViewAll": "Ver Todas las Funciones"
+  },
+  "features": {
+    "branding": {
+      "title": "Marca y Temas",
+      "description": "Personalice sus cuestionarios agregando un hermoso tema personalizado con el logotipo y los colores de su marca."
+    },
+    "security": {
+      "title": "Exámenes Seguros y Prevención de Trampas",
+      "description": "Cree exámenes seguros con un navegador bloqueado, monitoreo de IA y mezcla de contenido."
+    },
+    "languages": {
+      "title": "Inglés, Español y más de 70 Idiomas",
+      "description": "Ofrezca cuestionarios en más de 70 idiomas con detección automática y soporte RTL."
+    }
+  },
+  "finalCta": {
+    "title": "¿Listo para Poner a Prueba tus Conocimientos?",
+    "subtitle": "Crea tu primer cuestionario y comienza tu aventura de aprendizaje hoy.",
+    "cta": "Comienza Gratis"
+  }
+}
