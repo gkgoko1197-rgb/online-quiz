@@ -85,7 +85,7 @@ export function HomePageContent() {
               </div>
             </div>
             <div className="hidden md:flex justify-center items-center pt-[100px]">
-                <div className="relative" style={{ maskImage: 'radial-gradient(circle, black 60%, transparent 100%)', WebkitMaskImage: 'radial-gradient(circle, black 60%, transparent 100%)' }}>
+                <div className="relative">
                     <Image
                       src={heroImage.imageUrl}
                       alt={heroImage.description}
@@ -104,7 +104,7 @@ export function HomePageContent() {
         <div className="container mx-auto px-4">
           
           <div className="grid md:grid-cols-2 gap-12 items-center">
-            <div className="md:col-span-1 p-8 rounded-lg" style={{ maskImage: 'radial-gradient(circle, black 80%, transparent 100%)', WebkitMaskImage: 'radial-gradient(circle, black 80%, transparent 100%)' }}>
+            <div className="md:col-span-1 p-8 rounded-lg">
               <Image 
                 src={scoredQuizImage.imageUrl}
                 alt={scoredQuizImage.description}
@@ -169,7 +169,7 @@ export function HomePageContent() {
                   {t('personalityQuiz.cta')}
                 </Button>
             </div>
-            <div className="order-1 md:order-2 p-8 rounded-lg" style={{ maskImage: 'radial-gradient(circle, black 80%, transparent 100%)', WebkitMaskImage: 'radial-gradient(circle, black 80%, transparent 100%)' }}>
+            <div className="order-1 md:order-2 p-8 rounded-lg">
               <Image 
                 src={personalityQuizImage.imageUrl}
                 alt={personalityQuizImage.description}
