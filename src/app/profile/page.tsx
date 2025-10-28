@@ -43,7 +43,6 @@ export default function ProfilePage() {
       date: `Quiz ${quizHistory.length - 6 + index}`,
       Passed: item.score,
       Wrong: item.totalQuestions - item.score,
-      Missed: 0, // Assuming no "missed" data for now
       Time: item.timeTaken / 60, // Convert seconds to minutes
   }));
 
@@ -56,8 +55,7 @@ export default function ProfilePage() {
 
   const totalPassed = performanceData.reduce((acc, data) => acc + data.Passed, 0);
   const totalWrong = performanceData.reduce((acc, data) => acc + data.Wrong, 0);
-  const totalMissed = performanceData.reduce((acc, data) => acc + data.Missed, 0);
-  const totalQuestions = totalPassed + totalWrong + totalMissed;
+  const totalQuestions = totalPassed + totalWrong;
 
 
   return (

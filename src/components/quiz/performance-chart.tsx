@@ -19,7 +19,6 @@ type PerformanceChartProps = {
         date: string;
         Passed: number;
         Wrong: number;
-        Missed: number;
         Time: number; // in minutes
     }[];
 };
@@ -73,7 +72,6 @@ export function PerformanceChart({ data }: PerformanceChartProps) {
                     <Area type="natural" dataKey="Passed" stroke={false} fill="url(#colorPassed)" />
                     <Line type="natural" dataKey="Passed" stroke="#4CAF50" strokeWidth={2} dot={false} />
                     <Line type="natural" dataKey="Wrong" stroke="#FF4081" strokeWidth={2} dot={false} />
-                    <Line type="natural" dataKey="Missed" stroke="#FFC107" strokeWidth={2} dot={false} />
                     <Area type="natural" dataKey="Time" stroke={false} fill="url(#colorTime)" />
                     <Line type="natural" dataKey="Time" stroke="#2196F3" strokeWidth={2} dot={false} />
                     </LineChart>
