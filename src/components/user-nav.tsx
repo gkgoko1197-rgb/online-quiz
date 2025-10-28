@@ -30,14 +30,21 @@ export function UserNav() {
     router.push('/');
   };
   
+  if (isLoggedIn === undefined) {
+    return (
+      <div className="flex items-center gap-2">
+        <Button variant="ghost" size="sm" disabled>
+          <LogIn className="mr-2 h-4 w-4"/>Log In
+        </Button>
+      </div>
+    );
+  }
+
   if (isLoggedIn !== true) {
     return (
       <div className="flex items-center gap-2">
         <Button variant="ghost" size="sm" onClick={() => openAuthModal(true)}>
           <LogIn className="mr-2 h-4 w-4"/>Log In
-        </Button>
-        <Button asChild size="sm">
-          <Link href="/signup"><UserPlus className="mr-2 h-4 w-4"/>Sign Up</Link>
         </Button>
       </div>
     );

@@ -9,11 +9,14 @@ import { Button } from './ui/button';
 import { useAuthModal } from './auth/auth-modal-provider';
 import { useAuth } from '@/hooks/use-auth';
 
-const allRoutes = [
+const loggedOutRoutes = [
+  { href: '/', label: 'Home', protected: false },
+];
+
+const loggedInRoutes = [
   { href: '/', label: 'Home', protected: false },
   { href: '/quiz/create', label: 'Create Quiz', protected: true, isAction: true },
   { href: '/profile', label: 'Profile', protected: true },
-  { href: '/faq', label: 'FAQ', protected: false },
 ];
 
 export function MainNav({ isMobile = false }: { isMobile?: boolean }) {
@@ -22,16 +25,9 @@ export function MainNav({ isMobile = false }: { isMobile?: boolean }) {
   const { setOpen: openAuthModal } = useAuthModal();
   const { isLoggedIn } = useAuth();
   
-  const routes = allRoutes.filter(route => {
-    // If logged in, show all routes
-    if (isLoggedIn === true) {
-      return true;
-    }
-    // If not logged in (or status is undetermined), only show non-protected routes
-    return !route.protected;
-  });
+  const routes = isLoggedIn ? loggedInRoutes : loggedOutRoutes;
 
-  const handleActionClick = (route: typeof allRoutes[0]) => {
+  const handleActionClick = (route: typeof loggedInRoutes[0]) => {
     if (route.protected && !isLoggedIn) {
       openAuthModal(true);
     } else if (route.isAction) {
@@ -55,9 +51,6 @@ export function MainNav({ isMobile = false }: { isMobile?: boolean }) {
               onClick={() => handleActionClick(route)}
               className={cn(
                 'text-sm font-medium transition-colors hover:text-primary justify-start p-0 h-auto',
-                pathname === route.href
-                  ? 'text-primary'
-                  : 'text-muted-foreground',
                 isMobile && 'text-lg'
               )}
             >
