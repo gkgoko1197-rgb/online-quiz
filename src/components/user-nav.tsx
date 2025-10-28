@@ -18,7 +18,6 @@ import { useAuth } from '@/hooks/use-auth';
 import { useRouter } from 'next/navigation';
 import { useQuizCreation } from './quiz-creation-provider';
 import { useAuthModal } from './auth/auth-modal-provider';
-import { Skeleton } from './ui/skeleton';
 
 export function UserNav() {
   const { isLoggedIn, logout } = useAuth();
@@ -31,16 +30,7 @@ export function UserNav() {
     router.push('/');
   };
   
-  if (isLoggedIn === undefined) {
-    return (
-        <div className="flex items-center gap-2">
-            <Skeleton className="h-8 w-20" />
-            <Skeleton className="h-8 w-24" />
-        </div>
-    )
-  }
-
-  if (!isLoggedIn) {
+  if (isLoggedIn === false || isLoggedIn === undefined) {
     return (
       <div className="flex items-center gap-2">
         <Button variant="ghost" size="sm" onClick={() => openAuthModal(true)}>
