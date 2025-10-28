@@ -91,7 +91,6 @@ export function CreateQuizForm({ defaultTopic, defaultType }: CreateQuizFormProp
       questionTypes: values.questionTypes.join(','),
     });
     
-    setOpen(false);
     router.push(`/quiz/take?${params.toString()}`);
   }
 
