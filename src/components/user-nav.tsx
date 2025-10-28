@@ -13,7 +13,7 @@ import {
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
 import Link from 'next/link';
-import { LogIn, LogOut, User, UserPlus, Zap } from 'lucide-react';
+import { LogIn, LogOut, User, Zap } from 'lucide-react';
 import { useAuth } from '@/hooks/use-auth';
 import { useRouter } from 'next/navigation';
 import { useQuizCreation } from './quiz-creation-provider';
@@ -33,7 +33,7 @@ export function UserNav() {
   if (isLoggedIn === undefined) {
     return (
       <div className="flex items-center gap-2">
-        <Button variant="ghost" size="sm" disabled>
+        <Button variant="ghost" size="sm" onClick={() => openAuthModal(true)}>
           <LogIn className="mr-2 h-4 w-4"/>Log In
         </Button>
       </div>
