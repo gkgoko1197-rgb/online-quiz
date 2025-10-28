@@ -11,18 +11,14 @@ import { DashboardStats } from "@/components/dashboard-stats";
 export default function ProfilePage() {
   const [quizHistory] = useLocalStorage<QuizHistory[]>('quizHistory', []);
 
-  const performanceData = quizHistory.reduce((acc, item) => {
-      const week = `Week ${Math.ceil(new Date(item.date).getDate() / 7)}`;
-      let weekData = acc.find(d => d.date === week);
-      if (!weekData) {
-          weekData = { date: week, Passed: 0, Wrong: 0, Missed: 0, Time: 0 };
-          acc.push(weekData);
-      }
-      weekData.Passed += item.score;
-      weekData.Wrong += item.totalQuestions - item.score;
-      
-      return acc;
-  }, [] as { date: string; Passed: number; Wrong: number; Missed: number, Time: number }[]);
+  // Process the last 7 quizzes for the performance chart
+  const performanceData = quizHistory.slice(-7).map((item, index) => ({
+      date: `Quiz ${quizHistory.length - 6 + index}`,
+      Passed: item.score,
+      Wrong: item.totalQuestions - item.score,
+      Missed: 0, // Assuming no "missed" data for now
+      Time: 0, // Assuming no "time" data for now
+  }));
 
   const overallScore = quizHistory.reduce((acc, q) => acc + q.score, 0);
   const totalQuestions = quizHistory.reduce((acc, q) => acc + q.totalQuestions, 0);
