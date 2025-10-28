@@ -8,13 +8,13 @@
   "scoredQuiz": {
     "id": "scoredQuiz",
     "description": "A person looking thoughtfully at a complex diagram, representing problem-solving.",
-    "imageUrl": "https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+    "imageUrl": "https://picsum.photos/seed/scored-quiz/600/400",
     "imageHint": "problem solving"
   },
   "personalityQuiz": {
     "id": "personalityQuiz",
     "description": "A colorful abstract representation of a human head, symbolizing personality.",
-    "imageUrl": "https://images.unsplash.com/photo-1534340344232-a74133401853?q=80&w=1964&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+    "imageUrl": "https://picsum.photos/seed/personality-quiz/600/400",
     "imageHint": "personality abstract"
   },
   "certificate": {
@@ -27,7 +27,7 @@
     {
       "id": "happy-person-1",
       "description": "A smiling woman using a laptop.",
-      "imageUrl": "https://images.unsplash.com/photo-1499750310107-5fef28a66643?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+      "imageUrl": "https://picsum.photos/seed/happy-person-1/300/300",
       "imageHint": "woman laptop",
       "width": 300,
       "height": 300
@@ -35,7 +35,7 @@
     {
       "id": "happy-person-2",
       "description": "A smiling man working at a desk.",
-      "imageUrl": "https://images.unsplash.com/photo-1554744512-d6c603f27c54?q=80&w=1974&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+      "imageUrl": "https://picsum.photos/seed/happy-person-2/300/300",
       "imageHint": "man working",
       "width": 300,
       "height": 300
@@ -43,7 +43,7 @@
     {
       "id": "happy-person-3",
       "description": "A smiling woman in an office setting.",
-      "imageUrl": "https://images.unsplash.com/photo-1531538606174-0f90ff5dce83?q=80&w=1974&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+      "imageUrl": "https://picsum.photos/seed/happy-person-3/300/300",
       "imageHint": "woman office",
       "width": 300,
       "height": 300
@@ -51,7 +51,7 @@
     {
       "id": "happy-person-4",
       "description": "A group of diverse people in a meeting.",
-      "imageUrl": "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?q=80&w=2071&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+      "imageUrl": "https://picsum.photos/seed/happy-person-4/300/300",
       "imageHint": "team meeting",
       "width": 300,
       "height": 300
@@ -59,7 +59,7 @@
     {
       "id": "happy-person-5",
       "description": "A person giving a presentation.",
-      "imageUrl": "https://images.unsplash.com/photo-1556761175-b413da4baf72?q=80&w=1974&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+      "imageUrl": "https://picsum.photos/seed/happy-person-5/300/300",
       "imageHint": "presentation",
       "width": 300,
       "height": 300
@@ -67,7 +67,7 @@
     {
       "id": "happy-person-6",
       "description": "Two people collaborating over a laptop.",
-      "imageUrl": "https://images.unsplash.com/photo-1543269865-cbf427effbad?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+      "imageUrl": "https://picsum.photos/seed/happy-person-6/300/300",
       "imageHint": "collaboration team",
       "width": 300,
       "height": 300
