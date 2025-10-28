@@ -16,6 +16,7 @@ import { ThemeSwitcher } from "@/components/theme-switcher";
 import { LanguageSwitcher } from "@/components/language-switcher";
 import { useTranslation } from "@/hooks/use-translation";
 import { useQuizCreation } from "@/components/quiz-creation-provider";
+import { Header } from "@/components/header";
 
 const heroImage = placeholderImages.creepyAnimeGirl;
 const scoredQuizImage = placeholderImages.scoredQuiz;
@@ -64,6 +65,8 @@ export default function Home() {
 
   return (
     <div className="flex flex-col min-h-screen">
+      <Header />
+      <main>
       <section className="relative w-full overflow-hidden bg-black">
         <div className="container mx-auto px-4 h-[calc(50vh+200px)] flex items-center">
           <div className="grid md:grid-cols-2 gap-8 items-center" style={{ marginTop: "0%", padding: '0' }}>
@@ -259,7 +262,7 @@ export default function Home() {
           </Button>
         </div>
       </section>
-
+      </main>
     </div>
   );
 }

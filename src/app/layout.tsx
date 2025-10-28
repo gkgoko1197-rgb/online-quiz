@@ -49,8 +49,7 @@ export default function RootLayout({
             <AuthProvider>
               <QuizCreationProvider>
                 <div className="relative flex min-h-screen flex-col">
-                  <Header />
-                  <main className="flex-1">{children}</main>
+                  {children}
                 </div>
                 <CreateQuizSheet />
                 <Toaster />

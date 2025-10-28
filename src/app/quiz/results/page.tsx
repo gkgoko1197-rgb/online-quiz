@@ -1,5 +1,6 @@
 import { ResultsDisplay } from "@/components/quiz/results-display";
 import { Suspense } from "react";
+import { Header } from "@/components/header";
 
 function ResultsFallback() {
     return <div className="container mx-auto max-w-3xl px-4 py-8 md:py-12">Loading results...</div>
@@ -21,13 +22,18 @@ export default function ResultsPage({
     const difficulty = searchParams.difficulty || 'medium';
 
     return (
-        <Suspense fallback={<ResultsFallback />}>
-            <ResultsDisplay 
-                score={score}
-                total={total}
-                topic={topic}
-                difficulty={difficulty}
-            />
-        </Suspense>
+        <>
+        <Header />
+        <main>
+            <Suspense fallback={<ResultsFallback />}>
+                <ResultsDisplay 
+                    score={score}
+                    total={total}
+                    topic={topic}
+                    difficulty={difficulty}
+                />
+            </Suspense>
+        </main>
+        </>
     );
 }

@@ -16,7 +16,6 @@ import { Input } from "@/components/ui/input";
 import { useToast } from "@/hooks/use-toast";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { User, Lock } from 'lucide-react';
 import { useAuth } from "@/hooks/use-auth";
 
 const formSchema = z.object({
@@ -40,7 +39,6 @@ export function LoginForm() {
   async function onSubmit(values: z.infer<typeof formSchema>) {
     const { usernameOrEmail, password } = values;
     
-    // Hardcoded credentials check
     const isGoko = (usernameOrEmail.toLowerCase() === 'goko' || usernameOrEmail.toLowerCase() === 'goko@quizme.com') && password === '1197';
 
     if (isGoko) {
@@ -49,7 +47,7 @@ export function LoginForm() {
         title: "Login Successful",
         description: "Welcome back!",
       });
-      router.push('/profile');
+      router.push('/');
     } else {
       toast({
         variant: "destructive",
@@ -61,19 +59,16 @@ export function LoginForm() {
 
   return (
     <Form {...form}>
-      <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
+      <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
         <FormField
           control={form.control}
           name="usernameOrEmail"
           render={({ field }) => (
             <FormItem>
-              <FormLabel>Email or Username</FormLabel>
-              <div className="relative">
-                <User className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+              <FormLabel className="text-xs font-light">Email</FormLabel>
                 <FormControl>
-                  <Input placeholder="goko or goko@quizme.com" {...field} className="pl-10" />
+                  <Input placeholder="username@gmail.com" {...field} className="bg-white/10 border-white/20 text-white placeholder:text-gray-400 focus:ring-blue-500 focus:ring-2" />
                 </FormControl>
-              </div>
               <FormMessage />
             </FormItem>
           )}
@@ -83,24 +78,20 @@ export function LoginForm() {
           name="password"
           render={({ field }) => (
             <FormItem>
-              <FormLabel>Password</FormLabel>
-              <div className="relative">
-                <Lock className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+              <FormLabel className="text-xs font-light">Password</FormLabel>
                 <FormControl>
-                  <Input type="password" placeholder="••••••••" {...field} className="pl-10" />
+                  <Input type="password" placeholder="Password" {...field} className="bg-white/10 border-white/20 text-white placeholder:text-gray-400 focus:ring-blue-500 focus:ring-2" />
                 </FormControl>
-              </div>
               <FormMessage />
             </FormItem>
           )}
         />
-        <Button type="submit" className="w-full">Log In</Button>
-        <div className="text-center text-sm text-muted-foreground">
-          Don't have an account?{" "}
-          <Link href="/signup" className="font-medium text-primary hover:underline">
-            Sign up
-          </Link>
+        <div className="text-right">
+            <Link href="#" className="text-xs font-light text-blue-400 hover:underline">
+                Forgot Password?
+            </Link>
         </div>
+        <Button type="submit" className="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold">Sign In</Button>
       </form>
     </Form>
   );

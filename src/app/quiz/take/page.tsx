@@ -5,6 +5,7 @@ import { Terminal } from "lucide-react";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
+import { Header } from "@/components/header";
 
 function LoadingState() {
     return (
@@ -48,22 +49,34 @@ export default async function TakeQuizPage({
 
   if (!data || !data.quiz) {
     return (
-      <div className="container mx-auto max-w-3xl px-4 py-8 md:py-12">
-        <Alert variant="destructive">
-          <Terminal className="h-4 w-4" />
-          <AlertTitle>Error Generating Quiz</AlertTitle>
-          <AlertDescription>
-            We couldn't generate a quiz with the specified options. Please try again or adjust your settings.
-            <div className="mt-4">
-                <Button asChild>
-                    <Link href="/quiz/create">Go Back</Link>
-                </Button>
-            </div>
-          </AlertDescription>
-        </Alert>
-      </div>
+      <>
+        <Header />
+        <main>
+          <div className="container mx-auto max-w-3xl px-4 py-8 md:py-12">
+            <Alert variant="destructive">
+              <Terminal className="h-4 w-4" />
+              <AlertTitle>Error Generating Quiz</AlertTitle>
+              <AlertDescription>
+                We couldn't generate a quiz with the specified options. Please try again or adjust your settings.
+                <div className="mt-4">
+                    <Button asChild>
+                        <Link href="/quiz/create">Go Back</Link>
+                    </Button>
+                </div>
+              </AlertDescription>
+            </Alert>
+          </div>
+        </main>
+      </>
     );
   }
 
-  return <QuizSession quiz={data.quiz} topic={quizParams.topic} difficulty={quizParams.difficulty} />;
+  return (
+    <>
+      <Header />
+      <main>
+        <QuizSession quiz={data.quiz} topic={quizParams.topic} difficulty={quizParams.difficulty} />
+      </main>
+    </>
+  );
 }

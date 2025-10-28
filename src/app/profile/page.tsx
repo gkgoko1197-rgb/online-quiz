@@ -8,6 +8,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { BrainCircuit, Check, Percent, Target } from "lucide-react";
 import type { QuizHistory } from "@/lib/types";
 import { Skeleton } from "@/components/ui/skeleton";
+import { Header } from "@/components/header";
 
 
 const quizHistory: QuizHistory[] = [
@@ -36,68 +37,75 @@ export default function ProfilePage() {
   if (!isLoggedIn) {
     return (
         <div className="container mx-auto px-4 py-8 md:py-12">
-            <div className="mb-8">
-                <Skeleton className="h-9 w-48 mb-2" />
-            </div>
-             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-6">
-                <Skeleton className="h-28" />
-                <Skeleton className="h-28" />
-                <Skeleton className="h-28" />
-                <Skeleton className="h-28" />
-            </div>
+            <Header />
+            <main>
+              <div className="mb-8">
+                  <Skeleton className="h-9 w-48 mb-2" />
+              </div>
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-6">
+                  <Skeleton className="h-28" />
+                  <Skeleton className="h-28" />
+                  <Skeleton className="h-28" />
+                  <Skeleton className="h-28" />
+              </div>
+            </main>
         </div>
     );
   }
 
   return (
-    <div className="container mx-auto px-4 py-8 md:py-12 bg-background">
-      <div className="mb-8">
-        <h1 className="text-3xl font-bold font-headline mb-2">Dashboard</h1>
-      </div>
+    <>
+      <Header />
+      <main>
+      <div className="container mx-auto px-4 py-8 md:py-12 bg-background">
+        <div className="mb-8">
+          <h1 className="text-3xl font-bold font-headline mb-2">Dashboard</h1>
+        </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-6">
-        <Card className="bg-blue-500 text-blue-50">
-          <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">Quizzes Taken</CardTitle>
-            <Target className="h-4 w-4 text-blue-200" />
-          </CardHeader>
-          <CardContent>
-            <div className="text-2xl font-bold">{quizHistory.length}</div>
-            <p className="text-xs text-blue-200">Total quizzes completed</p>
-          </CardContent>
-        </Card>
-        <Card className="bg-yellow-500 text-yellow-50">
-          <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">Average Score</CardTitle>
-            <Percent className="h-4 w-4 text-yellow-200" />
-          </CardHeader>
-          <CardContent>
-            <div className="text-2xl font-bold">{averagePerformance.toFixed(0)}%</div>
-            <p className="text-xs text-yellow-200">Across all quizzes</p>
-          </CardContent>
-        </Card>
-        <Card className="bg-red-500 text-red-50">
-          <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">Correct Answers</CardTitle>
-            <Check className="h-4 w-4 text-red-200" />
-          </CardHeader>
-          <CardContent>
-            <div className="text-2xl font-bold">{overallScore}</div>
-            <p className="text-xs text-red-200">Total questions answered correctly</p>
-          </CardContent>
-        </Card>
-        <Card className="bg-purple-500 text-purple-50">
-          <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">Topics Covered</CardTitle>
-            <BrainCircuit className="h-4 w-4 text-purple-200" />
-          </CardHeader>
-          <CardContent>
-            <div className="text-2xl font-bold">{topicsCovered}</div>
-            <p className="text-xs text-purple-200">Unique subjects explored</p>
-          </CardContent>
-        </Card>
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-6">
+          <Card className="bg-blue-500 text-blue-50">
+            <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+              <CardTitle className="text-sm font-medium">Quizzes Taken</CardTitle>
+              <Target className="h-4 w-4 text-blue-200" />
+            </CardHeader>
+            <CardContent>
+              <div className="text-2xl font-bold">{quizHistory.length}</div>
+              <p className="text-xs text-blue-200">Total quizzes completed</p>
+            </CardContent>
+          </Card>
+          <Card className="bg-yellow-500 text-yellow-50">
+            <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+              <CardTitle className="text-sm font-medium">Average Score</CardTitle>
+              <Percent className="h-4 w-4 text-yellow-200" />
+            </CardHeader>
+            <CardContent>
+              <div className="text-2xl font-bold">{averagePerformance.toFixed(0)}%</div>
+              <p className="text-xs text-yellow-200">Across all quizzes</p>
+            </CardContent>
+          </Card>
+          <Card className="bg-red-500 text-red-50">
+            <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+              <CardTitle className="text-sm font-medium">Correct Answers</CardTitle>
+              <Check className="h-4 w-4 text-red-200" />
+            </CardHeader>
+            <CardContent>
+              <div className="text-2xl font-bold">{overallScore}</div>
+              <p className="text-xs text-red-200">Total questions answered correctly</p>
+            </CardContent>
+          </Card>
+          <Card className="bg-purple-500 text-purple-50">
+            <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+              <CardTitle className="text-sm font-medium">Topics Covered</CardTitle>
+              <BrainCircuit className="h-4 w-4 text-purple-200" />
+            </CardHeader>
+            <CardContent>
+              <div className="text-2xl font-bold">{topicsCovered}</div>
+              <p className="text-xs text-purple-200">Unique subjects explored</p>
+            </CardContent>
+          </Card>
+        </div>
       </div>
-
-    </div>
+      </main>
+    </>
   );
 }

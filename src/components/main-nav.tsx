@@ -11,6 +11,7 @@ const allRoutes = [
   { href: '/', label: 'Home', protected: false },
   { href: '/quiz/create', label: 'Create Quiz', protected: true, isAction: true },
   { href: '/profile', label: 'Profile', protected: true },
+  { href: '/faq', label: 'FAQ', protected: false },
 ];
 
 export function MainNav({ isMobile = false, isLoggedIn = false }: { isMobile?: boolean, isLoggedIn?: boolean }) {
@@ -18,6 +19,7 @@ export function MainNav({ isMobile = false, isLoggedIn = false }: { isMobile?: b
   const { setOpen } = useQuizCreation();
 
   const routes = allRoutes.filter(route => {
+    if (route.href === '/login') return false;
     if (isLoggedIn) {
       return true; // Show all routes if logged in
     }

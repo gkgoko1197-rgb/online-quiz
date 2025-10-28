@@ -7,6 +7,7 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from '@/components/ui/accordion';
+import { Header } from '@/components/header';
 
 const faqItems = [
   {
@@ -44,4 +45,15 @@ export function Faq() {
       </Accordion>
     </div>
   );
+}
+
+export default function FAQPage() {
+    return (
+        <>
+            <Header />
+            <main className="container mx-auto py-12">
+                <Faq />
+            </main>
+        </>
+    )
 }
