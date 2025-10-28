@@ -1,10 +1,11 @@
 
 'use client';
 
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { BrainCircuit, Check, Percent, Target } from "lucide-react";
 import type { QuizHistory } from "@/lib/types";
 import { Header } from "@/components/header";
+import { PerformanceChart } from "@/components/quiz/performance-chart";
 
 
 const quizHistory: QuizHistory[] = [
@@ -30,7 +31,7 @@ export default function ProfilePage() {
           <h1 className="text-3xl font-bold font-headline mb-2">Dashboard</h1>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
           <Card className="bg-blue-500 text-blue-50">
             <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
               <CardTitle className="text-sm font-medium">Quizzes Taken</CardTitle>
@@ -72,6 +73,15 @@ export default function ProfilePage() {
             </CardContent>
           </Card>
         </div>
+
+        <Card className="bg-[#1C162C] text-white">
+            <CardHeader>
+                <CardTitle className="font-headline">Performance Over Time</CardTitle>
+            </CardHeader>
+            <CardContent>
+                <PerformanceChart />
+            </CardContent>
+        </Card>
       </div>
       </main>
     </>
