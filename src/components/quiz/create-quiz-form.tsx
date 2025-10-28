@@ -88,7 +88,6 @@ export function CreateQuizForm({ defaultTopic, defaultType }: CreateQuizFormProp
 
   function onSubmit(values: z.infer<typeof formSchema>) {
     setIsSubmitting(true);
-    setOpen(false);
 
     const params = new URLSearchParams({
       topic: values.topic,
@@ -97,7 +96,11 @@ export function CreateQuizForm({ defaultTopic, defaultType }: CreateQuizFormProp
       questionTypes: values.questionTypes.join(','),
     });
     
-    router.push(`/quiz/take?${params.toString()}`);
+    // Artificial delay to show loading animation
+    setTimeout(() => {
+      setOpen(false);
+      router.push(`/quiz/take?${params.toString()}`);
+    }, 5000);
   }
 
   const handleAddQuestionType = (typeLabel: string) => {
