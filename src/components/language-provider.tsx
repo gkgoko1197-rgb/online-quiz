@@ -1,7 +1,7 @@
 
 'use client';
 
-import React, { createContext, useState, useContext, ReactNode, useEffect } from 'react';
+import React, { createContext, useState, useContext, ReactNode, useEffect, useCallback } from 'react';
 import en from '@/locales/en.json';
 import es from '@/locales/es.json';
 // Import other languages or load them dynamically
@@ -10,8 +10,7 @@ import es from '@/locales/es.json';
 const translations: Record<string, any> = { 
   en, 
   es,
-  // Add other imported translations here
-  fr: en, // Placeholder
+  fr: en, // Placeholder using English translations
   de: en, // Placeholder
   ja: en, // Placeholder
   zh: en, // Placeholder
@@ -20,23 +19,25 @@ const translations: Record<string, any> = {
 type LanguageContextType = {
   language: string;
   setLanguage: (language:string) => void;
-  translations: any;
+  t: (key: string) => string;
 };
 
 const LanguageContext = createContext<LanguageContextType | undefined>(undefined);
 
 export function LanguageProvider({ children }: { children: ReactNode }) {
   const [language, setLanguage] = useState('en');
-  const [loadedTranslations, setLoadedTranslations] = useState(translations.en);
 
-  useEffect(() => {
-    setLoadedTranslations(translations[language] || translations.en);
+  const t = useCallback((key: string): string => {
+    const langTranslations = translations[language] || translations.en;
+    return key.split('.').reduce((obj, k) => {
+      return obj && obj[k];
+    }, langTranslations) || key;
   }, [language]);
   
   const value = {
     language,
     setLanguage,
-    translations: loadedTranslations,
+    t,
   };
 
   return (
