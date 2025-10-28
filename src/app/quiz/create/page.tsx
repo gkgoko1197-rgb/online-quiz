@@ -1,4 +1,5 @@
 
+
 'use client';
 
 import { CreateQuizForm } from "@/components/quiz/create-quiz-form";
