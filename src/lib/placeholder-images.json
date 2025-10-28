@@ -8,7 +8,7 @@
   "scoredQuiz": {
     "id": "scoredQuiz",
     "description": "A person looking thoughtfully at a complex diagram, representing problem-solving.",
-    "imageUrl": "https://picsum.photos/seed/scored-quiz/600/400",
+    "imageUrl": "https://images.unsplash.com/photo-1605712916066-e143c317df72?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMXx8cHV6emVsfGVufDB8fHx8MTc2MTY2ODgyOXww&ixlib=rb-4.1.0&q=80&w=1080",
     "imageHint": "problem solving"
   },
   "personalityQuiz": {
