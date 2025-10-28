@@ -10,18 +10,23 @@ import { User, Lock, BrainCircuit } from 'lucide-react';
 import Link from 'next/link';
 
 function Bubbles() {
-  const bubbles = Array.from({ length: 15 }).map((_, i) => (
-    <div
-      key={i}
-      className="bubble"
-      style={{
-        '--size': `${2 + Math.random() * 4}rem`,
-        '--left': `${Math.random() * 100}%`,
-        '--animation-delay': `${Math.random() * 10}s`,
-        '--animation-duration': `${5 + Math.random() * 10}s`,
-      } as React.CSSProperties}
-    ></div>
-  ));
+  const [bubbles, setBubbles] = useState<JSX.Element[]>([]);
+
+  useEffect(() => {
+    const generatedBubbles = Array.from({ length: 15 }).map((_, i) => (
+      <div
+        key={i}
+        className="bubble"
+        style={{
+          '--size': `${2 + Math.random() * 4}rem`,
+          '--left': `${Math.random() * 100}%`,
+          '--animation-delay': `${Math.random() * 10}s`,
+          '--animation-duration': `${5 + Math.random() * 10}s`,
+        } as React.CSSProperties}
+      ></div>
+    ));
+    setBubbles(generatedBubbles);
+  }, []);
 
   return <>{bubbles}</>;
 }
@@ -30,11 +35,6 @@ function Bubbles() {
 export default function LoginPage() {
   const { user, login } = useUser();
   const router = useRouter();
-  const [isClient, setIsClient] = useState(false);
-
-  useEffect(() => {
-    setIsClient(true);
-  }, []);
 
   useEffect(() => {
     if (user) {
@@ -49,7 +49,7 @@ export default function LoginPage() {
 
   return (
     <div className="relative min-h-screen overflow-hidden bg-[#3A57E0]">
-      {isClient && <Bubbles />}
+      <Bubbles />
       <div className="relative z-10 flex min-h-screen items-center justify-center px-4">
         <div className="w-full max-w-sm text-white">
           <div className="mx-auto mb-8 flex justify-center">
