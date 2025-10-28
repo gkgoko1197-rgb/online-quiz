@@ -146,7 +146,14 @@
     "profile": "个人资料"
   },
   "userNav": {
-    "newQuiz": "新测验"
+    "newQuiz": "新测验",
+    "login": "登录",
+    "logout": "登出"
+  },
+  "login": {
+    "title": "欢迎来到 QuizMe",
+    "description": "登录以跟踪您的进度并管理您的测验。",
+    "cta": "使用 Google 登录"
   },
   "profile": {
     "title": "仪表板",

@@ -123,7 +123,14 @@
     "profile": "プロフィール"
   },
   "userNav": {
-    "newQuiz": "新しいクイズ"
+    "newQuiz": "新しいクイズ",
+    "login": "ログイン",
+    "logout": "ログアウト"
+  },
+  "login": {
+    "title": "QuizMeへようこそ",
+    "description": "サインインして進捗を追跡し、クイズを管理します。",
+    "cta": "Googleでサインイン"
   },
   "profile": {
     "title": "ダッシュボード",

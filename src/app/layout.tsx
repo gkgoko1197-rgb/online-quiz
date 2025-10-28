@@ -7,6 +7,7 @@ import { ThemeProvider } from "@/components/theme-provider";
 import { LanguageProvider } from "@/components/language-provider";
 import { QuizCreationProvider } from "@/components/quiz-creation-provider";
 import { CreateQuizSheet } from "@/components/quiz/create-quiz-sheet";
+import { UserProvider } from "@/components/user-provider";
 
 const bebasNeue = Bebas_Neue({
   subsets: ["latin"],
@@ -44,13 +45,15 @@ export default function RootLayout({
           disableTransitionOnChange
         >
           <LanguageProvider>
-            <QuizCreationProvider>
-              <div className="relative flex min-h-screen flex-col">
-                {children}
-              </div>
-              <CreateQuizSheet />
-              <Toaster />
-            </QuizCreationProvider>
+            <UserProvider>
+              <QuizCreationProvider>
+                <div className="relative flex min-h-screen flex-col">
+                  {children}
+                </div>
+                <CreateQuizSheet />
+                <Toaster />
+              </QuizCreationProvider>
+            </UserProvider>
           </LanguageProvider>
         </ThemeProvider>
       </body>

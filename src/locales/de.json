@@ -123,7 +123,14 @@
     "profile": "Profil"
   },
   "userNav": {
-    "newQuiz": "Neues Quiz"
+    "newQuiz": "Neues Quiz",
+    "login": "Anmelden",
+    "logout": "Abmelden"
+  },
+  "login": {
+    "title": "Willkommen bei QuizMe",
+    "description": "Melden Sie sich an, um Ihren Fortschritt zu verfolgen und Ihre Quizze zu verwalten.",
+    "cta": "Mit Google anmelden"
   },
   "profile": {
     "title": "Dashboard",

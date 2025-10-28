@@ -137,7 +137,14 @@
     "profile": "Profile"
   },
   "userNav": {
-    "newQuiz": "New Quiz"
+    "newQuiz": "New Quiz",
+    "login": "Login",
+    "logout": "Logout"
+  },
+  "login": {
+    "title": "Welcome to QuizMe",
+    "description": "Sign in to track your progress and manage your quizzes.",
+    "cta": "Sign in with Google"
   },
   "profile": {
     "title": "Dashboard",

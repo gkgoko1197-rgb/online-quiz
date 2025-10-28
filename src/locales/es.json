@@ -137,7 +137,14 @@
     "profile": "Perfil"
   },
   "userNav": {
-    "newQuiz": "Nuevo Cuestionario"
+    "newQuiz": "Nuevo Cuestionario",
+    "login": "Iniciar Sesión",
+    "logout": "Cerrar Sesión"
+  },
+  "login": {
+    "title": "Bienvenido a QuizMe",
+    "description": "Inicia sesión para seguir tu progreso y gestionar tus cuestionarios.",
+    "cta": "Iniciar sesión con Google"
   },
   "profile": {
     "title": "Tablero",
