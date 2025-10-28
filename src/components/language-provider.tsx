@@ -1,19 +1,30 @@
 
 'use client';
 
-import React, { createContext, useState, useContext, ReactNode, useEffect, useCallback } from 'react';
+import React, { createContext, useState, useContext, ReactNode, useMemo } from 'react';
 import en from '@/locales/en.json';
 import es from '@/locales/es.json';
-// Import other languages or load them dynamically
-// For now, we'll just use en and es as placeholders for others.
+// Stubs for other languages using English translations
+const fr = en;
+const de = en;
+const ja = en;
+const zh = en;
+
 
 const translations: Record<string, any> = { 
   en, 
   es,
-  fr: en, // Placeholder using English translations
-  de: en, // Placeholder
-  ja: en, // Placeholder
-  zh: en, // Placeholder
+  fr,
+  de,
+  ja,
+  zh,
+};
+
+// Helper function to get nested values from an object using a dot-separated string
+const getTranslation = (langTranslations: any, key: string): string => {
+  return key.split('.').reduce((obj, k) => {
+    return obj && obj[k];
+  }, langTranslations) || key;
 };
 
 type LanguageContextType = {
@@ -27,11 +38,12 @@ const LanguageContext = createContext<LanguageContextType | undefined>(undefined
 export function LanguageProvider({ children }: { children: ReactNode }) {
   const [language, setLanguage] = useState('en');
 
-  const t = useCallback((key: string): string => {
+  // The 't' function is now created inside useMemo and depends on 'language'.
+  // When 'language' changes, a new 't' function is created, which will cause
+  // consuming components to re-render with the new translations.
+  const t = useMemo(() => {
     const langTranslations = translations[language] || translations.en;
-    return key.split('.').reduce((obj, k) => {
-      return obj && obj[k];
-    }, langTranslations) || key;
+    return (key: string) => getTranslation(langTranslations, key);
   }, [language]);
   
   const value = {
