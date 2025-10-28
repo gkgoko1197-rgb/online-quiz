@@ -43,7 +43,7 @@ export function PerformanceChart() {
             </defs>
             <CartesianGrid strokeDasharray="3 3" stroke="rgba(255, 255, 255, 0.1)" />
             <XAxis dataKey="date" stroke="rgba(255, 255, 255, 0.5)" />
-            <YAxis stroke="rgba(255, 255, 255, 0.5)" />
+            <YAxis stroke="rgba(255, 255, 255, 0.5)" axisLine={false} tickLine={false} tick={false} />
             <Tooltip
                 contentStyle={{
                     backgroundColor: 'rgba(28, 22, 44, 0.9)',
