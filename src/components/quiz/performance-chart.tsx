@@ -13,7 +13,7 @@ import {
   YAxis,
 } from 'recharts';
 
-const data = [
+export const data = [
   { date: 'Week 1', Passed: 7, Wrong: 2, Missed: 1, Time: 5 },
   { date: 'Week 2', Passed: 6, Wrong: 3, Missed: 1, Time: 6 },
   { date: 'Week 3', Passed: 8, Wrong: 1, Missed: 1, Time: 4 },

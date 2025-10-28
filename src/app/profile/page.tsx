@@ -5,7 +5,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { BrainCircuit, Check, Percent, Target } from "lucide-react";
 import type { QuizHistory } from "@/lib/types";
 import { Header } from "@/components/header";
-import { PerformanceChart } from "@/components/quiz/performance-chart";
+import { PerformanceChart, data as performanceData } from "@/components/quiz/performance-chart";
 import { ScoreChart } from "@/components/quiz/score-chart";
 
 
@@ -18,7 +18,7 @@ const quizHistory: QuizHistory[] = [
 ];
 
 export default function ProfilePage() {
-  const overallScore = quizHistory.reduce((acc, q) => acc + q.score, 0);
+  const overallScore = performanceData.reduce((acc, week) => acc + week.Passed, 0);
   const totalQuestions = quizHistory.reduce((acc, q) => acc + q.totalQuestions, 0);
   const averagePerformance = totalQuestions > 0 ? (overallScore / totalQuestions) * 100 : 0;
   const topicsCovered = new Set(quizHistory.map(q => q.topic)).size;
@@ -89,7 +89,7 @@ export default function ProfilePage() {
                     <CardTitle className="font-headline text-center">Overall Score</CardTitle>
                 </CardHeader>
                 <CardContent>
-                    <ScoreChart score={overallScore} total={totalQuestions} />
+                    <ScoreChart score={averagePerformance} total={100} />
                 </CardContent>
             </Card>
         </div>
