@@ -3,10 +3,9 @@
 
 import { LoginForm } from "@/components/auth/login-form";
 import { Header } from "@/components/header";
-import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
-import Link from "next/link";
-import { FaFacebook, FaGithub, FaGoogle } from "react-icons/fa";
+import Image from "next/image";
+import placeholderImages from "@/lib/placeholder-images.json";
 
 const AnimatedBackground = () => (
   <>
@@ -115,22 +114,36 @@ const AnimatedBackground = () => (
 
 
 export default function LoginPage() {
+  const superheroImage = placeholderImages.superhero;
+
   return (
     <div className="relative min-h-screen w-full bg-[#0d255c]">
       <Header />
       <AnimatedBackground />
-      <main className="relative z-10 flex items-center justify-center pt-16" style={{minHeight: 'calc(100vh - 4rem)'}}>
-        <Card className="w-full max-w-sm bg-white/10 backdrop-blur-lg border-white/20 text-white rounded-2xl shadow-2xl">
-          <CardContent className="p-8">
-            <div className="text-center mb-6">
-              <p className="text-sm font-bold text-white/80 tracking-wider">YOUR LOGO</p>
-            </div>
-            
-            <h1 className="text-3xl font-bold mb-6 text-center">Login</h1>
+      <main className="relative z-10 grid md:grid-cols-2 gap-8 items-center container mx-auto px-4" style={{minHeight: 'calc(100vh - 4rem)'}}>
+        <div className="hidden md:flex justify-center">
+            <Image 
+                src={superheroImage.imageUrl}
+                alt={superheroImage.description}
+                width={500}
+                height={500}
+                className="object-contain"
+                data-ai-hint={superheroImage.imageHint}
+            />
+        </div>
+        <div className="flex items-center justify-center">
+            <Card className="w-full max-w-sm bg-white/10 backdrop-blur-lg border-white/20 text-white rounded-2xl shadow-2xl">
+              <CardContent className="p-8">
+                <div className="text-center mb-6">
+                  <p className="text-sm font-bold text-white/80 tracking-wider">YOUR LOGO</p>
+                </div>
+                
+                <h1 className="text-3xl font-bold mb-6 text-center">Login</h1>
 
-            <LoginForm />
-          </CardContent>
-        </Card>
+                <LoginForm />
+              </CardContent>
+            </Card>
+        </div>
       </main>
     </div>
   );
