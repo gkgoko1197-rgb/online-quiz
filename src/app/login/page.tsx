@@ -1,13 +1,41 @@
 
 'use client';
 
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { Button } from '@/components/ui/button';
 import { useUser } from '@/components/user-provider';
 import { Input } from '@/components/ui/input';
 import { User, Lock, BrainCircuit } from 'lucide-react';
 import Link from 'next/link';
+
+function Bubbles() {
+  const [isMounted, setIsMounted] = useState(false);
+
+  useEffect(() => {
+    setIsMounted(true);
+  }, []);
+
+  if (!isMounted) {
+    return null;
+  }
+
+  const bubbles = Array.from({ length: 15 }).map((_, i) => (
+    <div
+      key={i}
+      className="bubble"
+      style={{
+        '--size': `${2 + Math.random() * 4}rem`,
+        '--left': `${Math.random() * 100}%`,
+        '--animation-delay': `${Math.random() * 10}s`,
+        '--animation-duration': `${5 + Math.random() * 10}s`,
+      } as React.CSSProperties}
+    ></div>
+  ));
+
+  return <>{bubbles}</>;
+}
+
 
 export default function LoginPage() {
   const { user, login } = useUser();
@@ -27,7 +55,7 @@ export default function LoginPage() {
   return (
     <div className="relative min-h-screen overflow-hidden bg-[#3A57E0]">
       <div className="absolute inset-0 z-0">
-        {/* Bubbles removed */}
+        <Bubbles />
       </div>
       <div className="relative z-10 flex min-h-screen items-center justify-center px-4">
         <div className="w-full max-w-sm text-white">

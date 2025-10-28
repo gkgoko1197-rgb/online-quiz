@@ -163,3 +163,22 @@
     scrollbar-width: none;
   }
 }
+
+@layer components {
+  .bubble {
+    @apply absolute bottom-[-10rem] block rounded-full bg-white/10;
+    animation: rise var(--animation-duration) var(--animation-delay) linear infinite;
+    width: var(--size);
+    height: var(--size);
+    left: var(--left);
+  }
+}
+
+@keyframes rise {
+  0% {
+    transform: translateY(0);
+  }
+  100% {
+    transform: translateY(-120vh) rotate(360deg);
+  }
+}
