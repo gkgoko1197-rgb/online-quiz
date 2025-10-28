@@ -8,7 +8,7 @@ import { useQuizCreation } from './quiz-creation-provider';
 import { Button } from './ui/button';
 
 const allRoutes = [
-  { href: '/', label: 'Home' },
+  { href: '/', label: 'Home', protected: false },
   { href: '/quiz/create', label: 'Create Quiz', protected: true, isAction: true },
   { href: '/profile', label: 'Profile', protected: true },
 ];
@@ -17,7 +17,12 @@ export function MainNav({ isMobile = false, isLoggedIn = false }: { isMobile?: b
   const pathname = usePathname();
   const { setOpen } = useQuizCreation();
 
-  const routes = allRoutes.filter(route => !route.protected || isLoggedIn);
+  const routes = allRoutes.filter(route => {
+    if (isLoggedIn) {
+      return true; // Show all routes if logged in
+    }
+    return !route.protected; // Only show non-protected routes if not logged in
+  });
 
   const navClass = cn(
     'flex items-center space-x-4 lg:space-x-6',
