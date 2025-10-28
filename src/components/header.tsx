@@ -15,7 +15,7 @@ export function Header() {
     <header className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
       <div className="container flex h-16 items-center">
         <div className="mr-4 hidden md:flex">
-          <Link href="/" className="mr-6 flex items-center space-x-2">
+          <Link href="/home" className="mr-6 flex items-center space-x-2">
             <BrainCircuit className="h-6 w-6 text-primary" />
             <span className="hidden font-bold sm:inline-block text-xl">
               QuizMe
@@ -63,7 +63,7 @@ export function Header() {
               </Button>
             </SheetTrigger>
             <SheetContent side="left">
-                <Link href="/" className="mr-6 flex items-center space-x-2 mb-6">
+                <Link href="/home" className="mr-6 flex items-center space-x-2 mb-6">
                     <BrainCircuit className="h-6 w-6 text-primary" />
                     <span className="font-bold text-xl">
                     QuizMe

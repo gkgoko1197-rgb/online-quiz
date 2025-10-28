@@ -14,7 +14,7 @@ export function MainNav({ isMobile = false }: { isMobile?: boolean }) {
   const { t } = useTranslation();
   
   const routes = [
-    { href: '/', label: t('mainNav.home') },
+    { href: '/home', label: t('mainNav.home') },
     { href: '/quiz/create', label: t('mainNav.createQuiz'), isAction: true },
     { href: '/profile', label: t('mainNav.profile') },
   ];

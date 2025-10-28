@@ -1,11 +1,8 @@
-
 'use client';
 
 import { useEffect } from 'react';
 import { useRouter } from 'next/navigation';
-import { useUser } from '@/components/user-provider';
 import { Skeleton } from '@/components/ui/skeleton';
-import { HomePageContent } from '@/components/home-page-content';
 
 function LoadingSkeleton() {
     return (
@@ -32,19 +29,12 @@ function LoadingSkeleton() {
     )
 }
 
-export default function Home() {
-  const { user, loading } = useUser();
+export default function EntryPage() {
   const router = useRouter();
 
   useEffect(() => {
-    if (!loading && !user) {
-      router.push('/login');
-    }
-  }, [user, loading, router]);
+    router.replace('/login');
+  }, [router]);
 
-  if (loading || !user) {
-    return <LoadingSkeleton />;
-  }
-
-  return <HomePageContent />;
+  return <LoadingSkeleton />;
 }

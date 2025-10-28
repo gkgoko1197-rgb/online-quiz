@@ -43,7 +43,7 @@ export default function LoginPage() {
 
   useEffect(() => {
     if (user) {
-      router.push('/');
+      router.push('/home');
     }
   }, [user, router]);
 
