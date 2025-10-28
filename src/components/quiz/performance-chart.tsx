@@ -10,14 +10,15 @@ import {
   ResponsiveContainer,
   Area,
   CartesianGrid,
+  YAxis,
 } from 'recharts';
 
 const data = [
-  { date: 'Jan', Space: 42, History: 40, Science: 28, Geography: 50 },
-  { date: 'Feb', Space: 68, History: 55, Science: 45, Geography: 38 },
-  { date: 'Mar', Space: 35, History: 45, Science: 95, Geography: 82 },
-  { date: 'Apr', Space: 55, History: 68, Science: 45, Geography: 65 },
-  { date: 'May', Space: 85, History: 88, Science: 40, Geography: 52 },
+  { date: 'Jan', Python: 42, IoT: 40, DataScientist: 28, SoftwareEngineer: 50 },
+  { date: 'Feb', Python: 68, IoT: 55, DataScientist: 45, SoftwareEngineer: 38 },
+  { date: 'Mar', Python: 35, IoT: 45, DataScientist: 95, SoftwareEngineer: 82 },
+  { date: 'Apr', Python: 55, IoT: 68, DataScientist: 45, SoftwareEngineer: 65 },
+  { date: 'May', Python: 85, IoT: 88, DataScientist: 40, SoftwareEngineer: 52 },
 ];
 
 
@@ -42,6 +43,7 @@ export function PerformanceChart() {
             </defs>
             <CartesianGrid strokeDasharray="3 3" stroke="rgba(255, 255, 255, 0.1)" />
             <XAxis dataKey="date" stroke="rgba(255, 255, 255, 0.5)" />
+            <YAxis stroke="rgba(255, 255, 255, 0.5)" />
             <Tooltip
                 contentStyle={{
                     backgroundColor: 'rgba(28, 22, 44, 0.9)',
@@ -51,13 +53,14 @@ export function PerformanceChart() {
                 labelStyle={{ fontWeight: 'bold' }}
             />
             <Legend wrapperStyle={{ color: '#fff' }} />
-            <Area type="monotone" dataKey="Geography" stroke={false} fill="url(#colorArea)" />
-            <Line type="monotone" dataKey="Space" stroke="#8884d8" strokeWidth={2} dot={false} />
-            <Line type="monotone" dataKey="History" stroke="#FFC107" strokeWidth={2} dot={false} />
-            <Line type="monotone" dataKey="Science" stroke="#FF4081" strokeWidth={2} dot={false} />
-            <Line type="monotone" dataKey="Geography" stroke="#4CAF50" strokeWidth={2} dot={false} />
+            <Area type="monotone" dataKey="SoftwareEngineer" name="Software Engineer" stroke={false} fill="url(#colorArea)" />
+            <Line type="monotone" dataKey="Python" stroke="#8884d8" strokeWidth={2} dot={false} />
+            <Line type="monotone" dataKey="IoT" stroke="#FFC107" strokeWidth={2} dot={false} />
+            <Line type="monotone" dataKey="DataScientist" name="Data Scientist" stroke="#FF4081" strokeWidth={2} dot={false} />
+            <Line type="monotone" dataKey="SoftwareEngineer" name="Software Engineer" stroke="#4CAF50" strokeWidth={2} dot={false} />
             </LineChart>
         </ResponsiveContainer>
     </div>
   );
 }
+
