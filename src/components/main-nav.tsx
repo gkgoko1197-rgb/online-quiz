@@ -6,6 +6,8 @@ import { usePathname } from 'next/navigation';
 import { cn } from '@/lib/utils';
 import { useQuizCreation } from './quiz-creation-provider';
 import { Button } from './ui/button';
+import { useAuthModal } from './auth/auth-modal-provider';
+import { useAuth } from '@/hooks/use-auth';
 
 const allRoutes = [
   { href: '/', label: 'Home', protected: false },
@@ -17,14 +19,22 @@ const allRoutes = [
 export function MainNav({ isMobile = false, isLoggedIn = false }: { isMobile?: boolean, isLoggedIn?: boolean }) {
   const pathname = usePathname();
   const { setOpen } = useQuizCreation();
-
+  const { setOpen: openAuthModal } = useAuthModal();
+  
   const routes = allRoutes.filter(route => {
-    if (route.href === '/login') return false;
     if (isLoggedIn) {
       return true; // Show all routes if logged in
     }
     return !route.protected; // Only show non-protected routes if not logged in
   });
+
+  const handleActionClick = (route: typeof allRoutes[0]) => {
+    if (route.protected && !isLoggedIn) {
+      openAuthModal(true);
+    } else if (route.isAction) {
+      setOpen(true);
+    }
+  }
 
   const navClass = cn(
     'flex items-center space-x-4 lg:space-x-6',
@@ -39,7 +49,7 @@ export function MainNav({ isMobile = false, isLoggedIn = false }: { isMobile?: b
             <Button
               key={route.href}
               variant="ghost"
-              onClick={() => setOpen(true)}
+              onClick={() => handleActionClick(route)}
               className={cn(
                 'text-sm font-medium transition-colors hover:text-primary justify-start p-0 h-auto',
                 pathname === route.href
