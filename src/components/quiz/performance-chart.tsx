@@ -14,11 +14,11 @@ import {
 } from 'recharts';
 
 const data = [
-  { date: 'Jan', Python: 42, IoT: 40, DataScientist: 28, SoftwareEngineer: 50 },
-  { date: 'Feb', Python: 68, IoT: 55, DataScientist: 45, SoftwareEngineer: 38 },
-  { date: 'Mar', Python: 35, IoT: 45, DataScientist: 95, SoftwareEngineer: 82 },
-  { date: 'Apr', Python: 55, IoT: 68, DataScientist: 45, SoftwareEngineer: 65 },
-  { date: 'May', Python: 85, IoT: 88, DataScientist: 40, SoftwareEngineer: 52 },
+  { date: 'Week 1', Python: 42, IoT: 40, DataScientist: 28, SoftwareEngineer: 50 },
+  { date: 'Week 2', Python: 68, IoT: 55, DataScientist: 45, SoftwareEngineer: 38 },
+  { date: 'Week 3', Python: 35, IoT: 45, DataScientist: 95, SoftwareEngineer: 82 },
+  { date: 'Week 4', Python: 55, IoT: 68, DataScientist: 45, SoftwareEngineer: 65 },
+  { date: 'Week 5', Python: 85, IoT: 88, DataScientist: 40, SoftwareEngineer: 52 },
 ];
 
 
@@ -63,4 +63,3 @@ export function PerformanceChart() {
     </div>
   );
 }
-
