@@ -1,9 +1,9 @@
 {
   "hero": {
     "id": "hero",
-    "description": "An abstract, modern image representing knowledge and technology.",
-    "imageUrl": "https://images.unsplash.com/photo-1509114397022-ed747cca3f65?q=80&w=1935&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
-    "imageHint": "technology knowledge"
+    "description": "An abstract image of a brain made of technology.",
+    "imageUrl": "https://images.unsplash.com/photo-1535223289827-42f1e9919769?q=80&w=1887&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+    "imageHint": "technology brain"
   },
   "scoredQuiz": {
     "id": "scoredQuiz",
