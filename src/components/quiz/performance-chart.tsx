@@ -60,11 +60,11 @@ export function PerformanceChart({ data }: PerformanceChartProps) {
                         labelStyle={{ fontWeight: 'bold' }}
                     />
                     <Legend wrapperStyle={{ color: '#fff' }} />
-                    <Area type="monotone" dataKey="Passed" stroke={false} fill="url(#colorPassed)" />
-                    <Line type="monotone" dataKey="Passed" stroke="#4CAF50" strokeWidth={2} dot={false} />
-                    <Line type="monotone" dataKey="Wrong" stroke="#FF4081" strokeWidth={2} dot={false} />
-                    <Line type="monotone" dataKey="Missed" stroke="#FFC107" strokeWidth={2} dot={false} />
-                    <Line type="monotone" dataKey="Time" stroke="#2196F3" strokeWidth={2} dot={false} />
+                    <Area type="natural" dataKey="Passed" stroke={false} fill="url(#colorPassed)" />
+                    <Line type="natural" dataKey="Passed" stroke="#4CAF50" strokeWidth={2} dot={false} />
+                    <Line type="natural" dataKey="Wrong" stroke="#FF4081" strokeWidth={2} dot={false} />
+                    <Line type="natural" dataKey="Missed" stroke="#FFC107" strokeWidth={2} dot={false} />
+                    <Line type="natural" dataKey="Time" stroke="#2196F3" strokeWidth={2} dot={false} />
                     </LineChart>
                 </ResponsiveContainer>
             </div>
