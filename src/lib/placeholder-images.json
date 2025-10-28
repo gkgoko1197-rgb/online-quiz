@@ -1,45 +1,21 @@
 {
-  "superhero": {
-    "id": "superhero",
-    "description": "An anime style character.",
-    "imageUrl": "https://images.unsplash.com/photo-1581833971358-2c8b550f87b3?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxhbmltZXxlbnwwfHx8fDE3NjE2NDEwNDB8MA&ixlib=rb-4.1.0&q=80&w=1080",
-    "imageHint": "anime"
-  },
-  "glitchAlien": {
-    "id": "glitchAlien",
-    "description": "A glitchy, stylized alien figure with glowing eyes.",
-    "imageUrl": "https://picsum.photos/seed/glitchAlien/236/517",
-    "imageHint": "glitch alien"
-  },
-  "glitchyAlienFigure": {
-    "id": "glitchyAlienFigure",
-    "description": "A dark forest path at night.",
-    "imageUrl": "https://images.unsplash.com/photo-1504903271097-d7e7c7f5f7ad?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8ZGFya3xlbnwwfHx8fDE3NjE0MjE4OTN8MA&ixlib=rb-4.1.0&q=80&w=1080",
-    "imageHint": "dark forest"
-  },
-  "creepyAnimeGirl": {
-    "id": "creepyAnimeGirl",
-    "description": "An abstract image of a brain.",
-    "imageUrl": "https://images.unsplash.com/photo-1711409645921-ef3db0501f96?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxicmFpbnxlbnwwfHx8fDE3NjE0MjM1NTl8MA&ixlib=rb-4.1.0&q=80&w=1080",
-    "imageHint": "brain"
-  },
   "hero": {
     "id": "hero",
-    "description": "An abstract image of a brain.",
-    "imageUrl": "https://images.unsplash.com/photo-1711409645921-ef3db0501f96?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxicmFpbnxlbnwwfHx8fDE3NjE0MjM1NTl8MA&ixlib=rb-4.1.0&q=80&w=1080",
-    "imageHint": "brain"
+    "description": "An abstract, modern image representing knowledge and technology.",
+    "imageUrl": "https://images.unsplash.com/photo-1518770660439-4636190af475?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+    "imageHint": "technology knowledge"
   },
   "scoredQuiz": {
     "id": "scoredQuiz",
-    "description": "A person thinking about a quiz.",
-    "imageUrl": "https://images.unsplash.com/photo-1589561253898-768105ca91a8?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8aWRlYXxlbnwwfHx8fDE3NjE0MjUxODd8MA&ixlib=rb-4.1.0&q=80&w=1080",
-    "imageHint": "idea lightbulb"
+    "description": "A person looking thoughtfully at a complex diagram, representing problem-solving.",
+    "imageUrl": "https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+    "imageHint": "problem solving"
   },
   "personalityQuiz": {
     "id": "personalityQuiz",
-    "description": "A colorful illustration of a brain with puzzle pieces.",
-    "imageUrl": "https://images.unsplash.com/photo-1539628399213-d6aa89c93074?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxxdWl6enxlbnwwfHx8fDE3NjE0MjQ4ODh8MA&ixlib=rb-4.1.0&q=80&w=1080",
-    "imageHint": "quiz"
+    "description": "A colorful abstract representation of a human head, symbolizing personality.",
+    "imageUrl": "https://images.unsplash.com/photo-1534340344232-a74133401853?q=80&w=1964&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+    "imageHint": "personality abstract"
   },
   "certificate": {
     "id": "certificate",
@@ -50,91 +26,51 @@
   "happyPeople": [
     {
       "id": "happy-person-1",
-      "description": "A smiling woman with a laptop",
-      "imageUrl": "https://images.unsplash.com/photo-1665686374006-b8f04cf62d57?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxM3x8aGFwcHl8ZW58MHx8fHwxNzYxNDI3NzMxfDA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "smiling person laptop",
+      "description": "A smiling woman using a laptop.",
+      "imageUrl": "https://images.unsplash.com/photo-1499750310107-5fef28a66643?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+      "imageHint": "woman laptop",
       "width": 300,
       "height": 300
     },
     {
       "id": "happy-person-2",
-      "description": "A smiling man at a table with a laptop",
-      "imageUrl": "https://picsum.photos/seed/person2/300/300",
-      "imageHint": "smiling man laptop",
+      "description": "A smiling man working at a desk.",
+      "imageUrl": "https://images.unsplash.com/photo-1554744512-d6c603f27c54?q=80&w=1974&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+      "imageHint": "man working",
       "width": 300,
       "height": 300
     },
     {
       "id": "happy-person-3",
-      "description": "A smiling woman holding a coffee cup",
-      "imageUrl": "https://picsum.photos/seed/person3/300/300",
-      "imageHint": "smiling woman coffee",
+      "description": "A smiling woman in an office setting.",
+      "imageUrl": "https://images.unsplash.com/photo-1531538606174-0f90ff5dce83?q=80&w=1974&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+      "imageHint": "woman office",
       "width": 300,
       "height": 300
     },
     {
       "id": "happy-person-4",
-      "description": "A smiling woman with headphones",
-      "imageUrl": "https://picsum.photos/seed/person4/300/300",
-      "imageHint": "smiling woman headphones",
+      "description": "A group of diverse people in a meeting.",
+      "imageUrl": "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?q=80&w=2071&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+      "imageHint": "team meeting",
       "width": 300,
       "height": 300
     },
     {
       "id": "happy-person-5",
-      "description": "A laughing woman",
-      "imageUrl": "https://picsum.photos/seed/person5/300/300",
-      "imageHint": "laughing woman",
+      "description": "A person giving a presentation.",
+      "imageUrl": "https://images.unsplash.com/photo-1556761175-b413da4baf72?q=80&w=1974&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+      "imageHint": "presentation",
       "width": 300,
       "height": 300
     },
     {
       "id": "happy-person-6",
-      "description": "A smiling man",
-      "imageUrl": "https://picsum.photos/seed/person6/300/300",
-      "imageHint": "smiling man",
+      "description": "Two people collaborating over a laptop.",
+      "imageUrl": "https://images.unsplash.com/photo-1543269865-cbf427effbad?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+      "imageHint": "collaboration team",
       "width": 300,
       "height": 300
-    },
-    {
-      "id": "happy-person-7",
-      "description": "A smiling man with glasses",
-      "imageUrl": "https://picsum.photos/seed/person7/300/300",
-      "imageHint": "man glasses",
-      "width": 300,
-      "height": 300
-    }
-  ],
-  "placeholderImages": [
-    {
-      "id": "employee-training",
-      "description": "A person pointing at a whiteboard",
-      "imageUrl": "https://images.unsplash.com/photo-1513128034602-7814ccaddd4e?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxNnx8d29ya3xlbnwwfHx8fDE3NjE0MjU0NjB8MA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "employee training"
-    },
-    {
-      "id": "secure-exams",
-      "description": "A shield icon for a secure exam",
-      "imageUrl": "https://images.unsplash.com/photo-1574660430686-b2a255cfce68?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxzZWN1cmUlMjBleGFtfGVufDB8fHx8MTc2MTQyNTA2Mnww&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "secure exam"
-    },
-    {
-      "id": "compliance-assessments",
-      "description": "A checklist for a compliance assessment",
-      "imageUrl": "https://images.unsplash.com/photo-1497032628192-86f99bcd76bc?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHx3b3JrfGVufDB8fHx8MTc2MTQyNTQ2MHww&ixlibrb-4.1.0&q=80&w=1080",
-      "imageHint": "compliance assessment"
-    },
-    {
-      "id": "pre-employment-tests",
-      "description": "A test paper for a pre-employment test",
-      "imageUrl": "https://images.unsplash.com/photo-1587116987928-21e47bd76cd2?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxlbXBsb3ltZW50JTIwdGVzdHxlbnwwfHx8fDE3NjE0MjUwNjJ8MA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "employment test"
-    },
-    {
-      "id": "personality-quizzes",
-      "description": "A question mark icon for a personality quiz",
-      "imageUrl": "https://picsum.photos/seed/personality/100/100",
-      "imageHint": "personality quiz"
     }
   ]
 }
