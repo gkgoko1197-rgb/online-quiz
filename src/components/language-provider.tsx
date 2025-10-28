@@ -30,7 +30,7 @@ const getTranslation = (langTranslations: any, key: string): string => {
 type LanguageContextType = {
   language: string;
   setLanguage: (language:string) => void;
-  t: (key: string) => string;
+  t: (key: string) => any;
 };
 
 const LanguageContext = createContext<LanguageContextType | undefined>(undefined);
