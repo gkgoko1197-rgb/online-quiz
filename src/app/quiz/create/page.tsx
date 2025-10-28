@@ -1,6 +1,6 @@
 'use client';
 
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect } from "react";
 import { Skeleton } from "@/components/ui/skeleton";
 import { useQuizCreation } from "@/components/quiz-creation-provider";
@@ -9,11 +9,13 @@ import { Header } from "@/components/header";
 export default function CreateQuizPage() {
   const router = useRouter();
   const { setOpen } = useQuizCreation();
+  const searchParams = useSearchParams();
 
   useEffect(() => {
-    setOpen(true);
+    const topic = searchParams.get('topic');
+    setOpen(true, undefined, topic || undefined);
     router.back(); 
-  }, [router, setOpen]);
+  }, [router, setOpen, searchParams]);
 
   return (
     <>

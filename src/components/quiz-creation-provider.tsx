@@ -5,7 +5,7 @@ import React, { createContext, useState, useContext, ReactNode, useCallback } fr
 
 type QuizCreationContextType = {
   isOpen: boolean;
-  setOpen: (isOpen: boolean, type?: string) => void;
+  setOpen: (isOpen: boolean, type?: string, topic?: string) => void;
   defaultTopic?: string;
   defaultType?: string;
 };
@@ -17,12 +17,14 @@ export function QuizCreationProvider({ children }: { children: ReactNode }) {
   const [defaultTopic, setDefaultTopic] = useState<string | undefined>();
   const [defaultType, setDefaultType] = useState<string | undefined>();
   
-  const setOpen = useCallback((open: boolean, type?: string) => {
+  const setOpen = useCallback((open: boolean, type?: string, topic?: string) => {
     setIsOpen(open);
-    if (open && type) {
+    if (open) {
         setDefaultType(type);
+        setDefaultTopic(topic);
     } else {
         setDefaultType(undefined);
+        setDefaultTopic(undefined);
     }
   }, []);
 
