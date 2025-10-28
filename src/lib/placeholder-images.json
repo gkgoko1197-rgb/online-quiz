@@ -2,7 +2,7 @@
   "hero": {
     "id": "hero",
     "description": "An abstract image of a brain made of technology.",
-    "imageUrl": "https://images.unsplash.com/photo-1535223289827-42f1e9919769?q=80&w=1887&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+    "imageUrl": "https://images.unsplash.com/photo-1711409645921-ef3db0501f96?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxicmFpbnxlbnwwfHx8fDE3NjE2Njg3ODN8MA&ixlib=rb-4.1.0&q=80&w=1080",
     "imageHint": "technology brain"
   },
   "scoredQuiz": {
