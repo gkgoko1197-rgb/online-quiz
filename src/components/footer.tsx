@@ -1,9 +1,18 @@
 
-import { BrainCircuit, Facebook, Linkedin, Star, Twitter } from "lucide-react";
+'use client';
+
+import { BrainCircuit, Facebook, Linkedin, Twitter } from "lucide-react";
 import Link from "next/link";
-import { Button } from "./ui/button";
+import { useTranslation } from "@/hooks/use-translation";
 
 export function Footer() {
+    const { t } = useTranslation();
+
+    const productLinks = t('footer.products.items') || [];
+    const solutionLinks = t('footer.solutions.items') || [];
+    const resourceLinks = t('footer.resources.items') || [];
+    const companyLinks = t('footer.company.items') || [];
+
     return (
         <footer className="bg-white text-gray-800">
             <div className="container mx-auto px-4 py-16">
@@ -16,7 +25,7 @@ export function Footer() {
                             </span>
                         </Link>
                         <p className="text-gray-500 text-sm mb-4">
-                            Create, share, and play quizzes on any topic.
+                            {t('footer.description')}
                         </p>
                         <div className="flex space-x-4">
                             <Link href="#" className="text-gray-500 hover:text-black">
@@ -32,50 +41,47 @@ export function Footer() {
                     </div>
 
                     <div>
-                        <h3 className="font-semibold mb-4 text-black">Products</h3>
+                        <h3 className="font-semibold mb-4 text-black">{t('footer.products.title')}</h3>
                         <ul className="space-y-2 text-sm">
-                            <li><Link href="#" className="text-gray-500 hover:text-black">Scored Quizzes</Link></li>
-                            <li><Link href="#" className="text-gray-500 hover:text-black">Personality Quizzes</Link></li>
-                            <li><Link href="#" className="text-gray-500 hover:text-black">Assessments</Link></li>
-                            <li><Link href="#" className="text-gray-500 hover:text-black">Online Exams</Link></li>
+                            {Array.isArray(productLinks) && productLinks.map((item: string, index: number) => (
+                                <li key={index}><Link href="#" className="text-gray-500 hover:text-black">{item}</Link></li>
+                            ))}
                         </ul>
                     </div>
 
                     <div>
-                        <h3 className="font-semibold mb-4 text-black">Solutions</h3>
+                        <h3 className="font-semibold mb-4 text-black">{t('footer.solutions.title')}</h3>
                         <ul className="space-y-2 text-sm">
-                            <li><Link href="#" className="text-gray-500 hover:text-black">Employee Training</Link></li>
-                            <li><Link href="#" className="text-gray-500 hover:text-black">Hiring & Recruitment</Link></li>
-                            <li><Link href="#" className="text-gray-500 hover:text-black">Education</Link></li>
-                            <li><Link href="#" className="text-gray-500 hover:text-black">Lead Generation</Link></li>
+                            {Array.isArray(solutionLinks) && solutionLinks.map((item: string, index: number) => (
+                               <li key={index}><Link href="#" className="text-gray-500 hover:text-black">{item}</Link></li>
+                            ))}
                         </ul>
                     </div>
 
                     <div>
-                        <h3 className="font-semibold mb-4 text-black">Resources</h3>
+                        <h3 className="font-semibold mb-4 text-black">{t('footer.resources.title')}</h3>
                         <ul className="space-y-2 text-sm">
-                            <li><Link href="#" className="text-gray-500 hover:text-black">Blog</Link></li>
-                            <li><Link href="#" className="text-gray-500 hover:text-black">Help Center</Link></li>
-                            <li><Link href="/faq" className="text-gray-500 hover:text-black">FAQ</Link></li>
-                            <li><Link href="#" className="text-gray-500 hover:text-black">Case Studies</Link></li>
+                           {Array.isArray(resourceLinks) && resourceLinks.map((item: string, index: number) => (
+                                <li key={index}><Link href={item.toLowerCase() === 'faq' ? '/faq' : '#'} className="text-gray-500 hover:text-black">{item}</Link></li>
+                           ))}
                         </ul>
                     </div>
 
                     <div>
-                        <h3 className="font-semibold mb-4 text-black">Company</h3>
+                        <h3 className="font-semibold mb-4 text-black">{t('footer.company.title')}</h3>
                         <ul className="space-y-2 text-sm">
-                            <li><Link href="#" className="text-gray-500 hover:text-black">About Us</Link></li>
-                            <li><Link href="#" className="text-gray-500 hover:text-black">Contact Us</Link></li>
-                            <li><Link href="#" className="text-gray-500 hover:text-black">Careers</Link></li>
+                            {Array.isArray(companyLinks) && companyLinks.map((item: string, index: number) => (
+                                <li key={index}><Link href="#" className="text-gray-500 hover:text-black">{item}</Link></li>
+                            ))}
                         </ul>
                     </div>
                 </div>
 
                 <div className="mt-12 border-t border-gray-200 pt-8 flex flex-col md:flex-row justify-between items-center text-sm text-gray-500">
-                    <p>&copy; {new Date().getFullYear()} QuizMe. All rights reserved.</p>
+                    <p>{t('footer.legal.copyright')?.replace('{year}', new Date().getFullYear().toString())}</p>
                     <div className="flex gap-4 mt-4 md:mt-0">
-                        <Link href="#" className="hover:text-black">Privacy Policy</Link>
-                        <Link href="#" className="hover:text-black">Terms of Service</Link>
+                        <Link href="#" className="hover:text-black">{t('footer.legal.privacy')}</Link>
+                        <Link href="#" className="hover:text-black">{t('footer.legal.terms')}</Link>
                     </div>
                 </div>
             </div>

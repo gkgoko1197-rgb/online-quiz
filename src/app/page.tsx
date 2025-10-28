@@ -41,8 +41,8 @@ export default function Home() {
         return (
           <DialogContent>
             <DialogHeader>
-              <DialogTitle>Change Language</DialogTitle>
-              <DialogDescriptionComponent>Select your preferred language for the interface.</DialogDescriptionComponent>
+              <DialogTitle>{t('languageSwitcher.title')}</DialogTitle>
+              <DialogDescriptionComponent>{t('languageSwitcher.description')}</DialogDescriptionComponent>
             </DialogHeader>
             <LanguageSwitcher />
           </DialogContent>
@@ -229,23 +229,23 @@ export default function Home() {
 
       <section id="features" className="py-16 md:py-24 bg-card">
         <div className="container mx-auto px-4">
-          <h2 className="text-3xl font-bold text-center mb-12 font-headline">Features</h2>
+          <h2 className="text-3xl font-bold text-center mb-12 font-headline">{t('homeFeatures.title')}</h2>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
             <div className="text-center">
-              <h3 className="font-semibold text-lg mb-2 font-headline">AI-Powered Generation</h3>
-              <p className="text-muted-foreground text-sm">Generate unique quizzes on any subject in seconds.</p>
+              <h3 className="font-semibold text-lg mb-2 font-headline">{t('homeFeatures.ai.title')}</h3>
+              <p className="text-muted-foreground text-sm">{t('homeFeatures.ai.description')}</p>
             </div>
             <div className="text-center">
-              <h3 className="font-semibold text-lg mb-2 font-headline">Adaptive Difficulty</h3>
-              <p className="text-muted-foreground text-sm">The quiz adjusts to your skill level for a perfect challenge.</p>
+              <h3 className="font-semibold text-lg mb-2 font-headline">{t('homeFeatures.adaptive.title')}</h3>
+              <p className="text-muted-foreground text-sm">{t('homeFeatures.adaptive.description')}</p>
             </div>
             <div className="text-center">
-              <h3 className="font-semibold text-lg mb-2 font-headline">Progress Tracking</h3>
-              <p className="text-muted-foreground text-sm">Monitor your scores and see your knowledge grow over time.</p>
+              <h3 className="font-semibold text-lg mb-2 font-headline">{t('homeFeatures.progress.title')}</h3>
+              <p className="text-muted-foreground text-sm">{t('homeFeatures.progress.description')}</p>
             </div>
             <div className="text-center">
-              <h3 className="font-semibold text-lg mb-2 font-headline">Multiple Question Types</h3>
-              <p className="text-muted-foreground text-sm">Engage with various formats like multiple choice and true/false.</p>
+              <h3 className="font-semibold text-lg mb-2 font-headline">{t('homeFeatures.types.title')}</h3>
+              <p className="text-muted-foreground text-sm">{t('homeFeatures.types.description')}</p>
             </div>
           </div>
         </div>
