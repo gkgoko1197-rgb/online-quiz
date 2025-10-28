@@ -4,12 +4,11 @@
 import { useAuth } from "@/hooks/use-auth";
 import { useRouter } from "next/navigation";
 import { useEffect } from "react";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { BrainCircuit, Check, Percent, Target } from "lucide-react";
 import type { QuizHistory } from "@/lib/types";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Header } from "@/components/header";
-import { useAuthModal } from "@/components/auth/auth-modal-provider";
 
 
 const quizHistory: QuizHistory[] = [
@@ -23,14 +22,12 @@ const quizHistory: QuizHistory[] = [
 export default function ProfilePage() {
   const { isLoggedIn } = useAuth();
   const router = useRouter();
-  const { setOpen: openAuthModal } = useAuthModal();
 
   useEffect(() => {
     if (isLoggedIn === false) {
       router.push('/');
-      openAuthModal(true);
     }
-  }, [isLoggedIn, router, openAuthModal]);
+  }, [isLoggedIn, router]);
 
   const overallScore = quizHistory.reduce((acc, q) => acc + q.score, 0);
   const totalQuestions = quizHistory.reduce((acc, q) => acc + q.totalQuestions, 0);
