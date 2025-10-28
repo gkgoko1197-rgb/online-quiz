@@ -14,11 +14,11 @@ import {
 } from 'recharts';
 
 const data = [
-  { date: 'Week 1', Passed: 7, Wrong: 2, Missed: 1 },
-  { date: 'Week 2', Passed: 6, Wrong: 3, Missed: 1 },
-  { date: 'Week 3', Passed: 8, Wrong: 1, Missed: 1 },
-  { date: 'Week 4', Passed: 7, Wrong: 2, Missed: 1 },
-  { date: 'Week 5', Passed: 9, Wrong: 1, Missed: 0 },
+  { date: 'Week 1', Passed: 7, Wrong: 2, Missed: 1, Time: 5 },
+  { date: 'Week 2', Passed: 6, Wrong: 3, Missed: 1, Time: 6 },
+  { date: 'Week 3', Passed: 8, Wrong: 1, Missed: 1, Time: 4 },
+  { date: 'Week 4', Passed: 7, Wrong: 2, Missed: 1, Time: 5 },
+  { date: 'Week 5', Passed: 9, Wrong: 1, Missed: 0, Time: 3 },
 ];
 
 
@@ -57,6 +57,7 @@ export function PerformanceChart() {
             <Line type="monotone" dataKey="Passed" stroke="#4CAF50" strokeWidth={2} dot={false} />
             <Line type="monotone" dataKey="Wrong" stroke="#FF4081" strokeWidth={2} dot={false} />
             <Line type="monotone" dataKey="Missed" stroke="#FFC107" strokeWidth={2} dot={false} />
+            <Line type="monotone" dataKey="Time" stroke="#2196F3" strokeWidth={2} dot={false} />
             </LineChart>
         </ResponsiveContainer>
     </div>
