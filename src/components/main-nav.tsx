@@ -26,8 +26,21 @@ export function MainNav({ isMobile = false }: { isMobile?: boolean }) {
   }
 
   const navClass = cn(
-    'flex items-center space-x-4 lg:space-x-6',
+    'flex items-center space-x-2 lg:space-x-4',
     isMobile && 'flex-col space-x-0 space-y-3 items-start'
+  );
+
+  const linkClass = (href: string) => cn(
+    'px-3 py-2 rounded-md text-sm font-medium transition-colors hover:bg-accent hover:text-accent-foreground',
+    pathname === href
+      ? 'bg-accent text-accent-foreground'
+      : 'text-muted-foreground',
+    isMobile && 'text-lg px-4 py-3'
+  );
+
+  const buttonClass = cn(
+      'px-3 py-2 rounded-md text-sm font-medium transition-colors hover:bg-accent hover:text-accent-foreground text-muted-foreground justify-start',
+      isMobile && 'text-lg px-4 py-3'
   );
 
   return (
@@ -39,10 +52,7 @@ export function MainNav({ isMobile = false }: { isMobile?: boolean }) {
               key={route.href}
               variant="ghost"
               onClick={() => handleActionClick(route)}
-              className={cn(
-                'text-sm font-medium transition-colors hover:text-primary justify-start p-0 h-auto',
-                isMobile && 'text-lg'
-              )}
+              className={buttonClass}
             >
               {route.label}
             </Button>
@@ -53,13 +63,7 @@ export function MainNav({ isMobile = false }: { isMobile?: boolean }) {
           <Link
             key={route.href}
             href={route.href}
-            className={cn(
-              'text-sm font-medium transition-colors hover:text-primary',
-              pathname === route.href
-                ? 'text-primary'
-                : 'text-muted-foreground',
-              isMobile && 'text-lg'
-            )}
+            className={linkClass(route.href)}
           >
             {route.label}
           </Link>

@@ -21,7 +21,7 @@ export function Header() {
               QuizMe
             </span>
           </Link>
-          <nav className="flex items-center space-x-6 text-sm font-medium">
+          <nav className="flex items-center text-sm font-medium">
             <MainNav />
           </nav>
         </div>
