@@ -29,7 +29,16 @@ export function LoginForm() {
   const router = useRouter();
   const { toast } = useToast();
   const { login } = useAuth();
-  const { setOpen } = useAuthModal();
+  
+  // Attempt to get setOpen from context, but don't fail if it's not there (e.g., on a dedicated login page)
+  let setOpen: (open: boolean) => void = () => {};
+  try {
+    const authModal = useAuthModal();
+    setOpen = authModal.setOpen;
+  } catch (error) {
+    // console.log("LoginForm not used within AuthModalProvider. This is expected on the login page.");
+  }
+
 
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
@@ -50,7 +59,9 @@ export function LoginForm() {
         title: "Login Successful",
         description: "Welcome back!",
       });
-      setOpen(false);
+      if (setOpen) {
+          setOpen(false);
+      }
       router.push('/');
     } else {
       toast({
@@ -69,9 +80,13 @@ export function LoginForm() {
           name="usernameOrEmail"
           render={({ field }) => (
             <FormItem>
-              <FormLabel>Email or Username</FormLabel>
+              <FormLabel className="text-white/80">Email</FormLabel>
                 <FormControl>
-                  <Input placeholder="username@gmail.com" {...field} />
+                  <Input 
+                    placeholder="username@gmail.com" 
+                    {...field} 
+                    className="bg-white/5 border-white/20 text-white placeholder:text-white/50 focus:bg-white/10"
+                  />
                 </FormControl>
               <FormMessage />
             </FormItem>
@@ -82,20 +97,25 @@ export function LoginForm() {
           name="password"
           render={({ field }) => (
             <FormItem>
-              <FormLabel>Password</FormLabel>
+              <FormLabel className="text-white/80">Password</FormLabel>
                 <FormControl>
-                  <Input type="password" placeholder="Password" {...field} />
+                  <Input 
+                    type="password" 
+                    placeholder="Password" 
+                    {...field} 
+                    className="bg-white/5 border-white/20 text-white placeholder:text-white/50 focus:bg-white/10"
+                  />
                 </FormControl>
               <FormMessage />
             </FormItem>
           )}
         />
-        <div className="text-right text-sm">
-            <Link href="#" className="text-muted-foreground hover:underline">
+        <div className="text-right text-xs">
+            <Link href="#" className="text-white/60 hover:text-white hover:underline">
                 Forgot Password?
             </Link>
         </div>
-        <Button type="submit" className="w-full">Sign In</Button>
+        <Button type="submit" className="w-full bg-blue-500 hover:bg-blue-600 text-white font-bold text-base h-11">Sign In</Button>
       </form>
     </Form>
   );
