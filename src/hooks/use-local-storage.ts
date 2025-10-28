@@ -1,7 +1,7 @@
 
 'use client';
 
-import { useState, useEffect, useCallback } from 'react';
+import { useState } from 'react';
 
 // A generic hook to manage state in localStorage.
 // It ensures that we only read from localStorage on the client-side
@@ -15,7 +15,8 @@ export function useLocalStorage<T>(key: string, initialValue: T): [T, (value: T 
     try {
       const item = window.localStorage.getItem(key);
       return item ? JSON.parse(item) : initialValue;
-    } catch (error) {
+    } catch (error)
+      {
       console.error(`Error reading localStorage key “${key}”:`, error);
       return initialValue;
     }
@@ -35,19 +36,6 @@ export function useLocalStorage<T>(key: string, initialValue: T): [T, (value: T 
       console.error(`Error setting localStorage key “${key}”:`, error);
     }
   };
-  
-  // This useEffect will only run if the key changes, which it shouldn't in normal use.
-  // This handles cases where you might dynamically change the storage key.
-  useEffect(() => {
-    try {
-        const item = window.localStorage.getItem(key);
-        setStoredValue(item ? JSON.parse(item) : initialValue);
-    } catch (error) {
-        console.error(`Error reading localStorage key “${key}”:`, error);
-        setStoredValue(initialValue);
-    }
-  }, [key, initialValue]);
-
 
   return [storedValue, setValue];
 }
