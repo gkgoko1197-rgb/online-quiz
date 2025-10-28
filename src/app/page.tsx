@@ -4,14 +4,14 @@
 import Link from "next/link";
 import Image from "next/image";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardHeader, CardTitle, CardFooter } from "@/components/ui/card";
+import { Card, CardContent, CardHeader, CardTitle, CardFooter, CardDescription } from "@/components/ui/card";
 import { ArrowRight, Check } from "lucide-react";
 import placeholderImages from "@/lib/placeholder-images.json";
 import { Categories } from "@/components/categories";
 import { Faq } from "./faq/page";
 import { Footer } from "@/components/footer";
 import { features } from "@/lib/features";
-import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
+import { Dialog, DialogContent, DialogDescription as DialogDescriptionComponent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { ThemeSwitcher } from "@/components/theme-switcher";
 import { LanguageSwitcher } from "@/components/language-switcher";
 import { useTranslation } from "@/hooks/use-translation";
@@ -45,7 +45,7 @@ export default function Home() {
           <DialogContent>
             <DialogHeader>
               <DialogTitle>Change Language</DialogTitle>
-              <DialogDescription>Select your preferred language for the interface.</DialogDescription>
+              <DialogDescriptionComponent>Select your preferred language for the interface.</DialogDescriptionComponent>
             </DialogHeader>
             <LanguageSwitcher />
           </DialogContent>
@@ -56,7 +56,7 @@ export default function Home() {
            <DialogContent>
             <DialogHeader>
               <DialogTitle>{feature?.title}</DialogTitle>
-              <DialogDescription>{feature?.description}</DialogDescription>
+              <DialogDescriptionComponent>{feature?.description}</DialogDescriptionComponent>
             </DialogHeader>
             <div className="py-4">
                 <p>This is a placeholder for the {feature?.title} feature. More interactive content can be added here!</p>
@@ -287,3 +287,5 @@ export default function Home() {
     </div>
   );
 }
+
+    
