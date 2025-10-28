@@ -7,10 +7,8 @@ import { MainNav } from './main-nav';
 import { UserNav } from './user-nav';
 import { Button } from './ui/button';
 import { Sheet, SheetContent, SheetTrigger } from './ui/sheet';
-import { useAuth } from '@/hooks/use-auth';
 
 export function Header() {
-  const { isLoggedIn } = useAuth();
   return (
     <header className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
       <div className="container flex h-16 items-center">
@@ -22,7 +20,7 @@ export function Header() {
             </span>
           </Link>
           <nav className="flex items-center space-x-6 text-sm font-medium">
-            <MainNav isLoggedIn={isLoggedIn} />
+            <MainNav />
           </nav>
         </div>
 
@@ -70,7 +68,7 @@ export function Header() {
                     </span>
                 </Link>
                 <div className="flex flex-col space-y-3">
-                    <MainNav isMobile={true} isLoggedIn={isLoggedIn} />
+                    <MainNav isMobile={true} />
                 </div>
             </SheetContent>
           </Sheet>

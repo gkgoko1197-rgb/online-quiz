@@ -16,12 +16,16 @@ const allRoutes = [
   { href: '/faq', label: 'FAQ', protected: false },
 ];
 
-export function MainNav({ isMobile = false, isLoggedIn = false }: { isMobile?: boolean, isLoggedIn?: boolean }) {
+export function MainNav({ isMobile = false }: { isMobile?: boolean }) {
   const pathname = usePathname();
   const { setOpen } = useQuizCreation();
   const { setOpen: openAuthModal } = useAuthModal();
+  const { isLoggedIn } = useAuth();
   
   const routes = allRoutes.filter(route => {
+    if (isLoggedIn === undefined) {
+        return false;
+    }
     if (isLoggedIn) {
       return true; // Show all routes if logged in
     }

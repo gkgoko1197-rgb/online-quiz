@@ -5,14 +5,14 @@ import { useState, useEffect, useCallback } from 'react';
 
 const AUTH_KEY = 'quizme_auth_status';
 
+type AuthStatus = boolean | undefined;
+
 export function useAuth() {
-  const [isLoggedIn, setIsLoggedIn] = useState(false);
+  const [isLoggedIn, setIsLoggedIn] = useState<AuthStatus>(undefined);
 
   useEffect(() => {
     const storedAuthStatus = sessionStorage.getItem(AUTH_KEY);
-    if (storedAuthStatus === 'true') {
-        setIsLoggedIn(true);
-    }
+    setIsLoggedIn(storedAuthStatus === 'true');
   }, []);
 
   const login = useCallback(() => {
@@ -27,3 +27,4 @@ export function useAuth() {
 
   return { isLoggedIn, login, logout };
 }
+

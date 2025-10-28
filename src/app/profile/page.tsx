@@ -37,7 +37,7 @@ export default function ProfilePage() {
   const averagePerformance = totalQuestions > 0 ? (overallScore / totalQuestions) * 100 : 0;
   const topicsCovered = new Set(quizHistory.map(q => q.topic)).size;
 
-  if (!isLoggedIn) {
+  if (isLoggedIn !== true) {
     return (
         <div className="container mx-auto px-4 py-8 md:py-12">
             <Header />
