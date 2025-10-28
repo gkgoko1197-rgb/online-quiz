@@ -15,11 +15,11 @@ import {
 } from 'recharts';
 
 const data = [
-  { date: 'Week 1', Space: 42, History: 40, Science: 28, Geography: 50 },
-  { date: 'Week 2', Space: 68, History: 55, Science: 45, Geography: 38 },
-  { date: 'Week 3', Space: 35, History: 45, Science: 95, Geography: 82 },
-  { date: 'Week 4', Space: 55, History: 68, Science: 45, Geography: 65 },
-  { date: 'Week 5', Space: 85, History: 88, Science: 40, Geography: 52 },
+  { date: 'Jan', Space: 42, History: 40, Science: 28, Geography: 50 },
+  { date: 'Feb', Space: 68, History: 55, Science: 45, Geography: 38 },
+  { date: 'Mar', Space: 35, History: 45, Science: 95, Geography: 82 },
+  { date: 'Apr', Space: 55, History: 68, Science: 45, Geography: 65 },
+  { date: 'May', Space: 85, History: 88, Science: 40, Geography: 52 },
 ];
 
 
