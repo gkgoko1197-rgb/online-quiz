@@ -23,9 +23,9 @@ const UserContext = createContext<UserContextType | undefined>(undefined);
 // A mock user object for demonstration purposes
 const mockUser: User = {
     uid: '12345',
-    displayName: 'Alex Doe',
-    email: 'alex.doe@example.com',
-    photoURL: 'https://picsum.photos/seed/alex/100/100',
+    displayName: 'goko',
+    email: 'gko1197@gmail.com',
+    photoURL: 'https://picsum.photos/seed/goko/100/100',
 };
 
 
