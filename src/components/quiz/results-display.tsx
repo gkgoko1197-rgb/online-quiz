@@ -75,13 +75,15 @@ export function ResultsDisplay({ score, total, topic, difficulty, timeTaken }: R
   ];
 
   const shareText = t('results.share.text', { score, total, topic });
+  const resultsDescription = t('results.description')?.replace('{topic}', topic) || `Here's how you did on the "${topic}" quiz.`;
+
 
   return (
     <div className="container mx-auto max-w-3xl px-4 py-8 md:py-12">
       <Card className="text-center">
         <CardHeader>
           <CardTitle className="text-3xl md:text-4xl font-bold font-headline">{t('results.title')}</CardTitle>
-          <CardDescription>{t('results.description', { topic })}</CardDescription>
+          <CardDescription>{resultsDescription}</CardDescription>
         </CardHeader>
         <CardContent className="space-y-8">
           <div className="h-64 w-full">
