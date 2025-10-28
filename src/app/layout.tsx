@@ -43,6 +43,7 @@ export default function RootLayout({
           defaultTheme="system"
           enableSystem
           disableTransitionOnChange
+          themes={['light', 'dark', 'theme-romantic', 'theme-oceanic', 'theme-forest']}
         >
           <LanguageProvider>
             <UserProvider>
