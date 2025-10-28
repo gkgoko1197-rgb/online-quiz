@@ -78,9 +78,10 @@ export function CreateQuizForm() {
     router.push(`/quiz/take?${params.toString()}`);
   }
 
-  const handleAddQuestionType = (type: QuestionType) => {
-    if (type && !selectedTypes.includes(type)) {
-      form.setValue('questionTypes', [...selectedTypes, type]);
+  const handleAddQuestionType = (typeLabel: string) => {
+    const matchingType = questionTypes.find(qt => qt.label.toLowerCase() === typeLabel.toLowerCase());
+    if (matchingType && !selectedTypes.includes(matchingType.id)) {
+      form.setValue('questionTypes', [...selectedTypes, matchingType.id]);
     }
     setQuestionTypeInput("");
     inputRef.current?.focus();
@@ -93,10 +94,7 @@ export function CreateQuizForm() {
   const handleKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
     if (e.key === 'Enter') {
       e.preventDefault();
-      const matchingType = questionTypes.find(qt => qt.label.toLowerCase() === questionTypeInput.toLowerCase());
-      if (matchingType) {
-        handleAddQuestionType(matchingType.id);
-      }
+      handleAddQuestionType(questionTypeInput);
     }
   };
 
@@ -107,124 +105,123 @@ export function CreateQuizForm() {
           <CardHeader>
             <CardTitle>Quiz Details</CardTitle>
           </CardHeader>
-          <CardContent className="space-y-8">
-            <FormField
-              control={form.control}
-              name="topic"
-              render={({ field }) => (
-                <FormItem>
-                  <FormLabel>Topic</FormLabel>
-                  <FormControl>
-                    <Input placeholder="e.g., The Roman Empire" {...field} />
-                  </FormControl>
-                  <FormDescription>
-                    This is the subject your quiz will be about.
-                  </FormDescription>
-                  <FormMessage />
-                </FormItem>
-              )}
-            />
-
-            <FormField
-              control={form.control}
-              name="difficulty"
-              render={({ field }) => (
-                <FormItem>
-                  <FormLabel>Difficulty</FormLabel>
-                  <Select onValueChange={field.onChange} defaultValue={field.value}>
+          <CardContent className="space-y-6">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <FormField
+                control={form.control}
+                name="topic"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>Topic</FormLabel>
                     <FormControl>
-                      <SelectTrigger>
-                        <SelectValue placeholder="Select a difficulty" />
-                      </SelectTrigger>
+                      <Input placeholder="e.g., The Roman Empire" {...field} />
                     </FormControl>
-                    <SelectContent>
-                      <SelectItem value="easy">Easy</SelectItem>
-                      <SelectItem value="medium">Medium</SelectItem>
-                      <SelectItem value="hard">Hard</SelectItem>
-                    </SelectContent>
-                  </Select>
-                  <FormMessage />
-                </FormItem>
-              )}
-            />
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+              <FormField
+                control={form.control}
+                name="difficulty"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>Difficulty</FormLabel>
+                    <Select onValueChange={field.onChange} defaultValue={field.value}>
+                      <FormControl>
+                        <SelectTrigger>
+                          <SelectValue placeholder="Select a difficulty" />
+                        </SelectTrigger>
+                      </FormControl>
+                      <SelectContent>
+                        <SelectItem value="easy">Easy</SelectItem>
+                        <SelectItem value="medium">Medium</SelectItem>
+                        <SelectItem value="hard">Hard</SelectItem>
+                      </SelectContent>
+                    </Select>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+            </div>
+            
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <FormField
+                control={form.control}
+                name="numberOfQuestions"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>Number of Questions: {numQuestions}</FormLabel>
+                    <FormControl>
+                      <Slider
+                        defaultValue={[field.value]}
+                        max={20}
+                        min={1}
+                        step={1}
+                        onValueChange={(value) => {
+                          field.onChange(value[0]);
+                          setNumQuestions(value[0]);
+                        }}
+                      />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+               <FormField
+                control={form.control}
+                name="questionTypes"
+                render={() => (
+                  <FormItem>
+                    <FormLabel>Question Types</FormLabel>
+                    <FormControl>
+                      <>
+                        <Input
+                          id="questionTypes"
+                          list="questionTypes-list"
+                          placeholder="Type or select a type"
+                          value={questionTypeInput}
+                          onChange={(e) => setQuestionTypeInput(e.target.value)}
+                          onKeyDown={handleKeyDown}
+                          onBlur={() => handleAddQuestionType(questionTypeInput)}
+                          ref={inputRef}
+                        />
+                        <datalist id="questionTypes-list">
+                          {questionTypes.map((item) => (
+                             <option key={item.id} value={item.label} />
+                          ))}
+                        </datalist>
+                      </>
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+            </div>
+            
+            <div className="flex flex-wrap gap-2">
+              {selectedTypes.map(type => {
+                const typeLabel = questionTypes.find(qt => qt.id === type)?.label;
+                return (
+                  <Badge key={type} variant="secondary" className="pr-2">
+                    {typeLabel}
+                    <button
+                      type="button"
+                      onClick={() => handleRemoveQuestionType(type)}
+                      className="ml-1 rounded-full outline-none ring-offset-background focus:ring-2 focus:ring-ring focus:ring-offset-2"
+                    >
+                      <X className="h-3 w-3 text-muted-foreground hover:text-foreground" />
+                    </button>
+                  </Badge>
+                );
+              })}
+            </div>
 
-            <FormField
-              control={form.control}
-              name="numberOfQuestions"
-              render={({ field }) => (
-                <FormItem>
-                  <FormLabel>Number of Questions: {numQuestions}</FormLabel>
-                  <FormControl>
-                    <Slider
-                      defaultValue={[field.value]}
-                      max={20}
-                      min={1}
-                      step={1}
-                      onValueChange={(value) => {
-                        field.onChange(value[0]);
-                        setNumQuestions(value[0]);
-                      }}
-                    />
-                  </FormControl>
-                  <FormMessage />
-                </FormItem>
-              )}
-            />
           </CardContent>
-          <CardFooter className="flex-col items-start gap-4">
+          <CardFooter>
             <Button type="submit" className="w-full">
               <Zap className="mr-2 h-4 w-4" />
               Generate Quiz
             </Button>
-            
-            <FormField
-              control={form.control}
-              name="questionTypes"
-              render={() => (
-                <FormItem className="w-full">
-                  <FormLabel>Question Types</FormLabel>
-                   <div className="flex flex-wrap gap-2 mb-2">
-                    {selectedTypes.map(type => {
-                      const typeLabel = questionTypes.find(qt => qt.id === type)?.label;
-                      return (
-                        <Badge key={type} variant="secondary" className="pr-2">
-                          {typeLabel}
-                          <button
-                            type="button"
-                            onClick={() => handleRemoveQuestionType(type)}
-                            className="ml-1 rounded-full outline-none ring-offset-background focus:ring-2 focus:ring-ring focus:ring-offset-2"
-                          >
-                            <X className="h-3 w-3 text-muted-foreground hover:text-foreground" />
-                          </button>
-                        </Badge>
-                      );
-                    })}
-                  </div>
-                  <FormControl>
-                    <>
-                      <Input
-                        id="questionTypes"
-                        list="questionTypes-list"
-                        placeholder="Type or select a question type"
-                        value={questionTypeInput}
-                        onChange={(e) => setQuestionTypeInput(e.target.value)}
-                        onKeyDown={handleKeyDown}
-                        ref={inputRef}
-                      />
-                      <datalist id="questionTypes-list">
-                        {questionTypes.map((item) => (
-                           <option key={item.id} value={item.label} />
-                        ))}
-                      </datalist>
-                    </>
-                  </FormControl>
-                   <FormDescription>
-                      Select the types of questions to include.
-                  </FormDescription>
-                  <FormMessage />
-                </FormItem>
-              )}
-            />
           </CardFooter>
         </form>
       </Form>
