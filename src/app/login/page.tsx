@@ -54,9 +54,6 @@ export default function LoginPage() {
 
   return (
     <div className="relative min-h-screen overflow-hidden bg-[#3A57E0]">
-      <div className="absolute inset-0 z-0">
-        <Bubbles />
-      </div>
       <div className="relative z-10 flex min-h-screen items-center justify-center px-4">
         <div className="w-full max-w-sm text-white">
           <div className="mx-auto mb-8 flex justify-center">

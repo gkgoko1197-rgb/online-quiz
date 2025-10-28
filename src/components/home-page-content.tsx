@@ -18,7 +18,7 @@ import { useTranslation } from "@/hooks/use-translation";
 import { useQuizCreation } from "@/components/quiz-creation-provider";
 import { Header } from "@/components/header";
 
-const heroImage = placeholderImages.creepyAnimeGirl;
+const heroImage = placeholderImages.hero;
 const scoredQuizImage = placeholderImages.scoredQuiz;
 const personalityQuizImage = placeholderImages.personalityQuiz;
 
