@@ -1,0 +1,120 @@
+
+{
+  "hero": {
+    "title": "NUTZE DEINE SUPERKRAFT",
+    "subtitle": "Schärfe deinen Geist — es ist Quiz-Zeit!",
+    "cta": "Jetzt starten"
+  },
+  "scoredQuiz": {
+    "title": "Ein bewertetes Quiz erstellen",
+    "subtitle": "Fähigkeiten testen & Lernfortschritt verfolgen",
+    "description": "Erstellen Sie Bewertungen, sichere Prüfungen und Übungstests mit automatischer Benotung und Betrugsprävention. Bewerten Sie Wissen, Fähigkeiten, Verständnis, Behalten und Lernherausforderungen mit automatisch generierten Berichten und Statistiken.",
+    "benefit1": "Wissen, Fähigkeiten & kognitive Fähigkeiten testen",
+    "benefit2": "Schulungsbewertungen oder Quiz erstellen",
+    "benefit3": "Optimieren und stärken Sie Ihren Einstellungsprozess",
+    "cta": "Ein bewertetes Quiz erstellen"
+  },
+  "personalityQuiz": {
+    "title": "Ein Persönlichkeitsquiz erstellen",
+    "subtitle": "Persönlichkeit & Verhaltensmerkmale bewerten",
+    "description": "Analysieren Sie die Persönlichkeit und das Temperament von Mitarbeitern oder Stellenbewerbern. Stellen Sie sicher, dass Sie Personen einstellen, die zu Ihrer Unternehmenskultur und Ihren Werten passen, und verbessern Sie das Teammanagement, indem Sie die Führungs-, Kommunikations- und Konfliktmanagementstile der Mitarbeiter verstehen.",
+    "benefit1": "Die Persönlichkeit von Mitarbeitern oder Kandidaten bewerten",
+    "benefit2": "Kulturelle Passung verbessern & Fluktuation reduzieren",
+    "benefit3": "Führung & Teammanagement verbessern",
+    "cta": "Ein Persönlichkeitsquiz erstellen"
+  },
+  "allInOne": {
+    "title": "Alles, was Sie zum Erstellen von Online-Quiz,",
+    "subtitle": "Prüfungen & Bewertungen benötigen",
+    "ctaFree": "Kostenlos starten",
+    "ctaViewAll": "Alle Funktionen anzeigen"
+  },
+  "features": {
+    "branding": {
+      "title": "Branding & Themen",
+      "description": "Personalisieren Sie Ihre Quizze, indem Sie ein schönes benutzerdefiniertes Design mit dem Logo und den Farben Ihrer Marke hinzufügen."
+    },
+    "security": {
+      "title": "Sichere Prüfungen & Betrugsprävention",
+      "description": "Erstellen Sie sichere Prüfungen mit einem gesperrten Browser, KI-Überwachung und Inhaltsmischung."
+    },
+    "languages": {
+      "title": "Englisch, Spanisch & 70+ Sprachen",
+      "description": "Liefern Sie Quizze in über 70 Sprachen mit automatischer Erkennung und RTL-Unterstützung."
+    }
+  },
+  "finalCta": {
+    "title": "Bereit, dein Wissen zu testen?",
+    "subtitle": "Erstelle dein erstes Quiz und starte noch heute dein Lernabenteuer.",
+    "cta": "Kostenlos starten"
+  },
+  "faq": {
+    "title": "Häufig gestellte Fragen",
+    "items": [
+      {
+        "question": "Wie fange ich mit dem Quiz Maker an?",
+        "answer": "Der schnellste Weg, ein Quiz mit QuizMe zu erstellen, besteht darin, unsere KI zu bitten, es für Sie zu tun. Alternativ können Sie ein geprüftes, gebrauchsfertiges Quiz aus unserer Bibliothek mit über 100.000 bewerteten und Persönlichkeitsquizzen und Hunderten von professionell gestalteten Fähigkeitsbewertungen auswählen. Sobald Sie ein Quiz ausgewählt haben, können Sie es an Ihre Anforderungen anpassen, indem Sie Fragen hinzufügen oder löschen, das Erscheinungsbild personalisieren und die Quizeinstellungen konfigurieren. Mit unserem Online-Quizgenerator können Sie auch Ihre eigenen Quizze von Grund auf neu erstellen, indem Sie eine riesige Fragendatenbank mit über einer Million fertigen Fragen verwenden."
+      },
+      {
+        "question": "Wie sichere ich meine Quizze und Prüfungen?",
+        "answer": "Sie können sichere Quizze und Prüfungen mit einer Vielzahl von Funktionen erstellen, darunter Passwortschutz, Zeitlimits und Fragenrandomisierung. Wir bieten auch erweiterte Proctoring-Optionen an, um die Integrität Ihrer Bewertungen zu gewährleisten."
+      },
+      {
+        "question": "Welche Art von Kundensupport und Schulung wird mit QuizMe angeboten?",
+        "answer": "Wir bieten umfassenden Kundensupport per E-Mail, Live-Chat und Telefon. Darüber hinaus bieten wir eine umfangreiche Dokumentation, Video-Tutorials und Webinare an, damit Sie das Beste aus QuizMe herausholen können. Für Unternehmenskunden bieten wir auch dedizierte Account Manager und personalisierte Schulungen an."
+      }
+    ]
+  },
+  "footer": {
+    "description": "Erstellen, teilen und spielen Sie Quizze zu jedem Thema.",
+    "products": {
+      "title": "Produkte",
+      "items": ["Bewertete Quizze", "Persönlichkeitsquizze", "Bewertungen", "Online-Prüfungen"]
+    },
+    "solutions": {
+      "title": "Lösungen",
+      "items": ["Mitarbeiterschulung", "Einstellung & Rekrutierung", "Bildung", "Lead-Generierung"]
+    },
+    "resources": {
+      "title": "Ressourcen",
+      "items": [
+        { "label": "Blog", "href": "#" },
+        { "label": "Hilfezentrum", "href": "#" },
+        { "label": "FAQ", "href": "/faq" },
+        { "label": "Fallstudien", "href": "#" }
+      ]
+    },
+    "company": {
+      "title": "Unternehmen",
+      "items": ["Über uns", "Kontakt", "Karriere"]
+    },
+    "legal": {
+      "copyright": "© {year} QuizMe. Alle Rechte vorbehalten.",
+      "privacy": "Datenschutz-Bestimmungen",
+      "terms": "Nutzungsbedingungen"
+    }
+  },
+  "homeFeatures": {
+    "title": "Merkmale",
+    "ai": {
+      "title": "KI-gestützte Generierung",
+      "description": "Generieren Sie in Sekunden einzigartige Quizze zu jedem Thema."
+    },
+    "adaptive": {
+      "title": "Adaptive Schwierigkeit",
+      "description": "Das Quiz passt sich Ihrem Können für eine perfekte Herausforderung an."
+    },
+    "progress": {
+      "title": "Fortschrittsverfolgung",
+      "description": "Überwachen Sie Ihre Ergebnisse und sehen Sie, wie Ihr Wissen mit der Zeit wächst."
+    },
+    "types": {
+      "title": "Mehrere Fragetypen",
+      "description": "Interagieren Sie mit verschiedenen Formaten wie Multiple Choice und Richtig/Falsch."
+    }
+  },
+  "languageSwitcher": {
+    "title": "Sprache ändern",
+    "description": "Wählen Sie Ihre bevorzugte Sprache für die Benutzeroberfläche."
+  }
+}

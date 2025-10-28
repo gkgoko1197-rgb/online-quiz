@@ -1,0 +1,120 @@
+
+{
+  "hero": {
+    "title": "UTILISEZ VOTRE SUPER POUVOIR",
+    "subtitle": "Aiguisez votre esprit — c'est l'heure du quiz!",
+    "cta": "Commencer maintenant"
+  },
+  "scoredQuiz": {
+    "title": "Créer un Quiz Noté",
+    "subtitle": "Testez les compétences et suivez les progrès d'apprentissage",
+    "description": "Créez des évaluations, des examens sécurisés et des tests pratiques avec notation automatisée et prévention de la triche. Évaluez les connaissances, les compétences, la compréhension, la rétention et les défis d'apprentissage avec des rapports et des statistiques générés automatiquement.",
+    "benefit1": "Tester les connaissances, les compétences et les capacités cognitives",
+    "benefit2": "Créer des évaluations ou des quiz de formation",
+    "benefit3": "Rationalisez et renforcez votre processus d'embauche",
+    "cta": "Créer un Quiz Noté"
+  },
+  "personalityQuiz": {
+    "title": "Créer un Quiz de Personnalité",
+    "subtitle": "Évaluer la personnalité et les traits de comportement",
+    "description": "Analysez la personnalité et le tempérament des employés ou des candidats. Assurez-vous d'embaucher des personnes qui correspondent à la culture et aux valeurs de votre entreprise et améliorez la gestion d'équipe en comprenant les styles de leadership, de communication et de gestion des conflits des employés.",
+    "benefit1": "Évaluer la personnalité des employés ou des candidats",
+    "benefit2": "Améliorer l'adéquation culturelle et réduire le turnover",
+    "benefit3": "Améliorer le leadership et la gestion d'équipe",
+    "cta": "Créer un Quiz de Personnalité"
+  },
+  "allInOne": {
+    "title": "Tout ce Dont Vous Avez Besoin pour Créer des Quiz en Ligne,",
+    "subtitle": "Examens et Évaluations",
+    "ctaFree": "Commencer Gratuitement",
+    "ctaViewAll": "Voir Toutes les Fonctionnalités"
+  },
+  "features": {
+    "branding": {
+      "title": "Marque et Thèmes",
+      "description": "Personnalisez vos quiz en ajoutant un magnifique thème personnalisé avec le logo et les couleurs de votre marque."
+    },
+    "security": {
+      "title": "Examens Sécurisés et Prévention de la Triche",
+      "description": "Créez des examens sécurisés avec un navigateur verrouillé, une surveillance par IA et un brassage du contenu."
+    },
+    "languages": {
+      "title": "Anglais, Espagnol et +70 Langues",
+      "description": "Proposez des quiz dans plus de 70 langues avec détection automatique et prise en charge RTL."
+    }
+  },
+  "finalCta": {
+    "title": "Prêt à Tester Vos Connaissances?",
+    "subtitle": "Créez votre premier quiz et commencez votre aventure d'apprentissage dès aujourd'hui.",
+    "cta": "Commencer Gratuitement"
+  },
+  "faq": {
+    "title": "Questions Fréquemment Posées",
+    "items": [
+      {
+        "question": "Comment démarrer avec Quiz Maker?",
+        "answer": "La façon la plus rapide de créer un quiz avec QuizMe est de demander à notre IA de le faire pour vous. Alternativement, vous pouvez choisir un quiz vérifié et prêt à l'emploi dans notre bibliothèque contenant plus de 100 000 quiz notés et de personnalité et des centaines d'évaluations de compétences conçues par des professionnels. Une fois que vous avez choisi un quiz, vous pouvez le personnaliser pour l'adapter à vos besoins en ajoutant ou en supprimant des questions, en personnalisant l'apparence et en configurant les paramètres du quiz. Avec notre générateur de quiz en ligne, vous pouvez également créer vos propres quiz à partir de zéro en utilisant une banque de questions massive avec plus d'un million de questions prêtes."
+      },
+      {
+        "question": "Comment sécuriser mes quiz et examens?",
+        "answer": "Vous pouvez créer des quiz et des examens sécurisés en utilisant une variété de fonctionnalités, notamment la protection par mot de passe, les limites de temps et la randomisation des questions. Nous proposons également des options de surveillance avancées pour garantir l'intégrité de vos évaluations."
+      },
+      {
+        "question": "Quel type de support client et de formation est fourni avec QuizMe?",
+        "answer": "Nous offrons un support client complet par e-mail, chat en direct et téléphone. De plus, nous fournissons une documentation complète, des tutoriels vidéo et des webinaires pour vous aider à tirer le meilleur parti de QuizMe. Pour les clients entreprises, nous proposons également des gestionnaires de compte dédiés et des sessions de formation personnalisées."
+      }
+    ]
+  },
+  "footer": {
+    "description": "Créez, partagez et jouez à des quiz sur n'importe quel sujet.",
+    "products": {
+      "title": "Produits",
+      "items": ["Quiz Notés", "Quiz de Personnalité", "Évaluations", "Examens en Ligne"]
+    },
+    "solutions": {
+      "title": "Solutions",
+      "items": ["Formation des Employés", "Embauche et Recrutement", "Éducation", "Génération de Leads"]
+    },
+    "resources": {
+      "title": "Ressources",
+      "items": [
+        { "label": "Blog", "href": "#" },
+        { "label": "Centre d'aide", "href": "#" },
+        { "label": "FAQ", "href": "/faq" },
+        { "label": "Études de cas", "href": "#" }
+      ]
+    },
+    "company": {
+      "title": "Entreprise",
+      "items": ["À propos de nous", "Nous contacter", "Carrières"]
+    },
+    "legal": {
+      "copyright": "© {year} QuizMe. Tous droits réservés.",
+      "privacy": "Politique de Confidentialité",
+      "terms": "Conditions d'Utilisation"
+    }
+  },
+  "homeFeatures": {
+    "title": "Caractéristiques",
+    "ai": {
+      "title": "Génération par IA",
+      "description": "Générez des quiz uniques sur n'importe quel sujet en quelques secondes."
+    },
+    "adaptive": {
+      "title": "Difficulté Adaptative",
+      "description": "Le quiz s'adapte à votre niveau de compétence pour un défi parfait."
+    },
+    "progress": {
+      "title": "Suivi des Progrès",
+      "description": "Surveillez vos scores et voyez vos connaissances grandir avec le temps."
+    },
+    "types": {
+      "title": "Plusieurs Types de Questions",
+      "description": "Interagissez avec divers formats comme le choix multiple et le vrai/faux."
+    }
+  },
+  "languageSwitcher": {
+    "title": "Changer de Langue",
+    "description": "Sélectionnez votre langue préférée pour l'interface."
+  }
+}

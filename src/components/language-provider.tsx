@@ -4,30 +4,21 @@
 import React, { createContext, useState, useContext, ReactNode, useMemo, useCallback } from 'react';
 import en from '@/locales/en.json';
 import es from '@/locales/es.json';
+import fr from '@/locales/fr.json';
+import de from '@/locales/de.json';
+import ja from '@/locales/ja.json';
+import zh from '@/locales/zh.json';
 
-const fr = en;
-const de = en;
-const ja = en;
-const zh = en;
-
-const translations: Record<string, any> = { 
-  en, 
-  es,
-  fr,
-  de,
-  ja,
-  zh,
-};
+const translations: Record<string, any> = { en, es, fr, de, ja, zh };
 
 const getTranslation = (langTranslations: any, key: string): any => {
-  return key.split('.').reduce((obj, k) => {
-    return obj && obj[k];
-  }, langTranslations) ?? key;
+  if (!key) return '';
+  return key.split('.').reduce((obj, k) => (obj && obj[k] !== undefined) ? obj[k] : key, langTranslations);
 };
 
 type LanguageContextType = {
   language: string;
-  setLanguage: (language:string) => void;
+  setLanguage: (language: string) => void;
   t: (key: string) => any;
 };
 
