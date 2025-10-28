@@ -14,12 +14,14 @@ export default function ResultsPage({
         total: string;
         topic: string;
         difficulty: 'easy' | 'medium' | 'hard';
+        timeTaken: string;
     };
 }) {
     const score = parseInt(searchParams.score || '0');
     const total = parseInt(searchParams.total || '0');
     const topic = searchParams.topic || 'your quiz';
     const difficulty = searchParams.difficulty || 'medium';
+    const timeTaken = parseInt(searchParams.timeTaken || '0');
 
     return (
         <>
@@ -31,6 +33,7 @@ export default function ResultsPage({
                     total={total}
                     topic={topic}
                     difficulty={difficulty}
+                    timeTaken={timeTaken}
                 />
             </Suspense>
         </main>

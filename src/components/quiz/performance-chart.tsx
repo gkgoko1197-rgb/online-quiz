@@ -20,7 +20,7 @@ type PerformanceChartProps = {
         Passed: number;
         Wrong: number;
         Missed: number;
-        Time: number;
+        Time: number; // in minutes
     }[];
 };
 
@@ -47,10 +47,14 @@ export function PerformanceChart({ data }: PerformanceChartProps) {
                             <stop offset="5%" stopColor="#4CAF50" stopOpacity={0.2}/>
                             <stop offset="95%" stopColor="#4CAF50" stopOpacity={0}/>
                         </linearGradient>
+                         <linearGradient id="colorTime" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="5%" stopColor="#2196F3" stopOpacity={0.2}/>
+                            <stop offset="95%" stopColor="#2196F3" stopOpacity={0}/>
+                        </linearGradient>
                     </defs>
                     <CartesianGrid strokeDasharray="3 3" stroke="rgba(255, 255, 255, 0.1)" />
                     <XAxis dataKey="date" stroke="rgba(255, 255, 255, 0.5)" />
-                    <YAxis stroke="rgba(255, 255, 255, 0.5)" axisLine={false} tickLine={false} tick={false} />
+                    <YAxis stroke="rgba(255, 255, 255, 0.5)" />
                     <Tooltip
                         contentStyle={{
                             backgroundColor: 'rgba(28, 22, 44, 0.9)',
@@ -58,12 +62,19 @@ export function PerformanceChart({ data }: PerformanceChartProps) {
                             color: '#fff',
                         }}
                         labelStyle={{ fontWeight: 'bold' }}
+                         formatter={(value, name) => {
+                            if (name === 'Time') {
+                                return [`${(value as number).toFixed(2)} min`, name];
+                            }
+                            return [value, name];
+                        }}
                     />
-                    <Legend wrapperStyle={{ color: '#fff' }} />
+                    <Legend wrapperStyle={{ color: '#fff' }}/>
                     <Area type="natural" dataKey="Passed" stroke={false} fill="url(#colorPassed)" />
                     <Line type="natural" dataKey="Passed" stroke="#4CAF50" strokeWidth={2} dot={false} />
                     <Line type="natural" dataKey="Wrong" stroke="#FF4081" strokeWidth={2} dot={false} />
                     <Line type="natural" dataKey="Missed" stroke="#FFC107" strokeWidth={2} dot={false} />
+                    <Area type="natural" dataKey="Time" stroke={false} fill="url(#colorTime)" />
                     <Line type="natural" dataKey="Time" stroke="#2196F3" strokeWidth={2} dot={false} />
                     </LineChart>
                 </ResponsiveContainer>

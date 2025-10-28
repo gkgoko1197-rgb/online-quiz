@@ -21,4 +21,5 @@ export type QuizHistory = {
   totalQuestions: number;
   date: string; // ISO 8601 date string
   difficulty: 'easy' | 'medium' | 'hard';
+  timeTaken: number; // Time in seconds
 };

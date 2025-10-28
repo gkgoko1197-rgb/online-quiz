@@ -17,13 +17,18 @@ export default function ProfilePage() {
       Passed: item.score,
       Wrong: item.totalQuestions - item.score,
       Missed: 0, // Assuming no "missed" data for now
-      Time: 0, // Assuming no "time" data for now
+      Time: item.timeTaken / 60, // Convert seconds to minutes
   }));
 
   const overallScore = quizHistory.reduce((acc, q) => acc + q.score, 0);
-  const totalQuestions = quizHistory.reduce((acc, q) => acc + q.totalQuestions, 0);
-  const averagePerformance = totalQuestions > 0 ? (overallScore / totalQuestions) * 100 : 0;
+  const totalQuestionsAttempted = quizHistory.reduce((acc, q) => acc + q.totalQuestions, 0);
+  const averagePerformance = totalQuestionsAttempted > 0 ? (overallScore / totalQuestionsAttempted) * 100 : 0;
   const topicsCovered = new Set(quizHistory.map(q => q.topic)).size;
+  const totalPassed = performanceData.reduce((acc, data) => acc + data.Passed, 0);
+  const totalWrong = performanceData.reduce((acc, data) => acc + data.Wrong, 0);
+  const totalMissed = performanceData.reduce((acc, data) => acc + data.Missed, 0);
+  const totalQuestions = totalPassed + totalWrong + totalMissed;
+
 
   return (
     <>
@@ -37,7 +42,7 @@ export default function ProfilePage() {
         <DashboardStats 
           totalQuestions={totalQuestions}
           averagePerformance={averagePerformance}
-          correctAnswers={overallScore}
+          correctAnswers={totalPassed}
           topicsCovered={topicsCovered}
         />
 

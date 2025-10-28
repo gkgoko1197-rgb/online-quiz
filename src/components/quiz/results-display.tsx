@@ -1,4 +1,3 @@
-
 'use client';
 
 import { useEffect, useState } from "react";
@@ -16,6 +15,7 @@ type ResultsDisplayProps = {
   total: number;
   topic: string;
   difficulty: 'easy' | 'medium' | 'hard';
+  timeTaken: number;
 };
 
 type AdaptiveDifficultyResult = {
@@ -25,7 +25,7 @@ type AdaptiveDifficultyResult = {
 
 const COLORS = ['hsl(var(--chart-1))', 'hsl(var(--muted))'];
 
-export function ResultsDisplay({ score, total, topic, difficulty }: ResultsDisplayProps) {
+export function ResultsDisplay({ score, total, topic, difficulty, timeTaken }: ResultsDisplayProps) {
   const [adaptiveResult, setAdaptiveResult] = useState<AdaptiveDifficultyResult>(null);
   const [isLoading, setIsLoading] = useState(true);
   const [shareUrl, setShareUrl] = useState("");
@@ -42,6 +42,7 @@ export function ResultsDisplay({ score, total, topic, difficulty }: ResultsDispl
         totalQuestions: total,
         date: new Date().toISOString(),
         difficulty,
+        timeTaken,
       };
 
       try {
@@ -62,7 +63,7 @@ export function ResultsDisplay({ score, total, topic, difficulty }: ResultsDispl
       setAdaptiveResult(result);
       setIsLoading(false);
     });
-  }, [score, total, topic, difficulty]);
+  }, [score, total, topic, difficulty, timeTaken]);
 
   const percentage = total > 0 ? Math.round((score / total) * 100) : 0;
   const chartData = [

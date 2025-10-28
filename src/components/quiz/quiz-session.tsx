@@ -1,7 +1,7 @@
 'use client';
 
 import type { Quiz, UserAnswer, Question } from "@/lib/types";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { QuestionCard } from "./question-card";
 import { Button } from "@/components/ui/button";
@@ -22,6 +22,11 @@ export function QuizSession({ quiz, topic, difficulty }: QuizSessionProps) {
   const [userAnswers, setUserAnswers] = useState<UserAnswer[]>([]);
   const [isAnswered, setIsAnswered] = useState(false);
   const [selectedAnswer, setSelectedAnswer] = useState<string | null>(null);
+  const [startTime, setStartTime] = useState(Date.now());
+
+  useEffect(() => {
+    setStartTime(Date.now());
+  }, []);
 
   const currentQuestion: Question = quiz[currentQuestionIndex];
   const progress = ((currentQuestionIndex + 1) / quiz.length) * 100;
@@ -51,11 +56,15 @@ export function QuizSession({ quiz, topic, difficulty }: QuizSessionProps) {
 
   const handleSubmit = () => {
     const score = userAnswers.filter((a) => a.isCorrect).length;
+    const endTime = Date.now();
+    const timeTaken = Math.round((endTime - startTime) / 1000); // in seconds
+
     const query = new URLSearchParams({
       score: score.toString(),
       total: quiz.length.toString(),
       topic,
       difficulty,
+      timeTaken: timeTaken.toString(),
     });
     router.push(`/quiz/results?${query.toString()}`);
   };
