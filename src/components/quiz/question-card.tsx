@@ -1,3 +1,4 @@
+
 'use client';
 
 import type { Question, UserAnswer } from "@/lib/types";
@@ -6,7 +7,7 @@ import { Label } from "@/components/ui/label";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
-import { useState } from "react";
+import { useState, memo } from "react";
 
 type QuestionCardProps = {
   question: Question;
@@ -16,7 +17,7 @@ type QuestionCardProps = {
   userAnswer: UserAnswer | undefined;
 };
 
-export function QuestionCard({ question, onAnswer, isAnswered, selectedAnswer, userAnswer }: QuestionCardProps) {
+function QuestionCardComponent({ question, onAnswer, isAnswered, selectedAnswer, userAnswer }: QuestionCardProps) {
   const [fillInBlankAnswer, setFillInBlankAnswer] = useState('');
 
   const renderAnswers = () => {
@@ -81,3 +82,5 @@ export function QuestionCard({ question, onAnswer, isAnswered, selectedAnswer, u
 
   return <div className="space-y-4">{renderAnswers()}</div>;
 }
+
+export const QuestionCard = memo(QuestionCardComponent);
