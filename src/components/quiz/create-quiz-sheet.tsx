@@ -10,17 +10,19 @@ import {
 } from "@/components/ui/sheet";
 import { CreateQuizForm } from "./create-quiz-form";
 import { useQuizCreation } from "../quiz-creation-provider";
+import { useTranslation } from "@/hooks/use-translation";
 
 export function CreateQuizSheet() {
   const { isOpen, setOpen, defaultTopic, defaultType } = useQuizCreation();
+  const { t } = useTranslation();
 
   return (
     <Sheet open={isOpen} onOpenChange={setOpen}>
       <SheetContent className="w-full max-w-md overflow-y-auto">
         <SheetHeader className="mb-4">
-          <SheetTitle className="text-2xl font-bold tracking-tight font-headline">Create a New Quiz</SheetTitle>
+          <SheetTitle className="text-2xl font-bold tracking-tight font-headline">{t('createQuiz.title')}</SheetTitle>
           <SheetDescription>
-            Tell us what you want to learn, and we'll generate a quiz just for you.
+            {t('createQuiz.description')}
           </SheetDescription>
         </SheetHeader>
         <CreateQuizForm defaultTopic={defaultTopic} defaultType={defaultType} />

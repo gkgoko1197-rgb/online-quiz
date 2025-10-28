@@ -130,5 +130,124 @@
   "languageSwitcher": {
     "title": "Cambiar Idioma",
     "description": "Seleccione su idioma preferido para la interfaz."
+  },
+  "mainNav": {
+    "home": "Inicio",
+    "createQuiz": "Crear Cuestionario",
+    "profile": "Perfil"
+  },
+  "userNav": {
+    "newQuiz": "Nuevo Cuestionario"
+  },
+  "profile": {
+    "title": "Tablero",
+    "quizLabel": "Cuestionario"
+  },
+  "dashboard": {
+    "totalQuestions": {
+      "title": "Preguntas Totales",
+      "description": "Total de preguntas intentadas"
+    },
+    "averageScore": {
+      "title": "Puntuación Promedio",
+      "description": "En todos los cuestionarios"
+    },
+    "correctAnswers": {
+      "title": "Respuestas Correctas",
+      "description": "Total de preguntas respondidas correctamente"
+    },
+    "topicsCovered": {
+      "title": "Temas Cubiertos",
+      "description": "Temas únicos explorados",
+      "dialogTitle": "Temas Cubiertos",
+      "noTopics": "¡Aún no has realizado ningún cuestionario!"
+    }
+  },
+  "performanceChart": {
+    "title": "Rendimiento a lo Largo del Tiempo",
+    "passed": "Aprobadas",
+    "wrong": "Incorrectas"
+  },
+  "createQuiz": {
+    "title": "Crear un Nuevo Cuestionario",
+    "description": "Díganos qué quiere aprender y generaremos un cuestionario solo para usted.",
+    "form": {
+      "topic": {
+        "label": "Tema",
+        "placeholder": "p. ej., El Imperio Romano"
+      },
+      "difficulty": {
+        "label": "Dificultad",
+        "placeholder": "Seleccione una dificultad",
+        "easy": "Fácil",
+        "medium": "Medio",
+        "hard": "Difícil"
+      },
+      "numQuestions": {
+        "label": "Número de Preguntas: {count}"
+      },
+      "questionTypes": {
+        "label": "Tipos de Preguntas",
+        "placeholder": "Escriba o seleccione un tipo"
+      },
+      "submit": "Generar Cuestionario"
+    }
+  },
+  "questionTypes": {
+    "multiple-choice": "Opción Múltiple",
+    "true/false": "Verdadero / Falso",
+    "fill-in-the-blank": "Rellenar el Espacio en Blanco"
+  },
+  "difficulties": {
+    "easy": "Fácil",
+    "medium": "Medio",
+    "hard": "Difícil"
+  },
+  "quizSession": {
+    "title": "Cuestionario de {topic}",
+    "difficulty": "Dificultad",
+    "progress": "Pregunta {current} de {total}",
+    "correct": "¡Correcto!",
+    "incorrect": "La respuesta correcta es: {answer}",
+    "endQuiz": {
+      "button": "Terminar Cuestionario",
+      "title": "¿Estás seguro?",
+      "description": "Esto finalizará su intento de cuestionario actual. Su progreso se calculará en función de las respuestas proporcionadas hasta ahora.",
+      "cancel": "Cancelar",
+      "confirm": "Terminar Cuestionario"
+    },
+    "next": "Siguiente Pregunta",
+    "finish": "Finalizar Cuestionario"
+  },
+  "questionCard": {
+    "fillInBlank": {
+      "placeholder": "Tu respuesta...",
+      "submit": "Enviar"
+    },
+    "unsupported": "Tipo de pregunta no compatible"
+  },
+  "results": {
+    "title": "¡Cuestionario Completado!",
+    "description": "Así es como te fue en el cuestionario de \"{topic}\".",
+    "chart": {
+      "correct": "Correctas",
+      "incorrect": "Incorrectas"
+    },
+    "adaptive": {
+      "title": "Sugerencia Adaptativa",
+      "suggestion": "Para tu próximo cuestionario sobre este tema, te sugerimos probar la dificultad {difficulty}."
+    },
+    "share": {
+      "title": "Comparte Tus Resultados",
+      "text": "¡Obtuve {score}/{total} en un cuestionario de {topic} en QuizMe!"
+    },
+    "newQuiz": "Realizar Otro Cuestionario"
+  },
+  "takeQuiz": {
+    "error": {
+      "title": "Error al Generar el Cuestionario",
+      "description": "No pudimos generar un cuestionario con las opciones especificadas. Por favor, inténtelo de nuevo o ajuste su configuración.",
+      "goBack": "Regresar"
+    }
   }
 }

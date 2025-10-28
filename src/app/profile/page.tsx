@@ -9,9 +9,7 @@ import { useLocalStorage } from "@/hooks/use-local-storage";
 import { DashboardStats } from "@/components/dashboard-stats";
 import { useEffect, useState } from "react";
 import { Skeleton } from "@/components/ui/skeleton";
-import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
-import { Badge } from "@/components/ui/badge";
-import { BrainCircuit } from "lucide-react";
+import { useTranslation } from "@/hooks/use-translation";
 
 function DashboardLoadingSkeleton() {
   return (
@@ -33,6 +31,7 @@ function DashboardLoadingSkeleton() {
 export default function ProfilePage() {
   const [quizHistory] = useLocalStorage<QuizHistory[]>('quizHistory', []);
   const [isClient, setIsClient] = useState(false);
+  const { t } = useTranslation();
 
   useEffect(() => {
     setIsClient(true);
@@ -40,7 +39,7 @@ export default function ProfilePage() {
 
   // Process the last 7 quizzes for the performance chart
   const performanceData = quizHistory.slice(-7).map((item, index) => ({
-      date: `Quiz ${quizHistory.length - 6 + index}`,
+      date: `${t('profile.quizLabel')} ${quizHistory.length - 6 + index}`,
       Passed: item.score,
       Wrong: item.totalQuestions - item.score,
       Time: item.timeTaken / 60, // Convert seconds to minutes
@@ -64,7 +63,7 @@ export default function ProfilePage() {
       <main>
       <div className="container mx-auto px-4 py-8 md:py-12 bg-background">
         <div className="mb-8">
-          <h1 className="text-3xl font-bold font-headline mb-2">Dashboard</h1>
+          <h1 className="text-3xl font-bold font-headline mb-2">{t('profile.title')}</h1>
         </div>
 
         {!isClient ? (

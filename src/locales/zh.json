@@ -139,5 +139,124 @@
   "languageSwitcher": {
     "title": "更改语言",
     "description": "选择您的首选界面语言。"
+  },
+  "mainNav": {
+    "home": "主页",
+    "createQuiz": "创建测验",
+    "profile": "个人资料"
+  },
+  "userNav": {
+    "newQuiz": "新测验"
+  },
+  "profile": {
+    "title": "仪表板",
+    "quizLabel": "测验"
+  },
+  "dashboard": {
+    "totalQuestions": {
+      "title": "总问题数",
+      "description": "尝试的总问题数"
+    },
+    "averageScore": {
+      "title": "平均分",
+      "description": "在所有测验中"
+    },
+    "correctAnswers": {
+      "title": "正确答案",
+      "description": "正确回答的总问题数"
+    },
+    "topicsCovered": {
+      "title": "涵盖的主题",
+      "description": "探索的独特主题",
+      "dialogTitle": "涵盖的主题",
+      "noTopics": "您还没有参加任何测验！"
+    }
+  },
+  "performanceChart": {
+    "title": "随时间变化的表现",
+    "passed": "通过",
+    "wrong": "错误"
+  },
+  "createQuiz": {
+    "title": "创建新测验",
+    "description": "告诉我们您想学什么，我们将为您生成一个测验。",
+    "form": {
+      "topic": {
+        "label": "主题",
+        "placeholder": "例如，罗马帝国"
+      },
+      "difficulty": {
+        "label": "难度",
+        "placeholder": "选择一个难度",
+        "easy": "简单",
+        "medium": "中等",
+        "hard": "困难"
+      },
+      "numQuestions": {
+        "label": "问题数量：{count}"
+      },
+      "questionTypes": {
+        "label": "问题类型",
+        "placeholder": "键入或选择一种类型"
+      },
+      "submit": "生成测验"
+    }
+  },
+  "questionTypes": {
+    "multiple-choice": "多项选择",
+    "true/false": "判断题",
+    "fill-in-the-blank": "填空题"
+  },
+  "difficulties": {
+    "easy": "简单",
+    "medium": "中等",
+    "hard": "困难"
+  },
+  "quizSession": {
+    "title": "{topic} 测验",
+    "difficulty": "难度",
+    "progress": "问题 {current} / {total}",
+    "correct": "正确！",
+    "incorrect": "正确答案是：{answer}",
+    "endQuiz": {
+      "button": "结束测验",
+      "title": "您确定吗？",
+      "description": "这将结束您当前的测验尝试。您的进度将根据目前提供的答案计算。",
+      "cancel": "取消",
+      "confirm": "结束测验"
+    },
+    "next": "下一个问题",
+    "finish": "完成测验"
+  },
+  "questionCard": {
+    "fillInBlank": {
+      "placeholder": "你的答案...",
+      "submit": "提交"
+    },
+    "unsupported": "不支持的问题类型"
+  },
+  "results": {
+    "title": "测验完成！",
+    "description": "这是您在“{topic}”测验中的表现。",
+    "chart": {
+      "correct": "正确",
+      "incorrect": "不正确"
+    },
+    "adaptive": {
+      "title": "自适应建议",
+      "suggestion": "对于您关于此主题的下一个测验，我们建议您尝试{difficulty}难度。"
+    },
+    "share": {
+      "title": "分享您的结果",
+      "text": "我在 QuizMe 的 {topic} 测验中获得了 {score}/{total} 分！"
+    },
+    "newQuiz": "再做一个测验"
+  },
+  "takeQuiz": {
+    "error": {
+      "title": "生成测验时出错",
+      "description": "我们无法使用指定的选项生成测验。请重试或调整您的设置。",
+      "goBack": "返回"
+    }
   }
 }

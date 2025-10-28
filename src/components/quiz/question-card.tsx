@@ -8,6 +8,7 @@ import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { useState, memo } from "react";
+import { useTranslation } from "@/hooks/use-translation";
 
 type QuestionCardProps = {
   question: Question;
@@ -19,6 +20,7 @@ type QuestionCardProps = {
 
 function QuestionCardComponent({ question, onAnswer, isAnswered, selectedAnswer, userAnswer }: QuestionCardProps) {
   const [fillInBlankAnswer, setFillInBlankAnswer] = useState('');
+  const { t } = useTranslation();
 
   const renderAnswers = () => {
     switch (question.type) {
@@ -65,18 +67,18 @@ function QuestionCardComponent({ question, onAnswer, isAnswered, selectedAnswer,
           >
             <Input
               type="text"
-              placeholder="Your answer..."
+              placeholder={t('questionCard.fillInBlank.placeholder')}
               value={fillInBlankAnswer}
               onChange={(e) => setFillInBlankAnswer(e.target.value)}
               disabled={isAnswered}
             />
             <Button type="submit" disabled={isAnswered || !fillInBlankAnswer.trim()}>
-              Submit
+              {t('questionCard.fillInBlank.submit')}
             </Button>
           </form>
         );
       default:
-        return <div>Unsupported question type</div>;
+        return <div>{t('questionCard.unsupported')}</div>;
     }
   };
 

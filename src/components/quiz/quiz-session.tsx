@@ -1,3 +1,4 @@
+
 'use client';
 
 import type { Quiz, UserAnswer, Question } from "@/lib/types";
@@ -9,6 +10,7 @@ import { Progress } from "@/components/ui/progress";
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, AlertDialogTrigger } from "@/components/ui/alert-dialog";
 import { CheckCircle, XCircle } from "lucide-react";
+import { useTranslation } from "@/hooks/use-translation";
 
 type QuizSessionProps = {
   quiz: Quiz;
@@ -23,6 +25,7 @@ export function QuizSession({ quiz, topic, difficulty }: QuizSessionProps) {
   const [isAnswered, setIsAnswered] = useState(false);
   const [selectedAnswer, setSelectedAnswer] = useState<string | null>(null);
   const [startTime, setStartTime] = useState(Date.now());
+  const { t } = useTranslation();
 
   useEffect(() => {
     setStartTime(Date.now());
@@ -74,12 +77,12 @@ export function QuizSession({ quiz, topic, difficulty }: QuizSessionProps) {
   return (
     <div className="container mx-auto max-w-3xl px-4 py-8 md:py-12">
       <div className="mb-4">
-        <h1 className="text-3xl font-bold tracking-tight capitalize font-headline">{topic} Quiz</h1>
-        <p className="text-muted-foreground">Difficulty: <span className="capitalize">{difficulty}</span></p>
+        <h1 className="text-3xl font-bold tracking-tight capitalize font-headline">{t('quizSession.title', { topic })}</h1>
+        <p className="text-muted-foreground">{t('quizSession.difficulty')}: <span className="capitalize">{t(`difficulties.${difficulty}`)}</span></p>
       </div>
 
       <div className="mb-4 space-y-2">
-        <p className="text-sm text-muted-foreground">Question {currentQuestionIndex + 1} of {quiz.length}</p>
+        <p className="text-sm text-muted-foreground">{t('quizSession.progress', { current: currentQuestionIndex + 1, total: quiz.length })}</p>
         <Progress value={progress} />
       </div>
 
@@ -102,7 +105,7 @@ export function QuizSession({ quiz, topic, difficulty }: QuizSessionProps) {
           <div className={`mt-4 rounded-lg p-4 flex items-center ${userAnswers.find(a => a.questionIndex === currentQuestionIndex)?.isCorrect ? 'bg-green-100 dark:bg-green-900/30 text-green-800 dark:text-green-300' : 'bg-red-100 dark:bg-red-900/30 text-red-800 dark:text-red-300'}`}>
               {userAnswers.find(a => a.questionIndex === currentQuestionIndex)?.isCorrect ? <CheckCircle className="mr-2 h-5 w-5"/> : <XCircle className="mr-2 h-5 w-5"/>}
               <span>
-                {userAnswers.find(a => a.questionIndex === currentQuestionIndex)?.isCorrect ? 'Correct!' : `The correct answer is: ${currentQuestion.correctAnswer}`}
+                {userAnswers.find(a => a.questionIndex === currentQuestionIndex)?.isCorrect ? t('quizSession.correct') : t('quizSession.incorrect', { answer: currentQuestion.correctAnswer })}
               </span>
           </div>
       )}
@@ -110,24 +113,24 @@ export function QuizSession({ quiz, topic, difficulty }: QuizSessionProps) {
       <div className="mt-6 flex justify-between items-center">
         <AlertDialog>
           <AlertDialogTrigger asChild>
-            <Button variant="outline">End Quiz</Button>
+            <Button variant="outline">{t('quizSession.endQuiz.button')}</Button>
           </AlertDialogTrigger>
           <AlertDialogContent>
             <AlertDialogHeader>
-              <AlertDialogTitle>Are you sure?</AlertDialogTitle>
+              <AlertDialogTitle>{t('quizSession.endQuiz.title')}</AlertDialogTitle>
               <AlertDialogDescription>
-                This will end your current quiz attempt. Your progress will be calculated based on the answers provided so far.
+                {t('quizSession.endQuiz.description')}
               </AlertDialogDescription>
             </AlertDialogHeader>
             <AlertDialogFooter>
-              <AlertDialogCancel>Cancel</AlertDialogCancel>
-              <AlertDialogAction onClick={handleSubmit}>End Quiz</AlertDialogAction>
+              <AlertDialogCancel>{t('quizSession.endQuiz.cancel')}</AlertDialogCancel>
+              <AlertDialogAction onClick={handleSubmit}>{t('quizSession.endQuiz.confirm')}</AlertDialogAction>
             </AlertDialogFooter>
           </AlertDialogContent>
         </AlertDialog>
 
         <Button onClick={handleNext} disabled={!isAnswered}>
-          {isLastQuestion ? 'Finish Quiz' : 'Next Question'}
+          {isLastQuestion ? t('quizSession.finish') : t('quizSession.next')}
         </Button>
       </div>
     </div>

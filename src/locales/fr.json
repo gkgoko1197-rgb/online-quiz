@@ -116,5 +116,124 @@
   "languageSwitcher": {
     "title": "Changer de Langue",
     "description": "Sélectionnez votre langue préférée pour l'interface."
+  },
+  "mainNav": {
+    "home": "Accueil",
+    "createQuiz": "Créer un Quiz",
+    "profile": "Profil"
+  },
+  "userNav": {
+    "newQuiz": "Nouveau Quiz"
+  },
+  "profile": {
+    "title": "Tableau de Bord",
+    "quizLabel": "Quiz"
+  },
+  "dashboard": {
+    "totalQuestions": {
+      "title": "Total des Questions",
+      "description": "Nombre total de questions tentées"
+    },
+    "averageScore": {
+      "title": "Score Moyen",
+      "description": "Sur tous les quiz"
+    },
+    "correctAnswers": {
+      "title": "Bonnes Réponses",
+      "description": "Total des questions répondues correctement"
+    },
+    "topicsCovered": {
+      "title": "Sujets Abordés",
+      "description": "Sujets uniques explorés",
+      "dialogTitle": "Sujets Abordés",
+      "noTopics": "Vous n'avez encore passé aucun quiz!"
+    }
+  },
+  "performanceChart": {
+    "title": "Performance au Fil du Temps",
+    "passed": "Réussies",
+    "wrong": "Échouées"
+  },
+  "createQuiz": {
+    "title": "Créer un Nouveau Quiz",
+    "description": "Dites-nous ce que vous voulez apprendre, et nous générerons un quiz juste pour vous.",
+    "form": {
+      "topic": {
+        "label": "Sujet",
+        "placeholder": "ex: L'Empire Romain"
+      },
+      "difficulty": {
+        "label": "Difficulté",
+        "placeholder": "Sélectionnez une difficulté",
+        "easy": "Facile",
+        "medium": "Moyen",
+        "hard": "Difficile"
+      },
+      "numQuestions": {
+        "label": "Nombre de Questions: {count}"
+      },
+      "questionTypes": {
+        "label": "Types de Questions",
+        "placeholder": "Tapez ou sélectionnez un type"
+      },
+      "submit": "Générer le Quiz"
+    }
+  },
+  "questionTypes": {
+    "multiple-choice": "Choix Multiple",
+    "true/false": "Vrai / Faux",
+    "fill-in-the-blank": "Remplir le Vide"
+  },
+  "difficulties": {
+    "easy": "Facile",
+    "medium": "Moyen",
+    "hard": "Difficile"
+  },
+  "quizSession": {
+    "title": "Quiz sur {topic}",
+    "difficulty": "Difficulté",
+    "progress": "Question {current} sur {total}",
+    "correct": "Correct!",
+    "incorrect": "La bonne réponse est: {answer}",
+    "endQuiz": {
+      "button": "Terminer le Quiz",
+      "title": "Êtes-vous sûr?",
+      "description": "Cela mettra fin à votre tentative de quiz actuelle. Votre progression sera calculée en fonction des réponses fournies jusqu'à présent.",
+      "cancel": "Annuler",
+      "confirm": "Terminer le Quiz"
+    },
+    "next": "Question Suivante",
+    "finish": "Terminer le Quiz"
+  },
+  "questionCard": {
+    "fillInBlank": {
+      "placeholder": "Votre réponse...",
+      "submit": "Soumettre"
+    },
+    "unsupported": "Type de question non pris en charge"
+  },
+  "results": {
+    "title": "Quiz Terminé!",
+    "description": "Voici vos résultats pour le quiz \"{topic}\".",
+    "chart": {
+      "correct": "Correctes",
+      "incorrect": "Incorrectes"
+    },
+    "adaptive": {
+      "title": "Suggestion Adaptative",
+      "suggestion": "Pour votre prochain quiz sur ce sujet, nous vous suggérons d'essayer la difficulté {difficulty}."
+    },
+    "share": {
+      "title": "Partagez Vos Résultats",
+      "text": "J'ai obtenu {score}/{total} à un quiz sur {topic} sur QuizMe!"
+    },
+    "newQuiz": "Faire un Autre Quiz"
+  },
+  "takeQuiz": {
+    "error": {
+      "title": "Erreur de Génération du Quiz",
+      "description": "Nous n'avons pas pu générer de quiz avec les options spécifiées. Veuillez réessayer ou ajuster vos paramètres.",
+      "goBack": "Retour"
+    }
   }
 }

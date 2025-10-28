@@ -116,5 +116,124 @@
   "languageSwitcher": {
     "title": "Sprache ändern",
     "description": "Wählen Sie Ihre bevorzugte Sprache für die Benutzeroberfläche."
+  },
+  "mainNav": {
+    "home": "Startseite",
+    "createQuiz": "Quiz erstellen",
+    "profile": "Profil"
+  },
+  "userNav": {
+    "newQuiz": "Neues Quiz"
+  },
+  "profile": {
+    "title": "Dashboard",
+    "quizLabel": "Quiz"
+  },
+  "dashboard": {
+    "totalQuestions": {
+      "title": "Fragen insgesamt",
+      "description": "Insgesamt gestellte Fragen"
+    },
+    "averageScore": {
+      "title": "Durchschnittliche Punktzahl",
+      "description": "Über alle Quizze hinweg"
+    },
+    "correctAnswers": {
+      "title": "Richtige Antworten",
+      "description": "Insgesamt richtig beantwortete Fragen"
+    },
+    "topicsCovered": {
+      "title": "Behandelte Themen",
+      "description": "Einzigartige Themen erkundet",
+      "dialogTitle": "Behandelte Themen",
+      "noTopics": "Sie haben noch keine Quizze gemacht!"
+    }
+  },
+  "performanceChart": {
+    "title": "Leistung im Zeitverlauf",
+    "passed": "Bestanden",
+    "wrong": "Falsch"
+  },
+  "createQuiz": {
+    "title": "Ein neues Quiz erstellen",
+    "description": "Sagen Sie uns, was Sie lernen möchten, und wir erstellen ein Quiz nur für Sie.",
+    "form": {
+      "topic": {
+        "label": "Thema",
+        "placeholder": "z.B. Das Römische Reich"
+      },
+      "difficulty": {
+        "label": "Schwierigkeit",
+        "placeholder": "Wählen Sie eine Schwierigkeit",
+        "easy": "Einfach",
+        "medium": "Mittel",
+        "hard": "Schwer"
+      },
+      "numQuestions": {
+        "label": "Anzahl der Fragen: {count}"
+      },
+      "questionTypes": {
+        "label": "Fragetypen",
+        "placeholder": "Geben oder wählen Sie einen Typ"
+      },
+      "submit": "Quiz generieren"
+    }
+  },
+  "questionTypes": {
+    "multiple-choice": "Mehrfachauswahl",
+    "true/false": "Wahr / Falsch",
+    "fill-in-the-blank": "Lückentext"
+  },
+  "difficulties": {
+    "easy": "Einfach",
+    "medium": "Mittel",
+    "hard": "Schwer"
+  },
+  "quizSession": {
+    "title": "{topic} Quiz",
+    "difficulty": "Schwierigkeit",
+    "progress": "Frage {current} von {total}",
+    "correct": "Richtig!",
+    "incorrect": "Die richtige Antwort ist: {answer}",
+    "endQuiz": {
+      "button": "Quiz beenden",
+      "title": "Sind Sie sicher?",
+      "description": "Dies beendet Ihren aktuellen Quizversuch. Ihr Fortschritt wird basierend auf den bisher gegebenen Antworten berechnet.",
+      "cancel": "Abbrechen",
+      "confirm": "Quiz beenden"
+    },
+    "next": "Nächste Frage",
+    "finish": "Quiz beenden"
+  },
+  "questionCard": {
+    "fillInBlank": {
+      "placeholder": "Ihre Antwort...",
+      "submit": "Einreichen"
+    },
+    "unsupported": "Nicht unterstützter Fragetyp"
+  },
+  "results": {
+    "title": "Quiz abgeschlossen!",
+    "description": "So haben Sie beim \"{topic}\" Quiz abgeschnitten.",
+    "chart": {
+      "correct": "Richtig",
+      "incorrect": "Falsch"
+    },
+    "adaptive": {
+      "title": "Adaptiver Vorschlag",
+      "suggestion": "Für Ihr nächstes Quiz zu diesem Thema empfehlen wir die Schwierigkeitsstufe {difficulty}."
+    },
+    "share": {
+      "title": "Teilen Sie Ihre Ergebnisse",
+      "text": "Ich habe {score}/{total} bei einem {topic}-Quiz auf QuizMe erreicht!"
+    },
+    "newQuiz": "Ein weiteres Quiz machen"
+  },
+  "takeQuiz": {
+    "error": {
+      "title": "Fehler beim Generieren des Quiz",
+      "description": "Wir konnten mit den angegebenen Optionen kein Quiz generieren. Bitte versuchen Sie es erneut oder passen Sie Ihre Einstellungen an.",
+      "goBack": "Zurück"
+    }
   }
 }

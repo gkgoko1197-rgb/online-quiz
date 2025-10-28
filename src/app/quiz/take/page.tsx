@@ -1,3 +1,4 @@
+
 import { createQuiz } from "@/lib/actions";
 import { QuizSession } from "@/components/quiz/quiz-session";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
@@ -7,8 +8,11 @@ import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Header } from "@/components/header";
 import { Suspense } from "react";
+import { useTranslation } from "@/hooks/use-translation";
 
 function LoadingState() {
+    // This is a server component, so we can't use the hook here.
+    // We will pass the text from the parent component.
     return (
         <div className="container mx-auto max-w-3xl px-4 py-8 md:py-12">
             <div className="space-y-4 mb-8">
@@ -29,6 +33,25 @@ function LoadingState() {
     )
 }
 
+// We need a client component to use the translation hook
+function ErrorAlert() {
+    const { t } = useTranslation();
+    return (
+         <Alert variant="destructive">
+            <Terminal className="h-4 w-4" />
+            <AlertTitle>{t('takeQuiz.error.title')}</AlertTitle>
+            <AlertDescription>
+            {t('takeQuiz.error.description')}
+            <div className="mt-4">
+                <Button asChild>
+                    <Link href="/quiz/create">{t('takeQuiz.error.goBack')}</Link>
+                </Button>
+            </div>
+            </AlertDescription>
+        </Alert>
+    )
+}
+
 async function QuizGenerator({ searchParams }: { searchParams: { [key: string]: string | string[] | undefined } }) {
   const quizParams = {
     topic: (searchParams.topic as string) || 'General Knowledge',
@@ -42,18 +65,7 @@ async function QuizGenerator({ searchParams }: { searchParams: { [key: string]: 
   if (!data || !data.quiz) {
     return (
         <div className="container mx-auto max-w-3xl px-4 py-8 md:py-12">
-            <Alert variant="destructive">
-                <Terminal className="h-4 w-4" />
-                <AlertTitle>Error Generating Quiz</AlertTitle>
-                <AlertDescription>
-                We couldn't generate a quiz with the specified options. Please try again or adjust your settings.
-                <div className="mt-4">
-                    <Button asChild>
-                        <Link href="/quiz/create">Go Back</Link>
-                    </Button>
-                </div>
-                </AlertDescription>
-            </Alert>
+           <ErrorAlert />
         </div>
     );
   }

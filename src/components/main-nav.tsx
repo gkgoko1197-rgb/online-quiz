@@ -6,15 +6,17 @@ import { usePathname } from 'next/navigation';
 import { cn } from '@/lib/utils';
 import { useQuizCreation } from './quiz-creation-provider';
 import { Button } from './ui/button';
+import { useTranslation } from '@/hooks/use-translation';
 
 export function MainNav({ isMobile = false }: { isMobile?: boolean }) {
   const pathname = usePathname();
   const { setOpen: openQuizCreation } = useQuizCreation();
+  const { t } = useTranslation();
   
   const routes = [
-    { href: '/', label: 'Home' },
-    { href: '/quiz/create', label: 'Create Quiz', isAction: true },
-    { href: '/profile', label: 'Profile' },
+    { href: '/', label: t('mainNav.home') },
+    { href: '/quiz/create', label: t('mainNav.createQuiz'), isAction: true },
+    { href: '/profile', label: t('mainNav.profile') },
   ];
 
   const handleActionClick = (route: typeof routes[number]) => {

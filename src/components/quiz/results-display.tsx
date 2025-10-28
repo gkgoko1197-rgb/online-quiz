@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useEffect, useState } from "react";
@@ -9,6 +10,7 @@ import { Linkedin, Twitter, Facebook, Repeat, Lightbulb } from "lucide-react";
 import { getAdaptiveDifficulty } from "@/lib/actions";
 import { Skeleton } from "../ui/skeleton";
 import type { QuizHistory } from "@/lib/types";
+import { useTranslation } from "@/hooks/use-translation";
 
 type ResultsDisplayProps = {
   score: number;
@@ -29,6 +31,7 @@ export function ResultsDisplay({ score, total, topic, difficulty, timeTaken }: R
   const [adaptiveResult, setAdaptiveResult] = useState<AdaptiveDifficultyResult>(null);
   const [isLoading, setIsLoading] = useState(true);
   const [shareUrl, setShareUrl] = useState("");
+  const { t } = useTranslation();
 
   useEffect(() => {
     if (typeof window !== "undefined") {
@@ -67,18 +70,18 @@ export function ResultsDisplay({ score, total, topic, difficulty, timeTaken }: R
 
   const percentage = total > 0 ? Math.round((score / total) * 100) : 0;
   const chartData = [
-    { name: 'Correct', value: score },
-    { name: 'Incorrect', value: total - score },
+    { name: t('results.chart.correct'), value: score },
+    { name: t('results.chart.incorrect'), value: total - score },
   ];
 
-  const shareText = `I scored ${score}/${total} on a ${topic} quiz on QuizMe!`;
+  const shareText = t('results.share.text', { score, total, topic });
 
   return (
     <div className="container mx-auto max-w-3xl px-4 py-8 md:py-12">
       <Card className="text-center">
         <CardHeader>
-          <CardTitle className="text-3xl md:text-4xl font-bold font-headline">Quiz Complete!</CardTitle>
-          <CardDescription>Here's how you did on the "{topic}" quiz.</CardDescription>
+          <CardTitle className="text-3xl md:text-4xl font-bold font-headline">{t('results.title')}</CardTitle>
+          <CardDescription>{t('results.description', { topic })}</CardDescription>
         </CardHeader>
         <CardContent className="space-y-8">
           <div className="h-64 w-full">
@@ -143,16 +146,16 @@ export function ResultsDisplay({ score, total, topic, difficulty, timeTaken }: R
             <Card className="bg-accent/10 border-accent/50">
               <CardHeader className="flex flex-row items-center gap-3 space-y-0">
                 <Lightbulb className="h-6 w-6 text-accent" />
-                <CardTitle className="text-accent text-lg">Adaptive Suggestion</CardTitle>
+                <CardTitle className="text-accent text-lg">{t('results.adaptive.title')}</CardTitle>
               </CardHeader>
               <CardContent className="text-left">
-                <p>{adaptiveResult.reason} For your next quiz on this topic, we suggest trying the <span className="font-bold capitalize">{adaptiveResult.adjustedDifficulty}</span> difficulty.</p>
+                <p>{adaptiveResult.reason} {t('results.adaptive.suggestion', { difficulty: t(`difficulties.${adaptiveResult.adjustedDifficulty}`) })}</p>
               </CardContent>
             </Card>
           )}
 
           <div>
-            <h3 className="text-lg font-semibold mb-2">Share Your Results</h3>
+            <h3 className="text-lg font-semibold mb-2">{t('results.share.title')}</h3>
             <div className="flex justify-center gap-4">
               <Button asChild variant="outline" size="icon">
                 <a href={`https://twitter.com/intent/tweet?url=${encodeURIComponent(shareUrl)}&text=${encodeURIComponent(shareText)}`} target="_blank" rel="noopener noreferrer">
@@ -176,7 +179,7 @@ export function ResultsDisplay({ score, total, topic, difficulty, timeTaken }: R
           <Button asChild className="w-full">
             <Link href="/quiz/create">
               <Repeat className="mr-2 h-4 w-4" />
-              Take Another Quiz
+              {t('results.newQuiz')}
             </Link>
           </Button>
         </CardFooter>

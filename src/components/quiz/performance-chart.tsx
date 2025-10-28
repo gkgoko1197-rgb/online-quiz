@@ -13,6 +13,7 @@ import {
   YAxis,
 } from 'recharts';
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { useTranslation } from '@/hooks/use-translation';
 
 type PerformanceChartProps = {
     data: {
@@ -24,10 +25,11 @@ type PerformanceChartProps = {
 };
 
 export function PerformanceChart({ data }: PerformanceChartProps) {
+  const { t } = useTranslation();
   return (
     <Card className="lg:col-span-2 bg-[#1C162C] text-white">
         <CardHeader>
-            <CardTitle className="font-headline">Performance Over Time</CardTitle>
+            <CardTitle className="font-headline">{t('performanceChart.title')}</CardTitle>
         </CardHeader>
         <CardContent>
             <div className="h-[350px] w-full">
@@ -65,10 +67,24 @@ export function PerformanceChart({ data }: PerformanceChartProps) {
                             if (name === 'Time') {
                                 return [`${(value as number).toFixed(2)} min`, name];
                             }
+                            if(name === 'Passed') {
+                                return [value, t('performanceChart.passed')];
+                            }
+                            if(name === 'Wrong') {
+                                return [value, t('performanceChart.wrong')];
+                            }
                             return [value, name];
                         }}
                     />
-                    <Legend wrapperStyle={{ color: '#fff' }}/>
+                    <Legend wrapperStyle={{ color: '#fff' }} formatter={(value) => {
+                         if(value === 'Passed') {
+                            return t('performanceChart.passed');
+                        }
+                        if(value === 'Wrong') {
+                            return t('performanceChart.wrong');
+                        }
+                        return value;
+                    }} />
                     <Area type="natural" dataKey="Passed" stroke={false} fill="url(#colorPassed)" />
                     <Line type="natural" dataKey="Passed" stroke="#4CAF50" strokeWidth={2} dot={false} />
                     <Line type="natural" dataKey="Wrong" stroke="#FF4081" strokeWidth={2} dot={false} />

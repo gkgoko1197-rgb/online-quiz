@@ -116,5 +116,124 @@
   "languageSwitcher": {
     "title": "言語を変更",
     "description": "インターフェースの優先言語を選択してください。"
+  },
+  "mainNav": {
+    "home": "ホーム",
+    "createQuiz": "クイズを作成",
+    "profile": "プロフィール"
+  },
+  "userNav": {
+    "newQuiz": "新しいクイズ"
+  },
+  "profile": {
+    "title": "ダッシュボード",
+    "quizLabel": "クイズ"
+  },
+  "dashboard": {
+    "totalQuestions": {
+      "title": "合計質問数",
+      "description": "試行された合計質問数"
+    },
+    "averageScore": {
+      "title": "平均スコア",
+      "description": "すべてのクイズで"
+    },
+    "correctAnswers": {
+      "title": "正解数",
+      "description": "正しく答えられた合計質問数"
+    },
+    "topicsCovered": {
+      "title": "カバーされたトピック",
+      "description": "探求されたユニークな主題",
+      "dialogTitle": "カバーされたトピック",
+      "noTopics": "まだクイズに挑戦していません！"
+    }
+  },
+  "performanceChart": {
+    "title": "時間経過によるパフォーマンス",
+    "passed": "合格",
+    "wrong": "不正解"
+  },
+  "createQuiz": {
+    "title": "新しいクイズを作成",
+    "description": "学びたいことを教えてください。あなただけのクイズを生成します。",
+    "form": {
+      "topic": {
+        "label": "トピック",
+        "placeholder": "例：ローマ帝国"
+      },
+      "difficulty": {
+        "label": "難易度",
+        "placeholder": "難易度を選択",
+        "easy": "簡単",
+        "medium": "普通",
+        "hard": "難しい"
+      },
+      "numQuestions": {
+        "label": "質問数：{count}"
+      },
+      "questionTypes": {
+        "label": "質問タイプ",
+        "placeholder": "タイプを入力または選択"
+      },
+      "submit": "クイズを生成"
+    }
+  },
+  "questionTypes": {
+    "multiple-choice": "多肢選択",
+    "true/false": "正誤問題",
+    "fill-in-the-blank": "穴埋め問題"
+  },
+  "difficulties": {
+    "easy": "簡単",
+    "medium": "普通",
+    "hard": "難しい"
+  },
+  "quizSession": {
+    "title": "{topic} クイズ",
+    "difficulty": "難易度",
+    "progress": "質問 {current}/{total}",
+    "correct": "正解！",
+    "incorrect": "正解は：{answer}",
+    "endQuiz": {
+      "button": "クイズを終了",
+      "title": "よろしいですか？",
+      "description": "これにより、現在のクイズの試行が終了します。進捗はこれまでに提供された回答に基づいて計算されます。",
+      "cancel": "キャンセル",
+      "confirm": "クイズを終了"
+    },
+    "next": "次の質問",
+    "finish": "クイズを終了"
+  },
+  "questionCard": {
+    "fillInBlank": {
+      "placeholder": "あなたの答え...",
+      "submit": "送信"
+    },
+    "unsupported": "サポートされていない質問タイプ"
+  },
+  "results": {
+    "title": "クイズ完了！",
+    "description": "「{topic}」クイズの結果です。",
+    "chart": {
+      "correct": "正解",
+      "incorrect": "不正解"
+    },
+    "adaptive": {
+      "title": "適応的な提案",
+      "suggestion": "このトピックに関する次のクイズでは、{difficulty}難易度を試すことをお勧めします。"
+    },
+    "share": {
+      "title": "結果を共有",
+      "text": "QuizMeの{topic}クイズで{score}/{total}点を獲得しました！"
+    },
+    "newQuiz": "別のクイズに挑戦"
+  },
+  "takeQuiz": {
+    "error": {
+      "title": "クイズ生成エラー",
+      "description": "指定されたオプションでクイズを生成できませんでした。もう一度試すか、設定を調整してください。",
+      "goBack": "戻る"
+    }
   }
 }

@@ -28,6 +28,7 @@ import { Zap, X, Loader2 } from "lucide-react";
 import { useState, useRef, useEffect } from "react";
 import { Badge } from "../ui/badge";
 import { useQuizCreation } from "../quiz-creation-provider";
+import { useTranslation } from "@/hooks/use-translation";
 
 const questionTypes = [
   { id: 'multiple-choice', label: 'Multiple Choice' },
@@ -59,6 +60,7 @@ export function CreateQuizForm({ defaultTopic, defaultType }: CreateQuizFormProp
   const [questionTypeInput, setQuestionTypeInput] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
   const inputRef = useRef<HTMLInputElement>(null);
+  const { t } = useTranslation();
 
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
@@ -118,6 +120,8 @@ export function CreateQuizForm({ defaultTopic, defaultType }: CreateQuizFormProp
     }
   };
 
+  const translatedQuestionTypes = questionTypes.map(item => ({...item, label: t(`questionTypes.${item.id}`)}));
+
   return (
     <Card className="border-none shadow-none">
       <Form {...form}>
@@ -129,9 +133,9 @@ export function CreateQuizForm({ defaultTopic, defaultType }: CreateQuizFormProp
                 name="topic"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Topic</FormLabel>
+                    <FormLabel>{t('createQuiz.form.topic.label')}</FormLabel>
                     <FormControl>
-                      <Input placeholder="e.g., The Roman Empire" {...field} />
+                      <Input placeholder={t('createQuiz.form.topic.placeholder')} {...field} />
                     </FormControl>
                     <FormMessage />
                   </FormItem>
@@ -142,17 +146,17 @@ export function CreateQuizForm({ defaultTopic, defaultType }: CreateQuizFormProp
                 name="difficulty"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Difficulty</FormLabel>
+                    <FormLabel>{t('createQuiz.form.difficulty.label')}</FormLabel>
                     <Select onValueChange={field.onChange} defaultValue={field.value}>
                       <FormControl>
                         <SelectTrigger>
-                          <SelectValue placeholder="Select a difficulty" />
+                          <SelectValue placeholder={t('createQuiz.form.difficulty.placeholder')} />
                         </SelectTrigger>
                       </FormControl>
                       <SelectContent>
-                        <SelectItem value="easy">Easy</SelectItem>
-                        <SelectItem value="medium">Medium</SelectItem>
-                        <SelectItem value="hard">Hard</SelectItem>
+                        <SelectItem value="easy">{t('createQuiz.form.difficulty.easy')}</SelectItem>
+                        <SelectItem value="medium">{t('createQuiz.form.difficulty.medium')}</SelectItem>
+                        <SelectItem value="hard">{t('createQuiz.form.difficulty.hard')}</SelectItem>
                       </SelectContent>
                     </Select>
                     <FormMessage />
@@ -167,7 +171,7 @@ export function CreateQuizForm({ defaultTopic, defaultType }: CreateQuizFormProp
                 name="numberOfQuestions"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Number of Questions: {numQuestions}</FormLabel>
+                    <FormLabel>{t('createQuiz.form.numQuestions.label', {count: numQuestions})}</FormLabel>
                     <FormControl>
                       <Slider
                         defaultValue={[field.value]}
@@ -189,12 +193,12 @@ export function CreateQuizForm({ defaultTopic, defaultType }: CreateQuizFormProp
                 name="questionTypes"
                 render={() => (
                   <FormItem>
-                    <FormLabel>Question Types</FormLabel>
+                    <FormLabel>{t('createQuiz.form.questionTypes.label')}</FormLabel>
                     <FormControl>
                       <Input
                         id="questionTypes"
                         list="questionTypes-list"
-                        placeholder="Type or select a type"
+                        placeholder={t('createQuiz.form.questionTypes.placeholder')}
                         value={questionTypeInput}
                         onChange={(e) => setQuestionTypeInput(e.target.value)}
                         onKeyDown={handleKeyDown}
@@ -203,7 +207,7 @@ export function CreateQuizForm({ defaultTopic, defaultType }: CreateQuizFormProp
                       />
                     </FormControl>
                     <datalist id="questionTypes-list">
-                      {questionTypes.map((item) => (
+                      {translatedQuestionTypes.map((item) => (
                           <option key={item.id} value={item.label} />
                       ))}
                     </datalist>
@@ -215,7 +219,7 @@ export function CreateQuizForm({ defaultTopic, defaultType }: CreateQuizFormProp
             
             <div className="flex flex-wrap gap-2">
               {selectedTypes.map(type => {
-                const typeLabel = questionTypes.find(qt => qt.id === type)?.label;
+                const typeLabel = translatedQuestionTypes.find(qt => qt.id === type)?.label;
                 return (
                   <Badge key={type} variant="secondary" className="pr-2">
                     {typeLabel}
@@ -239,7 +243,7 @@ export function CreateQuizForm({ defaultTopic, defaultType }: CreateQuizFormProp
               ) : (
                 <Zap className="mr-2 h-4 w-4" />
               )}
-              Generate Quiz
+              {t('createQuiz.form.submit')}
             </Button>
           </CardFooter>
         </form>
