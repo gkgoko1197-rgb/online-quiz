@@ -1,3 +1,4 @@
+
 'use client';
 
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -65,9 +66,9 @@ export function LoginForm() {
           name="usernameOrEmail"
           render={({ field }) => (
             <FormItem>
-              <FormLabel className="text-xs font-light">Email</FormLabel>
+              <FormLabel>Email or Username</FormLabel>
                 <FormControl>
-                  <Input placeholder="username@gmail.com" {...field} className="bg-white/10 border-white/20 text-white placeholder:text-gray-400 focus:ring-blue-500 focus:ring-2" />
+                  <Input placeholder="username@gmail.com" {...field} />
                 </FormControl>
               <FormMessage />
             </FormItem>
@@ -78,20 +79,20 @@ export function LoginForm() {
           name="password"
           render={({ field }) => (
             <FormItem>
-              <FormLabel className="text-xs font-light">Password</FormLabel>
+              <FormLabel>Password</FormLabel>
                 <FormControl>
-                  <Input type="password" placeholder="Password" {...field} className="bg-white/10 border-white/20 text-white placeholder:text-gray-400 focus:ring-blue-500 focus:ring-2" />
+                  <Input type="password" placeholder="Password" {...field} />
                 </FormControl>
               <FormMessage />
             </FormItem>
           )}
         />
-        <div className="text-right">
-            <Link href="#" className="text-xs font-light text-blue-400 hover:underline">
+        <div className="text-right text-sm">
+            <Link href="#" className="text-muted-foreground hover:underline">
                 Forgot Password?
             </Link>
         </div>
-        <Button type="submit" className="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold">Sign In</Button>
+        <Button type="submit" className="w-full">Sign In</Button>
       </form>
     </Form>
   );
