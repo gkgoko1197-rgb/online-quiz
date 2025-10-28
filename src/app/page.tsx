@@ -52,11 +52,11 @@ export default function Home() {
         return (
            <DialogContent>
             <DialogHeader>
-              <DialogTitle>{feature?.title}</DialogTitle>
-              <DialogDescriptionComponent>{feature?.description}</DialogDescriptionComponent>
+              <DialogTitle>{t(`features.${feature?.slug}.title`)}</DialogTitle>
+              <DialogDescriptionComponent>{t(`features.${feature?.slug}.description`)}</DialogDescriptionComponent>
             </DialogHeader>
             <div className="py-4">
-                <p>This is a placeholder for the {feature?.title} feature. More interactive content can be added here!</p>
+                <p>This is a placeholder for the {t(`features.${feature?.slug}.title`)} feature. More interactive content can be added here!</p>
             </div>
           </DialogContent>
         )

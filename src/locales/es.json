@@ -88,10 +88,10 @@
     "resources": {
       "title": "Recursos",
       "items": [
-        "Blog",
-        "Centro de Ayuda",
-        "Preguntas Frecuentes",
-        "Estudios de Caso"
+        { "label": "Blog", "href": "#" },
+        { "label": "Centro de Ayuda", "href": "#" },
+        { "label": "Preguntas Frecuentes", "href": "/faq" },
+        { "label": "Estudios de Caso", "href": "#" }
       ]
     },
     "company": {

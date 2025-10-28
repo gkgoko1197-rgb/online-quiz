@@ -61,8 +61,8 @@ export function Footer() {
                     <div>
                         <h3 className="font-semibold mb-4 text-black">{t('footer.resources.title')}</h3>
                         <ul className="space-y-2 text-sm">
-                           {Array.isArray(resourceLinks) && resourceLinks.map((item: string, index: number) => (
-                                <li key={index}><Link href={item.toLowerCase() === 'faq' ? '/faq' : '#'} className="text-gray-500 hover:text-black">{item}</Link></li>
+                           {Array.isArray(resourceLinks) && resourceLinks.map((item: any, index: number) => (
+                                <li key={index}><Link href={item.href || '#'} className="text-gray-500 hover:text-black">{item.label}</Link></li>
                            ))}
                         </ul>
                     </div>

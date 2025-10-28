@@ -88,10 +88,10 @@
     "resources": {
       "title": "Resources",
       "items": [
-        "Blog",
-        "Help Center",
-        "FAQ",
-        "Case Studies"
+        { "label": "Blog", "href": "#" },
+        { "label": "Help Center", "href": "#" },
+        { "label": "FAQ", "href": "/faq" },
+        { "label": "Case Studies", "href": "#" }
       ]
     },
     "company": {
