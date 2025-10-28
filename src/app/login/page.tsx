@@ -120,7 +120,7 @@ export default function LoginPage() {
       <Header />
       <AnimatedBackground />
       <main className="relative z-10 flex items-center justify-center pt-16" style={{minHeight: 'calc(100vh - 4rem)'}}>
-        <Card className="w-full max-w-md bg-white/10 backdrop-blur-lg border-white/20 text-white rounded-2xl shadow-2xl">
+        <Card className="w-full max-w-sm bg-white/10 backdrop-blur-lg border-white/20 text-white rounded-2xl shadow-2xl">
           <CardContent className="p-8">
             <div className="text-center mb-6">
               <p className="text-sm font-bold text-white/80 tracking-wider">YOUR LOGO</p>
@@ -141,24 +141,11 @@ export default function LoginPage() {
               </div>
             </div>
 
-            <div className="grid grid-cols-3 gap-3">
-              <Button variant="outline" className="bg-white/10 border-white/20 hover:bg-white/20 text-white">
-                <FaGoogle className="h-5 w-5" />
-              </Button>
-              <Button variant="outline" className="bg-white/10 border-white/20 hover:bg-white/20 text-white">
-                <FaGithub className="h-5 w-5" />
-              </Button>
-              <Button variant="outline" className="bg-white/10 border-white/20 hover:bg-white/20 text-white">
+            <div className="flex justify-center">
+              <Button variant="outline" className="bg-white/10 border-white/20 hover:bg-white/20 text-white w-full">
                 <FaFacebook className="h-5 w-5" />
               </Button>
             </div>
-
-            <p className="mt-6 text-center text-xs text-white/60">
-              Don't have an account yet?{' '}
-              <Link href="/signup" className="text-white hover:underline">
-                Register for free
-              </Link>
-            </p>
           </CardContent>
         </Card>
       </main>
