@@ -17,11 +17,9 @@ import { LogIn, LogOut, User, Zap } from 'lucide-react';
 import { useAuth } from '@/hooks/use-auth';
 import { useRouter } from 'next/navigation';
 import { useQuizCreation } from './quiz-creation-provider';
-import { useLoginPanel } from './auth/login-panel-provider';
 
 export function UserNav() {
   const { isLoggedIn, logout } = useAuth();
-  const { setOpen: openLoginPanel } = useLoginPanel();
   const router = useRouter();
   const { setOpen: openQuizCreation } = useQuizCreation();
 
@@ -30,22 +28,18 @@ export function UserNav() {
     router.push('/');
   };
   
-  if (isLoggedIn === undefined) {
-    return (
-      <Button variant="ghost" size="sm" disabled>
-        <LogIn className="mr-2 h-4 w-4"/>Log In
-      </Button>
-    );
-  }
-
+  // Show login button on initial load or when logged out
   if (isLoggedIn !== true) {
     return (
-      <Button variant="ghost" size="sm" onClick={() => openLoginPanel(true)}>
-        <LogIn className="mr-2 h-4 w-4"/>Log In
-      </Button>
+        <Button asChild variant="ghost" size="sm">
+            <Link href="/">
+                <LogIn className="mr-2 h-4 w-4"/>Log In
+            </Link>
+        </Button>
     );
   }
 
+  // Show user menu when logged in
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>

@@ -6,28 +6,20 @@ import { usePathname } from 'next/navigation';
 import { cn } from '@/lib/utils';
 import { useQuizCreation } from './quiz-creation-provider';
 import { Button } from './ui/button';
-import { useLoginPanel } from './auth/login-panel-provider';
 import { useAuth } from '@/hooks/use-auth';
 
 export function MainNav({ isMobile = false }: { isMobile?: boolean }) {
   const pathname = usePathname();
   const { setOpen: openQuizCreation } = useQuizCreation();
-  const { setOpen: openLoginPanel } = useLoginPanel();
   const { isLoggedIn } = useAuth();
   
-  const loggedOutRoutes = [
-    { href: '/', label: 'Home' },
-  ];
-  
-  const loggedInRoutes = [
-    { href: '/', label: 'Home' },
-    { href: '/quiz/create', label: 'Create Quiz', isAction: true },
-    { href: '/profile', label: 'Profile' },
+  const routes = [
+    { href: '/', label: 'Home', loggedIn: true, loggedOut: true },
+    { href: '/quiz/create', label: 'Create Quiz', isAction: true, loggedIn: true, loggedOut: false },
+    { href: '/profile', label: 'Profile', loggedIn: true, loggedOut: false },
   ];
 
-  const routes = isLoggedIn === true ? loggedInRoutes : loggedOutRoutes;
-
-  const handleActionClick = (route: typeof loggedInRoutes[number]) => {
+  const handleActionClick = (route: typeof routes[number]) => {
     if (route.href === '/quiz/create') {
       openQuizCreation(true);
     }
@@ -38,9 +30,16 @@ export function MainNav({ isMobile = false }: { isMobile?: boolean }) {
     isMobile && 'flex-col space-x-0 space-y-3 items-start'
   );
 
+  const filteredRoutes = routes.filter(route => {
+    if (isLoggedIn === true) return route.loggedIn;
+    if (isLoggedIn === false) return route.loggedOut;
+    // On initial load (isLoggedIn is undefined), show logged out state
+    return route.loggedOut;
+  });
+
   return (
     <nav className={navClass}>
-      {routes.map((route) => {
+      {filteredRoutes.map((route) => {
         if (route.isAction) {
           return (
             <Button

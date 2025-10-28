@@ -3,7 +3,7 @@
 
 import { useAuth } from '@/hooks/use-auth';
 import React, { createContext, useState, useContext, ReactNode, useCallback } from 'react';
-import { useLoginPanel } from './auth/login-panel-provider';
+import { useRouter } from 'next/navigation';
 
 type QuizCreationContextType = {
   isOpen: boolean;
@@ -19,11 +19,14 @@ export function QuizCreationProvider({ children }: { children: ReactNode }) {
   const [defaultTopic, setDefaultTopic] = useState<string | undefined>();
   const [defaultType, setDefaultType] = useState<string | undefined>();
   const { isLoggedIn } = useAuth();
-  const { setOpen: openLoginPanel } = useLoginPanel();
+  const router = useRouter();
   
   const setOpen = useCallback((open: boolean, type?: string) => {
     if (open && !isLoggedIn) {
-      openLoginPanel(true);
+      // Since the login form is now on the main page, we can just navigate there.
+      // Or simply do nothing, assuming the user will see the login form.
+      // For a better UX, maybe we can scroll to the login form if it's on the page.
+      router.push('/');
       return;
     }
     setIsOpen(open);
@@ -32,7 +35,7 @@ export function QuizCreationProvider({ children }: { children: ReactNode }) {
     } else {
         setDefaultType(undefined);
     }
-  }, [isLoggedIn, openLoginPanel]);
+  }, [isLoggedIn, router]);
 
   const value = {
     isOpen,

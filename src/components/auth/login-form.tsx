@@ -17,7 +17,6 @@ import { Input } from "@/components/ui/input";
 import { useToast } from "@/hooks/use-toast";
 import { useRouter } from "next/navigation";
 import { useAuth } from "@/hooks/use-auth";
-import { useLoginPanel } from "./login-panel-provider";
 
 const formSchema = z.object({
   usernameOrEmail: z.string().min(1, { message: "Email or username is required." }),
@@ -28,7 +27,6 @@ export function LoginForm() {
   const router = useRouter();
   const { toast } = useToast();
   const { login } = useAuth();
-  const { setOpen } = useLoginPanel();
 
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
@@ -49,8 +47,7 @@ export function LoginForm() {
         title: "Login Successful",
         description: "Welcome back!",
       });
-      setOpen(false); // Close the panel on successful login
-      // router.push('/'); // No need to redirect if login is in-page
+      // No longer need to close a panel or redirect
     } else {
       toast({
         variant: "destructive",
