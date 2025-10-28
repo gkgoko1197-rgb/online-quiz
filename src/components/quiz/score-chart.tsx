@@ -2,7 +2,7 @@
 'use client';
 
 import { PieChart, Pie, Cell, ResponsiveContainer, Tooltip, Label } from "recharts";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent } from "@/components/ui/card";
 
 const mockData = [
     { name: 'Correct', value: 8 },
@@ -63,9 +63,6 @@ export function ScoreChart() {
                                 <text x={viewBox.cx} y={viewBox.cy} textAnchor="middle" dominantBaseline="middle">
                                     <tspan x={viewBox.cx} y={viewBox.cy} className="text-3xl font-bold fill-primary">
                                         {`${percentage}%`}
-                                    </tspan>
-                                     <tspan x={viewBox.cx} y={viewBox.cy + 20} className="text-sm fill-muted-foreground">
-                                        {score}/{total}
                                     </tspan>
                                 </text>
                             );
