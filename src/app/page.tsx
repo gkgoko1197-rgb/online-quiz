@@ -4,7 +4,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardHeader, CardTitle, CardFooter, CardDescription } from "@/components/ui/card";
+import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { ArrowRight, Check } from "lucide-react";
 import placeholderImages from "@/lib/placeholder-images.json";
 import { Categories } from "@/components/categories";
@@ -17,8 +17,6 @@ import { LanguageSwitcher } from "@/components/language-switcher";
 import { useTranslation } from "@/hooks/use-translation";
 import { useQuizCreation } from "@/components/quiz-creation-provider";
 import { Header } from "@/components/header";
-import { useAuth } from "@/hooks/use-auth";
-import { LoginForm } from "@/components/auth/login-form";
 
 const heroImage = placeholderImages.creepyAnimeGirl;
 const scoredQuizImage = placeholderImages.scoredQuiz;
@@ -27,7 +25,6 @@ const personalityQuizImage = placeholderImages.personalityQuiz;
 export default function Home() {
   const { t } = useTranslation();
   const { setOpen } = useQuizCreation();
-  const { isLoggedIn } = useAuth();
 
   const renderFeatureContent = (slug: string) => {
     switch (slug) {
@@ -70,24 +67,6 @@ export default function Home() {
     <div className="flex flex-col min-h-screen">
       <Header />
       <main>
-
-      {isLoggedIn === false && (
-          <section className="w-full py-12 bg-muted/20">
-            <div className="container mx-auto max-w-md">
-                <Card>
-                    <CardHeader className="text-center">
-                        <CardTitle className="text-2xl font-headline">Welcome Back</CardTitle>
-                        <CardDescription>Please enter your details to sign in.</CardDescription>
-                    </CardHeader>
-                    <CardContent>
-                        <LoginForm />
-                    </CardContent>
-                </Card>
-            </div>
-          </section>
-      )}
-
-
       <section className="relative w-full overflow-hidden bg-black">
         <div className="container mx-auto px-4 h-[calc(50vh+200px)] flex items-center">
           <div className="grid md:grid-cols-2 gap-8 items-center" style={{ marginTop: "0%", padding: '0' }}>
@@ -287,5 +266,3 @@ export default function Home() {
     </div>
   );
 }
-
-    

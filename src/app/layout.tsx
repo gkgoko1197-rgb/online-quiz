@@ -5,7 +5,6 @@ import { Toaster } from "@/components/ui/toaster";
 import { cn } from "@/lib/utils";
 import { ThemeProvider } from "@/components/theme-provider";
 import { LanguageProvider } from "@/components/language-provider";
-import { AuthProvider } from "@/hooks/use-auth-provider";
 import { QuizCreationProvider } from "@/components/quiz-creation-provider";
 import { CreateQuizSheet } from "@/components/quiz/create-quiz-sheet";
 
@@ -45,15 +44,13 @@ export default function RootLayout({
           disableTransitionOnChange
         >
           <LanguageProvider>
-            <AuthProvider>
-                <QuizCreationProvider>
-                  <div className="relative flex min-h-screen flex-col">
-                    {children}
-                  </div>
-                  <CreateQuizSheet />
-                  <Toaster />
-                </QuizCreationProvider>
-            </AuthProvider>
+            <QuizCreationProvider>
+              <div className="relative flex min-h-screen flex-col">
+                {children}
+              </div>
+              <CreateQuizSheet />
+              <Toaster />
+            </QuizCreationProvider>
           </LanguageProvider>
         </ThemeProvider>
       </body>

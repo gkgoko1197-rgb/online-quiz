@@ -1,6 +1,5 @@
 'use client';
 
-import { useAuth } from "@/hooks/use-auth";
 import { useRouter } from "next/navigation";
 import { useEffect } from "react";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -8,20 +7,13 @@ import { useQuizCreation } from "@/components/quiz-creation-provider";
 import { Header } from "@/components/header";
 
 export default function CreateQuizPage() {
-  const { isLoggedIn } = useAuth();
   const router = useRouter();
   const { setOpen } = useQuizCreation();
 
   useEffect(() => {
-    if (isLoggedIn === undefined) return; 
-
-    if (!isLoggedIn) {
-      router.push('/login');
-    } else {
-      setOpen(true);
-      router.back(); 
-    }
-  }, [isLoggedIn, router, setOpen]);
+    setOpen(true);
+    router.back(); 
+  }, [router, setOpen]);
 
   return (
     <>

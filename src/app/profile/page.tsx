@@ -1,13 +1,9 @@
 
 'use client';
 
-import { useAuth } from "@/hooks/use-auth";
-import { useRouter } from "next/navigation";
-import { useEffect } from "react";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { BrainCircuit, Check, Percent, Target } from "lucide-react";
 import type { QuizHistory } from "@/lib/types";
-import { Skeleton } from "@/components/ui/skeleton";
 import { Header } from "@/components/header";
 
 
@@ -20,38 +16,10 @@ const quizHistory: QuizHistory[] = [
 ];
 
 export default function ProfilePage() {
-  const { isLoggedIn } = useAuth();
-  const router = useRouter();
-
-  useEffect(() => {
-    if (isLoggedIn === false) {
-      router.push('/');
-    }
-  }, [isLoggedIn, router]);
-
   const overallScore = quizHistory.reduce((acc, q) => acc + q.score, 0);
   const totalQuestions = quizHistory.reduce((acc, q) => acc + q.totalQuestions, 0);
   const averagePerformance = totalQuestions > 0 ? (overallScore / totalQuestions) * 100 : 0;
   const topicsCovered = new Set(quizHistory.map(q => q.topic)).size;
-
-  if (isLoggedIn !== true) {
-    return (
-        <div className="container mx-auto px-4 py-8 md:py-12">
-            <Header />
-            <main>
-              <div className="mb-8">
-                  <Skeleton className="h-9 w-48 mb-2" />
-              </div>
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-6">
-                  <Skeleton className="h-28" />
-                  <Skeleton className="h-28" />
-                  <Skeleton className="h-28" />
-                  <Skeleton className="h-28" />
-              </div>
-            </main>
-        </div>
-    );
-  }
 
   return (
     <>
