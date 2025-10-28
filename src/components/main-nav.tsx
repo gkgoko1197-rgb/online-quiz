@@ -24,7 +24,7 @@ export function MainNav({ isMobile = false }: { isMobile?: boolean }) {
   
   const routes = allRoutes.filter(route => {
     // If logged in, show all routes
-    if (isLoggedIn) {
+    if (isLoggedIn === true) {
       return true;
     }
     // If not logged in (or status is undetermined), only show non-protected routes
