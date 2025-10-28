@@ -10,16 +10,6 @@ import { User, Lock, BrainCircuit } from 'lucide-react';
 import Link from 'next/link';
 
 function Bubbles() {
-  const [isMounted, setIsMounted] = useState(false);
-
-  useEffect(() => {
-    setIsMounted(true);
-  }, []);
-
-  if (!isMounted) {
-    return null;
-  }
-
   const bubbles = Array.from({ length: 15 }).map((_, i) => (
     <div
       key={i}
@@ -40,6 +30,11 @@ function Bubbles() {
 export default function LoginPage() {
   const { user, login } = useUser();
   const router = useRouter();
+  const [isClient, setIsClient] = useState(false);
+
+  useEffect(() => {
+    setIsClient(true);
+  }, []);
 
   useEffect(() => {
     if (user) {
@@ -54,6 +49,7 @@ export default function LoginPage() {
 
   return (
     <div className="relative min-h-screen overflow-hidden bg-[#3A57E0]">
+      {isClient && <Bubbles />}
       <div className="relative z-10 flex min-h-screen items-center justify-center px-4">
         <div className="w-full max-w-sm text-white">
           <div className="mx-auto mb-8 flex justify-center">
