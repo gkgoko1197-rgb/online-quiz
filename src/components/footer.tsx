@@ -12,7 +12,7 @@ export function Footer() {
                         <Link href="/" className="flex items-center space-x-2 mb-4">
                             <BrainCircuit className="h-8 w-8 text-black" />
                             <span className="font-bold text-2xl text-black">
-                                Vortex
+                                QuizMe
                             </span>
                         </Link>
                         <p className="text-gray-500 text-sm mb-4">
@@ -72,7 +72,7 @@ export function Footer() {
                 </div>
 
                 <div className="mt-12 border-t border-gray-200 pt-8 flex flex-col md:flex-row justify-between items-center text-sm text-gray-500">
-                    <p>&copy; {new Date().getFullYear()} Vortex. All rights reserved.</p>
+                    <p>&copy; {new Date().getFullYear()} QuizMe. All rights reserved.</p>
                     <div className="flex gap-4 mt-4 md:mt-0">
                         <Link href="#" className="hover:text-black">Privacy Policy</Link>
                         <Link href="#" className="hover:text-black">Terms of Service</Link>

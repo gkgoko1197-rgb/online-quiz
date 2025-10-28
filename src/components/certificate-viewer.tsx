@@ -25,7 +25,7 @@ export function CertificateViewer() {
                 <div className="flex items-center space-x-2 mb-4">
                     <BrainCircuit className="h-8 w-8 text-amber-500" />
                     <span className="font-bold text-2xl text-gray-700">
-                        Vortex Quizzes
+                        QuizMe
                     </span>
                 </div>
 
