@@ -9,6 +9,7 @@ import { BrainCircuit, Check, Percent, Target } from "lucide-react";
 import type { QuizHistory } from "@/lib/types";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Header } from "@/components/header";
+import { useAuthModal } from "@/components/auth/auth-modal-provider";
 
 
 const quizHistory: QuizHistory[] = [
@@ -22,12 +23,14 @@ const quizHistory: QuizHistory[] = [
 export default function ProfilePage() {
   const { isLoggedIn } = useAuth();
   const router = useRouter();
+  const { setOpen: openAuthModal } = useAuthModal();
 
   useEffect(() => {
-    if (!isLoggedIn) {
-      router.push('/login');
+    if (isLoggedIn === false) {
+      router.push('/');
+      openAuthModal(true);
     }
-  }, [isLoggedIn, router]);
+  }, [isLoggedIn, router, openAuthModal]);
 
   const overallScore = quizHistory.reduce((acc, q) => acc + q.score, 0);
   const totalQuestions = quizHistory.reduce((acc, q) => acc + q.totalQuestions, 0);

@@ -4,6 +4,7 @@
 import { useAuth } from '@/hooks/use-auth';
 import { useRouter } from 'next/navigation';
 import React, { createContext, useState, useContext, ReactNode, useCallback } from 'react';
+import { useAuthModal } from './auth/auth-modal-provider';
 
 type QuizCreationContextType = {
   isOpen: boolean;
@@ -19,18 +20,18 @@ export function QuizCreationProvider({ children }: { children: ReactNode }) {
   const [defaultTopic, setDefaultTopic] = useState<string | undefined>();
   const [defaultType, setDefaultType] = useState<string | undefined>();
   const { isLoggedIn } = useAuth();
-  const router = useRouter();
+  const { setOpen: openAuthModal } = useAuthModal();
   
   const setOpen = useCallback((open: boolean, type?: string) => {
     if (open && !isLoggedIn) {
-      router.push('/login');
+      openAuthModal(true);
       return;
     }
     setIsOpen(open);
     if (type) {
         setDefaultType(type);
     }
-  }, [isLoggedIn, router]);
+  }, [isLoggedIn, openAuthModal]);
 
   const value = {
     isOpen,

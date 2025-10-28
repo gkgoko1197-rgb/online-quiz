@@ -2,13 +2,14 @@ import type { Metadata } from "next";
 import { Bebas_Neue } from "next/font/google";
 import "./globals.css";
 import { Toaster } from "@/components/ui/toaster";
-import { Header } from "@/components/header";
 import { cn } from "@/lib/utils";
 import { ThemeProvider } from "@/components/theme-provider";
 import { LanguageProvider } from "@/components/language-provider";
 import { AuthProvider } from "@/hooks/use-auth-provider";
 import { QuizCreationProvider } from "@/components/quiz-creation-provider";
 import { CreateQuizSheet } from "@/components/quiz/create-quiz-sheet";
+import { AuthModalProvider } from "@/components/auth/auth-modal-provider";
+import { LoginModal } from "@/components/auth/login-modal";
 
 const bebasNeue = Bebas_Neue({
   subsets: ["latin"],
@@ -47,13 +48,16 @@ export default function RootLayout({
         >
           <LanguageProvider>
             <AuthProvider>
-              <QuizCreationProvider>
-                <div className="relative flex min-h-screen flex-col">
-                  {children}
-                </div>
-                <CreateQuizSheet />
-                <Toaster />
-              </QuizCreationProvider>
+              <AuthModalProvider>
+                <QuizCreationProvider>
+                  <div className="relative flex min-h-screen flex-col">
+                    {children}
+                  </div>
+                  <CreateQuizSheet />
+                  <LoginModal />
+                  <Toaster />
+                </QuizCreationProvider>
+              </AuthModalProvider>
             </AuthProvider>
           </LanguageProvider>
         </ThemeProvider>

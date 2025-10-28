@@ -18,6 +18,7 @@ import { useToast } from "@/hooks/use-toast";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useAuth } from "@/hooks/use-auth";
+import { useAuthModal } from "./auth-modal-provider";
 
 const formSchema = z.object({
   usernameOrEmail: z.string().min(1, { message: "Email or username is required." }),
@@ -28,6 +29,7 @@ export function LoginForm() {
   const router = useRouter();
   const { toast } = useToast();
   const { login } = useAuth();
+  const { setOpen } = useAuthModal();
 
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
@@ -48,6 +50,7 @@ export function LoginForm() {
         title: "Login Successful",
         description: "Welcome back!",
       });
+      setOpen(false);
       router.push('/');
     } else {
       toast({
