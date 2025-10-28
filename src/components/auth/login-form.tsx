@@ -109,11 +109,6 @@ export function LoginForm() {
             </FormItem>
           )}
         />
-        <div className="text-right text-xs">
-            <Link href="#" className="text-white/60 hover:text-white hover:underline">
-                Forgot Password?
-            </Link>
-        </div>
         <Button type="submit" className="w-full bg-blue-500 hover:bg-blue-600 text-white font-bold text-base h-11">Sign In</Button>
       </form>
     </Form>
