@@ -64,6 +64,9 @@ export function ScoreChart() {
                                     <tspan x={viewBox.cx} y={viewBox.cy} className="text-3xl font-bold fill-primary">
                                         {`${percentage}%`}
                                     </tspan>
+                                     <tspan x={viewBox.cx} y={viewBox.cy + 20} className="text-sm fill-muted-foreground">
+                                        {score}/{total}
+                                    </tspan>
                                 </text>
                             );
                         }
@@ -72,9 +75,6 @@ export function ScoreChart() {
               </Pie>
             </PieChart>
           </ResponsiveContainer>
-        </div>
-        <div className="mt-4">
-            <CardDescription>{score} out of {total} correct</CardDescription>
         </div>
       </CardContent>
     </Card>
