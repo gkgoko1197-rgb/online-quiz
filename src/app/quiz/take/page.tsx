@@ -6,6 +6,7 @@ import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Header } from "@/components/header";
+import { Suspense } from "react";
 
 function LoadingState() {
     return (
@@ -28,7 +29,39 @@ function LoadingState() {
     )
 }
 
-export default async function TakeQuizPage({
+async function QuizGenerator({ searchParams }: { searchParams: { [key: string]: string | string[] | undefined } }) {
+  const quizParams = {
+    topic: (searchParams.topic as string) || 'General Knowledge',
+    difficulty: (searchParams.difficulty as 'easy' | 'medium' | 'hard') || 'medium',
+    numberOfQuestions: parseInt(searchParams.numberOfQuestions as string) || 10,
+    questionTypes: ((searchParams.questionTypes as string)?.split(',') as ('multiple-choice' | 'true/false' | 'fill-in-the-blank')[]) || ['multiple-choice'],
+  };
+
+  const data = await createQuiz(quizParams);
+
+  if (!data || !data.quiz) {
+    return (
+        <div className="container mx-auto max-w-3xl px-4 py-8 md:py-12">
+            <Alert variant="destructive">
+                <Terminal className="h-4 w-4" />
+                <AlertTitle>Error Generating Quiz</AlertTitle>
+                <AlertDescription>
+                We couldn't generate a quiz with the specified options. Please try again or adjust your settings.
+                <div className="mt-4">
+                    <Button asChild>
+                        <Link href="/quiz/create">Go Back</Link>
+                    </Button>
+                </div>
+                </AlertDescription>
+            </Alert>
+        </div>
+    );
+  }
+  
+  return <QuizSession quiz={data.quiz} topic={quizParams.topic} difficulty={quizParams.difficulty} />;
+}
+
+export default function TakeQuizPage({
   searchParams,
 }: {
   searchParams: {
@@ -38,44 +71,14 @@ export default async function TakeQuizPage({
     questionTypes: string;
   };
 }) {
-  const quizParams = {
-    topic: searchParams.topic || 'General Knowledge',
-    difficulty: searchParams.difficulty || 'medium',
-    numberOfQuestions: parseInt(searchParams.numberOfQuestions) || 10,
-    questionTypes: (searchParams.questionTypes?.split(',') as ('multiple-choice' | 'true/false' | 'fill-in-the-blank')[]) || ['multiple-choice'],
-  };
-
-  const data = await createQuiz(quizParams);
-
-  if (!data || !data.quiz) {
-    return (
-      <>
-        <Header />
-        <main>
-          <div className="container mx-auto max-w-3xl px-4 py-8 md:py-12">
-            <Alert variant="destructive">
-              <Terminal className="h-4 w-4" />
-              <AlertTitle>Error Generating Quiz</AlertTitle>
-              <AlertDescription>
-                We couldn't generate a quiz with the specified options. Please try again or adjust your settings.
-                <div className="mt-4">
-                    <Button asChild>
-                        <Link href="/quiz/create">Go Back</Link>
-                    </Button>
-                </div>
-              </AlertDescription>
-            </Alert>
-          </div>
-        </main>
-      </>
-    );
-  }
-
+  
   return (
     <>
       <Header />
       <main>
-        <QuizSession quiz={data.quiz} topic={quizParams.topic} difficulty={quizParams.difficulty} />
+        <Suspense fallback={<LoadingState />}>
+            <QuizGenerator searchParams={searchParams} />
+        </Suspense>
       </main>
     </>
   );
