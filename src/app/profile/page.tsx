@@ -89,7 +89,7 @@ export default function ProfilePage() {
                     <CardTitle className="font-headline text-center">Overall Score</CardTitle>
                 </CardHeader>
                 <CardContent>
-                    <ScoreChart />
+                    <ScoreChart score={overallScore} total={totalQuestions} />
                 </CardContent>
             </Card>
         </div>

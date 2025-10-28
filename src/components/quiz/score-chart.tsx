@@ -2,19 +2,22 @@
 'use client';
 
 import { PieChart, Pie, Cell, ResponsiveContainer, Tooltip, Label } from "recharts";
-import { Card, CardContent } from "@/components/ui/card";
+import { Card, CardContent, CardDescription } from "@/components/ui/card";
 
-const mockData = [
-    { name: 'Correct', value: 8 },
-    { name: 'Incorrect', value: 2 },
-];
 const COLORS = ['hsl(var(--chart-1))', 'hsl(var(--muted))'];
-const total = mockData.reduce((acc, entry) => acc + entry.value, 0);
-const score = mockData.find(d => d.name === 'Correct')?.value || 0;
-const percentage = total > 0 ? Math.round((score / total) * 100) : 0;
 
+type ScoreChartProps = {
+  score: number;
+  total: number;
+};
 
-export function ScoreChart() {
+export function ScoreChart({ score, total }: ScoreChartProps) {
+  const percentage = total > 0 ? Math.round((score / total) * 100) : 0;
+  const data = [
+      { name: 'Correct', value: percentage },
+      { name: 'Incorrect', value: 100 - percentage },
+  ];
+
   return (
     <Card className="text-center border-none shadow-none">
       <CardContent className="p-0">
@@ -33,7 +36,7 @@ export function ScoreChart() {
                   if (active && payload && payload.length) {
                     return (
                       <div className="bg-background/80 backdrop-blur-sm p-2 border rounded-lg shadow-lg">
-                        <p className="label">{`${payload[0].name} : ${payload[0].value}`}</p>
+                        <p className="label">{`${payload[0].name} : ${payload[0].value}%`}</p>
                       </div>
                     );
                   }
@@ -41,7 +44,7 @@ export function ScoreChart() {
                 }}
               />
               <Pie
-                data={mockData}
+                data={data}
                 dataKey="value"
                 nameKey="name"
                 cx="50%"
@@ -53,7 +56,7 @@ export function ScoreChart() {
                 paddingAngle={2}
                 strokeWidth={0}
               >
-                {mockData.map((entry, index) => (
+                {data.map((entry, index) => (
                   <Cell key={`cell-${index}`} fill={COLORS[index % COLORS.length]} />
                 ))}
                  <Label
