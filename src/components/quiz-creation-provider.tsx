@@ -28,8 +28,10 @@ export function QuizCreationProvider({ children }: { children: ReactNode }) {
       return;
     }
     setIsOpen(open);
-    if (type) {
+    if (open && type) {
         setDefaultType(type);
+    } else {
+        setDefaultType(undefined);
     }
   }, [isLoggedIn, openAuthModal]);
 
