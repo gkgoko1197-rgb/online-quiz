@@ -13,12 +13,12 @@ export type UserAnswer = {
   isCorrect: boolean;
 };
 
-// Mock data structure for a user's quiz history, displayed on the profile page
+// Data structure for a user's quiz history, to be stored and displayed on the profile page
 export type QuizHistory = {
   id: string;
   topic: string;
   score: number;
   totalQuestions: number;
-  date: string;
-  averageScore: number;
+  date: string; // ISO 8601 date string
+  difficulty: 'easy' | 'medium' | 'hard';
 };

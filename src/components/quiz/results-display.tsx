@@ -9,6 +9,7 @@ import { PieChart, Pie, Cell, ResponsiveContainer, Tooltip, Label } from "rechar
 import { Linkedin, Twitter, Facebook, Repeat, Lightbulb } from "lucide-react";
 import { getAdaptiveDifficulty } from "@/lib/actions";
 import { Skeleton } from "../ui/skeleton";
+import type { QuizHistory } from "@/lib/types";
 
 type ResultsDisplayProps = {
   score: number;
@@ -32,6 +33,25 @@ export function ResultsDisplay({ score, total, topic, difficulty }: ResultsDispl
   useEffect(() => {
     if (typeof window !== "undefined") {
       setShareUrl(window.location.href);
+
+      // Save quiz result to localStorage
+      const newHistoryItem: QuizHistory = {
+        id: new Date().toISOString(),
+        topic,
+        score,
+        totalQuestions: total,
+        date: new Date().toISOString(),
+        difficulty,
+      };
+
+      try {
+        const historyJSON = localStorage.getItem('quizHistory');
+        const history: QuizHistory[] = historyJSON ? JSON.parse(historyJSON) : [];
+        history.push(newHistoryItem);
+        localStorage.setItem('quizHistory', JSON.stringify(history));
+      } catch (error) {
+        console.error("Failed to save quiz history to localStorage", error);
+      }
     }
     
     getAdaptiveDifficulty({
@@ -97,9 +117,6 @@ export function ResultsDisplay({ score, total, topic, difficulty }: ResultsDispl
                                 <text x={viewBox.cx} y={viewBox.cy} textAnchor="middle" dominantBaseline="middle">
                                     <tspan x={viewBox.cx} y={viewBox.cy} className="text-3xl font-bold fill-primary">
                                         {`${percentage}%`}
-                                    </tspan>
-                                     <tspan x={viewBox.cx} y={viewBox.cy + 20} className="text-sm fill-muted-foreground">
-                                        {score}/{total} correct
                                     </tspan>
                                 </text>
                             );
