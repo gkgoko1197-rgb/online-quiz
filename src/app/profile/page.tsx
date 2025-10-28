@@ -19,7 +19,7 @@ const quizHistory: QuizHistory[] = [
 
 export default function ProfilePage() {
   const overallScore = performanceData.reduce((acc, week) => acc + week.Passed, 0);
-  const totalQuestions = quizHistory.reduce((acc, q) => acc + q.totalQuestions, 0);
+  const totalQuestions = performanceData.reduce((acc, q) => acc + q.Passed + q.Wrong + q.Missed, 0);
   const averagePerformance = totalQuestions > 0 ? (overallScore / totalQuestions) * 100 : 0;
   const topicsCovered = new Set(quizHistory.map(q => q.topic)).size;
 
@@ -35,12 +35,12 @@ export default function ProfilePage() {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
           <Card className="bg-blue-500 text-blue-50">
             <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-              <CardTitle className="text-sm font-medium">Quizzes Taken</CardTitle>
+              <CardTitle className="text-sm font-medium">Total Questions</CardTitle>
               <Target className="h-4 w-4 text-blue-200" />
             </CardHeader>
             <CardContent>
-              <div className="text-2xl font-bold">{quizHistory.length}</div>
-              <p className="text-xs text-blue-200">Total quizzes completed</p>
+              <div className="text-2xl font-bold">{totalQuestions}</div>
+              <p className="text-xs text-blue-200">Total questions attempted</p>
             </CardContent>
           </Card>
           <Card className="bg-yellow-500 text-yellow-50">
