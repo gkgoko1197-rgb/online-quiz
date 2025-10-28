@@ -222,40 +222,6 @@ export function HomePageContent() {
         </div>
       </section>
 
-      <section id="testimonials" className="py-16 md:py-24 bg-background">
-        <div className="container mx-auto px-4">
-          <h2 className="text-3xl font-bold text-center mb-2 font-headline">Loved by learners everywhere</h2>
-          <p className="text-xl text-center mb-12 text-muted-foreground">See what our users are saying about QuizMe.</p>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
-            {testimonials.slice(0, 6).map((testimonial, index) => (
-              <Card key={testimonial.id} className="flex flex-col justify-between">
-                <CardHeader>
-                  <div className="flex items-center gap-4">
-                    <Image
-                      src={testimonial.imageUrl}
-                      alt={testimonial.description}
-                      width={56}
-                      height={56}
-                      className="rounded-full object-cover"
-                      data-ai-hint={testimonial.imageHint}
-                    />
-                    <div>
-                      <CardTitle className="text-base">User #{index + 1}</CardTitle>
-                      <div className="flex items-center gap-0.5">
-                        {[...Array(5)].map((_, i) => <Star key={i} className="h-4 w-4 fill-yellow-400 text-yellow-400" />)}
-                      </div>
-                    </div>
-                  </div>
-                </CardHeader>
-                <CardContent>
-                  <p className="text-muted-foreground">"This is the best quiz application I have ever used. It's so easy to create and share quizzes with my friends. The adaptive difficulty is a game-changer!"</p>
-                </CardContent>
-              </Card>
-            ))}
-          </div>
-        </div>
-      </section>
-
       <section id="faq" className="py-16 md:py-24 bg-card">
         <div className="container mx-auto px-4">
           <Faq />
