@@ -1,3 +1,6 @@
+
+'use client';
+
 import { LoginForm } from "@/components/auth/login-form";
 import { BrainCircuit } from 'lucide-react';
 import { FaGithub, FaGoogle } from 'react-icons/fa';
