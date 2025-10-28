@@ -188,24 +188,22 @@ export function CreateQuizForm({ defaultTopic, defaultType }: CreateQuizFormProp
                   <FormItem>
                     <FormLabel>Question Types</FormLabel>
                     <FormControl>
-                      <>
-                        <Input
-                          id="questionTypes"
-                          list="questionTypes-list"
-                          placeholder="Type or select a type"
-                          value={questionTypeInput}
-                          onChange={(e) => setQuestionTypeInput(e.target.value)}
-                          onKeyDown={handleKeyDown}
-                          onBlur={() => handleAddQuestionType(questionTypeInput)}
-                          ref={inputRef}
-                        />
-                        <datalist id="questionTypes-list">
-                          {questionTypes.map((item) => (
-                             <option key={item.id} value={item.label} />
-                          ))}
-                        </datalist>
-                      </>
+                      <Input
+                        id="questionTypes"
+                        list="questionTypes-list"
+                        placeholder="Type or select a type"
+                        value={questionTypeInput}
+                        onChange={(e) => setQuestionTypeInput(e.target.value)}
+                        onKeyDown={handleKeyDown}
+                        onBlur={() => handleAddQuestionType(questionTypeInput)}
+                        ref={inputRef}
+                      />
                     </FormControl>
+                    <datalist id="questionTypes-list">
+                      {questionTypes.map((item) => (
+                          <option key={item.id} value={item.label} />
+                      ))}
+                    </datalist>
                     <FormMessage />
                   </FormItem>
                 )}
