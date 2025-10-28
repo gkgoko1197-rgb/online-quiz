@@ -9,6 +9,9 @@ import { useLocalStorage } from "@/hooks/use-local-storage";
 import { DashboardStats } from "@/components/dashboard-stats";
 import { useEffect, useState } from "react";
 import { Skeleton } from "@/components/ui/skeleton";
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
+import { Badge } from "@/components/ui/badge";
+import { BrainCircuit } from "lucide-react";
 
 function DashboardLoadingSkeleton() {
   return (
@@ -47,7 +50,10 @@ export default function ProfilePage() {
   const overallScore = quizHistory.reduce((acc, q) => acc + q.score, 0);
   const totalQuestionsAttempted = quizHistory.reduce((acc, q) => acc + q.totalQuestions, 0);
   const averagePerformance = totalQuestionsAttempted > 0 ? (overallScore / totalQuestionsAttempted) * 100 : 0;
-  const topicsCovered = new Set(quizHistory.map(q => q.topic)).size;
+  
+  const uniqueTopics = [...new Set(quizHistory.map(q => q.topic))];
+  const topicsCovered = uniqueTopics.length;
+
   const totalPassed = performanceData.reduce((acc, data) => acc + data.Passed, 0);
   const totalWrong = performanceData.reduce((acc, data) => acc + data.Wrong, 0);
   const totalMissed = performanceData.reduce((acc, data) => acc + data.Missed, 0);
@@ -72,6 +78,7 @@ export default function ProfilePage() {
               averagePerformance={averagePerformance}
               correctAnswers={totalPassed}
               topicsCovered={topicsCovered}
+              uniqueTopics={uniqueTopics}
             />
 
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
