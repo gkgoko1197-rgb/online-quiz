@@ -7,12 +7,14 @@ import { Button } from '@/components/ui/button';
 import { useUser } from '@/components/user-provider';
 import { useTranslation } from '@/hooks/use-translation';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import { BrainCircuit } from 'lucide-react';
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
+import { User, Lock, ShoppingCart } from 'lucide-react';
+import Link from 'next/link';
 
 export default function LoginPage() {
   const { user, login } = useUser();
   const router = useRouter();
-  const { t } = useTranslation();
 
   useEffect(() => {
     if (user) {
@@ -20,22 +22,50 @@ export default function LoginPage() {
     }
   }, [user, router]);
 
+  const handleLogin = (e: React.FormEvent) => {
+    e.preventDefault();
+    login();
+  }
+
   return (
-    <div className="flex min-h-screen items-center justify-center bg-background px-4">
-      <Card className="w-full max-w-sm">
-        <CardHeader className="text-center">
-            <div className="mx-auto mb-4 flex items-center justify-center">
-                <BrainCircuit className="h-12 w-12 text-primary" />
-            </div>
-            <CardTitle className="text-2xl font-bold">{t('login.title')}</CardTitle>
-            <CardDescription>{t('login.description')}</CardDescription>
-        </CardHeader>
-        <CardContent>
-          <Button onClick={login} className="w-full">
-            {t('login.cta')}
+    <div className="flex min-h-screen items-center justify-center bg-[#3A57E0] px-4">
+      <div className="w-full max-w-sm text-white">
+        <div className="mx-auto mb-8 flex justify-center">
+            <ShoppingCart className="h-20 w-20" />
+        </div>
+        
+        <form onSubmit={handleLogin} className="space-y-6">
+          <div className="relative">
+            <User className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-gray-300" />
+            <Input 
+              id="username" 
+              type="text" 
+              placeholder="USERNAME" 
+              className="bg-transparent border-white/50 rounded-md pl-10 text-white placeholder:text-gray-300 focus:border-white"
+            />
+          </div>
+
+          <div className="relative">
+            <Lock className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-gray-300" />
+            <Input 
+              id="password" 
+              type="password" 
+              placeholder="PASSWORD" 
+              className="bg-transparent border-white/50 rounded-md pl-10 text-white placeholder:text-gray-300 focus:border-white"
+            />
+          </div>
+
+          <Button type="submit" className="w-full bg-white text-[#3A57E0] hover:bg-gray-200">
+            LOGIN
           </Button>
-        </CardContent>
-      </Card>
+        </form>
+
+        <div className="mt-6 text-center">
+          <Link href="#" className="text-sm text-gray-200 hover:text-white">
+            Forgot password?
+          </Link>
+        </div>
+      </div>
     </div>
   );
 }
