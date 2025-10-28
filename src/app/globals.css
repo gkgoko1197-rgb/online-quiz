@@ -1,3 +1,4 @@
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -160,5 +161,30 @@
   .no-scrollbar {
     -ms-overflow-style: none;
     scrollbar-width: none;
+  }
+
+  @keyframes-move-up {
+    0% {
+      transform: translateY(100vh);
+      opacity: 0;
+    }
+    100% {
+      transform: translateY(-10vh);
+      opacity: 1;
+    }
+  }
+
+  .bubble {
+    position: absolute;
+    width: var(--size);
+    height: var(--size);
+    left: var(--left);
+    background-color: rgba(255, 255, 255, 0.1);
+    border-radius: 50%;
+    animation-name: move-up;
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+    animation-delay: var(--animation-delay);
+    animation-duration: var(--animation-duration);
   }
 }
