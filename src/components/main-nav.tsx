@@ -23,12 +23,12 @@ export function MainNav({ isMobile = false }: { isMobile?: boolean }) {
   const { isLoggedIn } = useAuth();
   
   const routes = allRoutes.filter(route => {
-    // On initial load (isLoggedIn is undefined), or if not logged in, show only non-protected routes
-    if (!isLoggedIn) {
-      return !route.protected;
-    }
     // If logged in, show all routes
-    return true;
+    if (isLoggedIn) {
+      return true;
+    }
+    // If not logged in (or status is undetermined), only show non-protected routes
+    return !route.protected;
   });
 
   const handleActionClick = (route: typeof allRoutes[0]) => {
