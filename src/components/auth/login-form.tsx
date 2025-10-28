@@ -15,10 +15,9 @@ import {
 } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
 import { useToast } from "@/hooks/use-toast";
-import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useAuth } from "@/hooks/use-auth";
-import { useAuthModal } from "./auth-modal-provider";
+import { useLoginPanel } from "./login-panel-provider";
 
 const formSchema = z.object({
   usernameOrEmail: z.string().min(1, { message: "Email or username is required." }),
@@ -29,15 +28,7 @@ export function LoginForm() {
   const router = useRouter();
   const { toast } = useToast();
   const { login } = useAuth();
-  
-  let setOpen: (open: boolean) => void = () => {};
-  try {
-    const authModal = useAuthModal();
-    setOpen = authModal.setOpen;
-  } catch (error) {
-    // console.log("LoginForm not used within AuthModalProvider. This is expected on the login page.");
-  }
-
+  const { setOpen } = useLoginPanel();
 
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
@@ -58,10 +49,8 @@ export function LoginForm() {
         title: "Login Successful",
         description: "Welcome back!",
       });
-      if (setOpen && typeof setOpen === 'function') {
-          setOpen(false);
-      }
-      router.push('/');
+      setOpen(false); // Close the panel on successful login
+      // router.push('/'); // No need to redirect if login is in-page
     } else {
       toast({
         variant: "destructive",
@@ -79,12 +68,11 @@ export function LoginForm() {
           name="usernameOrEmail"
           render={({ field }) => (
             <FormItem>
-              <FormLabel className="text-white/80">Email</FormLabel>
+              <FormLabel>Email or Username</FormLabel>
                 <FormControl>
                   <Input 
-                    placeholder="username@gmail.com" 
+                    placeholder="goko@quizme.com" 
                     {...field} 
-                    className="bg-white/5 border-white/20 text-white placeholder:text-white/50 focus:ring-blue-500 focus:border-blue-500"
                   />
                 </FormControl>
               <FormMessage />
@@ -96,20 +84,19 @@ export function LoginForm() {
           name="password"
           render={({ field }) => (
             <FormItem>
-              <FormLabel className="text-white/80">Password</FormLabel>
+              <FormLabel>Password</FormLabel>
                 <FormControl>
                   <Input 
                     type="password" 
-                    placeholder="Password" 
+                    placeholder="••••••••" 
                     {...field} 
-                    className="bg-white/5 border-white/20 text-white placeholder:text-white/50 focus:ring-blue-500 focus:border-blue-500"
                   />
                 </FormControl>
               <FormMessage />
             </FormItem>
           )}
         />
-        <Button type="submit" className="w-full bg-blue-500 hover:bg-blue-600 text-white font-bold text-base h-11">Sign In</Button>
+        <Button type="submit" className="w-full">Sign In</Button>
       </form>
     </Form>
   );

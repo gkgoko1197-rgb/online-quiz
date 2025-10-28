@@ -6,32 +6,30 @@ import { usePathname } from 'next/navigation';
 import { cn } from '@/lib/utils';
 import { useQuizCreation } from './quiz-creation-provider';
 import { Button } from './ui/button';
-import { useAuthModal } from './auth/auth-modal-provider';
+import { useLoginPanel } from './auth/login-panel-provider';
 import { useAuth } from '@/hooks/use-auth';
-
-const loggedOutRoutes = [
-  { href: '/', label: 'Home', protected: false },
-];
-
-const loggedInRoutes = [
-  { href: '/', label: 'Home', protected: false },
-  { href: '/quiz/create', label: 'Create Quiz', protected: true, isAction: true },
-  { href: '/profile', label: 'Profile', protected: true },
-];
 
 export function MainNav({ isMobile = false }: { isMobile?: boolean }) {
   const pathname = usePathname();
-  const { setOpen } = useQuizCreation();
-  const { setOpen: openAuthModal } = useAuthModal();
+  const { setOpen: openQuizCreation } = useQuizCreation();
+  const { setOpen: openLoginPanel } = useLoginPanel();
   const { isLoggedIn } = useAuth();
   
-  const routes = isLoggedIn ? loggedInRoutes : loggedOutRoutes;
+  const loggedOutRoutes = [
+    { href: '/', label: 'Home' },
+  ];
+  
+  const loggedInRoutes = [
+    { href: '/', label: 'Home' },
+    { href: '/quiz/create', label: 'Create Quiz', isAction: true },
+    { href: '/profile', label: 'Profile' },
+  ];
 
-  const handleActionClick = (route: typeof loggedInRoutes[0]) => {
-    if (route.protected && !isLoggedIn) {
-      openAuthModal(true);
-    } else if (route.isAction) {
-      setOpen(true);
+  const routes = isLoggedIn === true ? loggedInRoutes : loggedOutRoutes;
+
+  const handleActionClick = (route: typeof loggedInRoutes[number]) => {
+    if (route.href === '/quiz/create') {
+      openQuizCreation(true);
     }
   }
 

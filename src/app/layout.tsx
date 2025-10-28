@@ -8,8 +8,8 @@ import { LanguageProvider } from "@/components/language-provider";
 import { AuthProvider } from "@/hooks/use-auth-provider";
 import { QuizCreationProvider } from "@/components/quiz-creation-provider";
 import { CreateQuizSheet } from "@/components/quiz/create-quiz-sheet";
-import { AuthModalProvider } from "@/components/auth/auth-modal-provider";
-import { LoginModal } from "@/components/auth/login-modal";
+import { LoginPanelProvider } from "@/components/auth/login-panel-provider";
+import { SlideDownLogin } from "@/components/auth/slide-down-login";
 
 const bebasNeue = Bebas_Neue({
   subsets: ["latin"],
@@ -48,16 +48,16 @@ export default function RootLayout({
         >
           <LanguageProvider>
             <AuthProvider>
-              <AuthModalProvider>
+              <LoginPanelProvider>
                 <QuizCreationProvider>
                   <div className="relative flex min-h-screen flex-col">
+                    <SlideDownLogin />
                     {children}
                   </div>
                   <CreateQuizSheet />
-                  <LoginModal />
                   <Toaster />
                 </QuizCreationProvider>
-              </AuthModalProvider>
+              </LoginPanelProvider>
             </AuthProvider>
           </LanguageProvider>
         </ThemeProvider>

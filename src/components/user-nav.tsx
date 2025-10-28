@@ -17,13 +17,13 @@ import { LogIn, LogOut, User, Zap } from 'lucide-react';
 import { useAuth } from '@/hooks/use-auth';
 import { useRouter } from 'next/navigation';
 import { useQuizCreation } from './quiz-creation-provider';
-import { useAuthModal } from './auth/auth-modal-provider';
+import { useLoginPanel } from './auth/login-panel-provider';
 
 export function UserNav() {
   const { isLoggedIn, logout } = useAuth();
-  const { setOpen: openAuthModal } = useAuthModal();
+  const { setOpen: openLoginPanel } = useLoginPanel();
   const router = useRouter();
-  const { setOpen } = useQuizCreation();
+  const { setOpen: openQuizCreation } = useQuizCreation();
 
   const handleLogout = () => {
     logout();
@@ -32,21 +32,17 @@ export function UserNav() {
   
   if (isLoggedIn === undefined) {
     return (
-      <div className="flex items-center gap-2">
-        <Button variant="ghost" size="sm" onClick={() => openAuthModal(true)}>
-          <LogIn className="mr-2 h-4 w-4"/>Log In
-        </Button>
-      </div>
+      <Button variant="ghost" size="sm" disabled>
+        <LogIn className="mr-2 h-4 w-4"/>Log In
+      </Button>
     );
   }
 
   if (isLoggedIn !== true) {
     return (
-      <div className="flex items-center gap-2">
-        <Button variant="ghost" size="sm" onClick={() => openAuthModal(true)}>
-          <LogIn className="mr-2 h-4 w-4"/>Log In
-        </Button>
-      </div>
+      <Button variant="ghost" size="sm" onClick={() => openLoginPanel(true)}>
+        <LogIn className="mr-2 h-4 w-4"/>Log In
+      </Button>
     );
   }
 
@@ -77,7 +73,7 @@ export function UserNav() {
               <span>Profile</span>
             </Link>
           </DropdownMenuItem>
-          <DropdownMenuItem onClick={() => setOpen(true)}>
+          <DropdownMenuItem onClick={() => openQuizCreation(true)}>
             <Zap className="mr-2 h-4 w-4" />
             <span>New Quiz</span>
           </DropdownMenuItem>
