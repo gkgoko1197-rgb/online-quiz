@@ -41,7 +41,7 @@ export function LoginModal() {
               <span className="sr-only">Close</span>
             </Button>
 
-            <div className="hidden md:flex justify-center items-center bg-gray-100 dark:bg-gray-900 p-8">
+            <div className="hidden md:flex justify-center items-center p-8">
                 <Image 
                     src={superheroImage.imageUrl}
                     alt={superheroImage.description}
