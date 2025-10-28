@@ -6,6 +6,7 @@ import { BrainCircuit, Check, Percent, Target } from "lucide-react";
 import type { QuizHistory } from "@/lib/types";
 import { Header } from "@/components/header";
 import { PerformanceChart } from "@/components/quiz/performance-chart";
+import { ScoreChart } from "@/components/quiz/score-chart";
 
 
 const quizHistory: QuizHistory[] = [
@@ -74,14 +75,24 @@ export default function ProfilePage() {
           </Card>
         </div>
 
-        <Card className="bg-[#1C162C] text-white">
-            <CardHeader>
-                <CardTitle className="font-headline">Performance Over Time</CardTitle>
-            </CardHeader>
-            <CardContent>
-                <PerformanceChart />
-            </CardContent>
-        </Card>
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            <Card className="lg:col-span-2 bg-[#1C162C] text-white">
+                <CardHeader>
+                    <CardTitle className="font-headline">Performance Over Time</CardTitle>
+                </CardHeader>
+                <CardContent>
+                    <PerformanceChart />
+                </CardContent>
+            </Card>
+            <Card>
+                <CardHeader>
+                    <CardTitle className="font-headline text-center">Overall Score</CardTitle>
+                </CardHeader>
+                <CardContent>
+                    <ScoreChart />
+                </CardContent>
+            </Card>
+        </div>
       </div>
       </main>
     </>
