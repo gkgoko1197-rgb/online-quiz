@@ -14,11 +14,11 @@ import {
 } from 'recharts';
 
 const data = [
-  { date: 'Week 1', Python: 42, IoT: 40, DataScientist: 28, SoftwareEngineer: 50 },
-  { date: 'Week 2', Python: 68, IoT: 55, DataScientist: 45, SoftwareEngineer: 38 },
-  { date: 'Week 3', Python: 35, IoT: 45, DataScientist: 95, SoftwareEngineer: 82 },
-  { date: 'Week 4', Python: 55, IoT: 68, DataScientist: 45, SoftwareEngineer: 65 },
-  { date: 'Week 5', Python: 85, IoT: 88, DataScientist: 40, SoftwareEngineer: 52 },
+  { date: 'Week 1', Passed: 7, Wrong: 2, Missed: 1 },
+  { date: 'Week 2', Passed: 6, Wrong: 3, Missed: 1 },
+  { date: 'Week 3', Passed: 8, Wrong: 1, Missed: 1 },
+  { date: 'Week 4', Passed: 7, Wrong: 2, Missed: 1 },
+  { date: 'Week 5', Passed: 9, Wrong: 1, Missed: 0 },
 ];
 
 
@@ -36,9 +36,9 @@ export function PerformanceChart() {
             }}
             >
             <defs>
-                <linearGradient id="colorArea" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="5%" stopColor="#8884d8" stopOpacity={0.2}/>
-                    <stop offset="95%" stopColor="#8884d8" stopOpacity={0}/>
+                <linearGradient id="colorPassed" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="5%" stopColor="#4CAF50" stopOpacity={0.2}/>
+                    <stop offset="95%" stopColor="#4CAF50" stopOpacity={0}/>
                 </linearGradient>
             </defs>
             <CartesianGrid strokeDasharray="3 3" stroke="rgba(255, 255, 255, 0.1)" />
@@ -53,11 +53,10 @@ export function PerformanceChart() {
                 labelStyle={{ fontWeight: 'bold' }}
             />
             <Legend wrapperStyle={{ color: '#fff' }} />
-            <Area type="monotone" dataKey="SoftwareEngineer" name="Software Engineer" stroke={false} fill="url(#colorArea)" />
-            <Line type="monotone" dataKey="Python" stroke="#8884d8" strokeWidth={2} dot={false} />
-            <Line type="monotone" dataKey="IoT" stroke="#FFC107" strokeWidth={2} dot={false} />
-            <Line type="monotone" dataKey="DataScientist" name="Data Scientist" stroke="#FF4081" strokeWidth={2} dot={false} />
-            <Line type="monotone" dataKey="SoftwareEngineer" name="Software Engineer" stroke="#4CAF50" strokeWidth={2} dot={false} />
+            <Area type="monotone" dataKey="Passed" stroke={false} fill="url(#colorPassed)" />
+            <Line type="monotone" dataKey="Passed" stroke="#4CAF50" strokeWidth={2} dot={false} />
+            <Line type="monotone" dataKey="Wrong" stroke="#FF4081" strokeWidth={2} dot={false} />
+            <Line type="monotone" dataKey="Missed" stroke="#FFC107" strokeWidth={2} dot={false} />
             </LineChart>
         </ResponsiveContainer>
     </div>
