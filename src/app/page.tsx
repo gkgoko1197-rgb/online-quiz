@@ -14,9 +14,8 @@ import { features } from "@/lib/features";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { ThemeSwitcher } from "@/components/theme-switcher";
 import { LanguageSwitcher } from "@/components/language-switcher";
-import { CertificateViewer } from "@/components/certificate-viewer";
-import { ScoreChart } from "@/components/quiz/score-chart";
 import { useTranslation } from "@/hooks/use-translation";
+import { useQuizCreation } from "@/components/quiz-creation-provider";
 
 const heroImage = placeholderImages.creepyAnimeGirl;
 const scoredQuizImage = placeholderImages.scoredQuiz;
@@ -24,6 +23,7 @@ const personalityQuizImage = placeholderImages.personalityQuiz;
 
 export default function Home() {
   const { t } = useTranslation();
+  const { setOpen } = useQuizCreation();
 
   const renderFeatureContent = (slug: string) => {
     switch (slug) {
@@ -75,10 +75,8 @@ export default function Home() {
                 {t('hero.subtitle')}
               </p>
               <div className="flex gap-4">
-                <Button asChild size="lg" variant="secondary" className="bg-yellow-400 hover:bg-yellow-500 text-black">
-                  <Link href="/quiz/create">
-                    {t('hero.cta')} <ArrowRight className="ml-2 h-5 w-5" />
-                  </Link>
+                <Button onClick={() => setOpen(true)} size="lg" variant="secondary" className="bg-yellow-400 hover:bg-yellow-500 text-black">
+                  {t('hero.cta')} <ArrowRight className="ml-2 h-5 w-5" />
                 </Button>
               </div>
             </div>
@@ -132,10 +130,8 @@ export default function Home() {
                   <span>{t('scoredQuiz.benefit3')}</span>
                 </li>
               </ul>
-              <Button asChild>
-                <Link href="/quiz/create">
-                  {t('scoredQuiz.cta')}
-                </Link>
+              <Button onClick={() => setOpen(true)}>
+                {t('scoredQuiz.cta')}
               </Button>
             </div>
           </div>
@@ -165,11 +161,9 @@ export default function Home() {
                   <span>{t('personalityQuiz.benefit3')}</span>
                 </li>
               </ul>
-              <Button asChild>
-                <Link href="/quiz/create?type=personality">
+               <Button onClick={() => setOpen(true, 'personality')}>
                   {t('personalityQuiz.cta')}
-                </Link>
-              </Button>
+                </Button>
             </div>
             <div className="order-1 md:order-2 p-8 rounded-lg" style={{ maskImage: 'radial-gradient(circle, black 80%, transparent 100%)', WebkitMaskImage: 'radial-gradient(circle, black 80%, transparent 100%)' }}>
               <Image 
@@ -217,10 +211,8 @@ export default function Home() {
                 )}
               </div>
             <div className="text-center mt-10 flex justify-center items-center gap-4">
-                <Button asChild size="sm">
-                    <Link href="/quiz/create">
-                        {t('allInOne.ctaFree')}
-                    </Link>
+                <Button onClick={() => setOpen(true)} size="sm">
+                    {t('allInOne.ctaFree')}
                 </Button>
             </div>
         </div>
@@ -262,10 +254,8 @@ export default function Home() {
         <div className="container mx-auto px-4 text-center">
           <h2 className="text-3xl font-bold mb-4 font-headline">{t('finalCta.title')}</h2>
           <p className="text-lg mb-8 opacity-80">{t('finalCta.subtitle')}</p>
-          <Button asChild size="lg" variant="secondary" className="bg-yellow-400 hover:bg-yellow-500 text-black">
-            <Link href="/quiz/create">
-              {t('finalCta.cta')}
-            </Link>
+          <Button onClick={() => setOpen(true)} size="lg" variant="secondary" className="bg-yellow-400 hover:bg-yellow-500 text-black">
+            {t('finalCta.cta')}
           </Button>
         </div>
       </section>

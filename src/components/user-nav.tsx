@@ -15,10 +15,12 @@ import Link from 'next/link';
 import { LogIn, LogOut, User, UserPlus, Zap } from 'lucide-react';
 import { useAuth } from '@/hooks/use-auth';
 import { useRouter } from 'next/navigation';
+import { useQuizCreation } from './quiz-creation-provider';
 
 export function UserNav() {
   const { isLoggedIn, logout } = useAuth();
   const router = useRouter();
+  const { setOpen } = useQuizCreation();
 
   const handleLogout = () => {
     logout();
@@ -65,11 +67,9 @@ export function UserNav() {
               <span>Profile</span>
             </Link>
           </DropdownMenuItem>
-          <DropdownMenuItem asChild>
-            <Link href="/quiz/create">
-              <Zap className="mr-2 h-4 w-4" />
-              <span>New Quiz</span>
-            </Link>
+          <DropdownMenuItem onClick={() => setOpen(true)}>
+            <Zap className="mr-2 h-4 w-4" />
+            <span>New Quiz</span>
           </DropdownMenuItem>
         </DropdownMenuGroup>
         <DropdownMenuSeparator />

@@ -4,15 +4,18 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { cn } from '@/lib/utils';
+import { useQuizCreation } from './quiz-creation-provider';
+import { Button } from './ui/button';
 
 const allRoutes = [
   { href: '/', label: 'Home' },
-  { href: '/quiz/create', label: 'Create Quiz', protected: true },
+  { href: '/quiz/create', label: 'Create Quiz', protected: true, isAction: true },
   { href: '/profile', label: 'Profile', protected: true },
 ];
 
 export function MainNav({ isMobile = false, isLoggedIn = false }: { isMobile?: boolean, isLoggedIn?: boolean }) {
   const pathname = usePathname();
+  const { setOpen } = useQuizCreation();
 
   const routes = allRoutes.filter(route => !route.protected || isLoggedIn);
 
@@ -23,21 +26,42 @@ export function MainNav({ isMobile = false, isLoggedIn = false }: { isMobile?: b
 
   return (
     <nav className={navClass}>
-      {routes.map((route) => (
-        <Link
-          key={route.href}
-          href={route.href}
-          className={cn(
-            'text-sm font-medium transition-colors hover:text-primary',
-            pathname === route.href
-              ? 'text-primary'
-              : 'text-muted-foreground',
-            isMobile && 'text-lg'
-          )}
-        >
-          {route.label}
-        </Link>
-      ))}
+      {routes.map((route) => {
+        if (route.isAction) {
+          return (
+            <Button
+              key={route.href}
+              variant="ghost"
+              onClick={() => setOpen(true)}
+              className={cn(
+                'text-sm font-medium transition-colors hover:text-primary justify-start p-0 h-auto',
+                pathname === route.href
+                  ? 'text-primary'
+                  : 'text-muted-foreground',
+                isMobile && 'text-lg'
+              )}
+            >
+              {route.label}
+            </Button>
+          )
+        }
+        
+        return (
+          <Link
+            key={route.href}
+            href={route.href}
+            className={cn(
+              'text-sm font-medium transition-colors hover:text-primary',
+              pathname === route.href
+                ? 'text-primary'
+                : 'text-muted-foreground',
+              isMobile && 'text-lg'
+            )}
+          >
+            {route.label}
+          </Link>
+        )
+      })}
     </nav>
   );
 }

@@ -1,14 +1,15 @@
 
 'use client';
 
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { useAuth } from "@/hooks/use-auth";
+import { useRouter } from "next/navigation";
+import { useEffect } from "react";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { BrainCircuit, Check, Percent, Target } from "lucide-react";
 import type { QuizHistory } from "@/lib/types";
-import { BrainCircuit, Check, Percent, Star, Target } from "lucide-react";
-import { StatsChart } from "@/components/profile/stats-chart";
-import { RecentQuizzes } from "@/components/profile/recent-quizzes";
+import { Skeleton } from "@/components/ui/skeleton";
 
-// Mock data for quiz history
+
 const quizHistory: QuizHistory[] = [
   { id: '1', topic: 'Space', score: 8, totalQuestions: 10, date: '2024-05-20', averageScore: 6 },
   { id: '2', topic: 'History', score: 6, totalQuestions: 10, date: '2024-05-18', averageScore: 7 },
@@ -18,10 +19,35 @@ const quizHistory: QuizHistory[] = [
 ];
 
 export default function ProfilePage() {
+  const { isLoggedIn } = useAuth();
+  const router = useRouter();
+
+  useEffect(() => {
+    if (!isLoggedIn) {
+      router.push('/login');
+    }
+  }, [isLoggedIn, router]);
+
   const overallScore = quizHistory.reduce((acc, q) => acc + q.score, 0);
   const totalQuestions = quizHistory.reduce((acc, q) => acc + q.totalQuestions, 0);
   const averagePerformance = totalQuestions > 0 ? (overallScore / totalQuestions) * 100 : 0;
   const topicsCovered = new Set(quizHistory.map(q => q.topic)).size;
+
+  if (!isLoggedIn) {
+    return (
+        <div className="container mx-auto px-4 py-8 md:py-12">
+            <div className="mb-8">
+                <Skeleton className="h-9 w-48 mb-2" />
+            </div>
+             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-6">
+                <Skeleton className="h-28" />
+                <Skeleton className="h-28" />
+                <Skeleton className="h-28" />
+                <Skeleton className="h-28" />
+            </div>
+        </div>
+    );
+  }
 
   return (
     <div className="container mx-auto px-4 py-8 md:py-12 bg-background">

@@ -8,7 +8,6 @@ import { Button } from "@/components/ui/button";
 import {
   Form,
   FormControl,
-  FormDescription,
   FormField,
   FormItem,
   FormLabel,
@@ -23,19 +22,18 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { Slider } from "@/components/ui/slider";
-import { Card, CardContent, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent, CardFooter } from "@/components/ui/card";
 import { useRouter, useSearchParams } from "next/navigation";
 import { Zap, X } from "lucide-react";
-import { useState, useRef } from "react";
+import { useState, useRef, useEffect } from "react";
 import { Badge } from "../ui/badge";
+import { useQuizCreation } from "../quiz-creation-provider";
 
 const questionTypes = [
   { id: 'multiple-choice', label: 'Multiple Choice' },
   { id: 'true/false', label: 'True / False' },
   { id: 'fill-in-the-blank', label: 'Fill in the Blank' },
 ] as const;
-
-type QuestionType = typeof questionTypes[number]['id'];
 
 const formSchema = z.object({
   topic: z.string().min(2, {
@@ -48,8 +46,14 @@ const formSchema = z.object({
   }),
 });
 
-export function CreateQuizForm() {
+type CreateQuizFormProps = {
+  defaultTopic?: string;
+  defaultType?: string;
+}
+
+export function CreateQuizForm({ defaultTopic, defaultType }: CreateQuizFormProps) {
   const router = useRouter();
+  const { setOpen } = useQuizCreation();
   const searchParams = useSearchParams();
   const [numQuestions, setNumQuestions] = useState(10);
   const [questionTypeInput, setQuestionTypeInput] = useState("");
@@ -58,12 +62,24 @@ export function CreateQuizForm() {
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
     defaultValues: {
-      topic: searchParams.get('topic') || "",
+      topic: defaultTopic || searchParams.get('topic') || "",
       difficulty: "medium",
       numberOfQuestions: 10,
       questionTypes: ["multiple-choice", "true/false"],
     },
   });
+
+  useEffect(() => {
+    if (defaultTopic) {
+      form.setValue('topic', defaultTopic);
+    }
+  }, [defaultTopic, form]);
+
+  useEffect(() => {
+    if (defaultType) {
+        // You can extend this logic if needed, e.g., mapping 'personality' to specific question types
+    }
+  }, [defaultType]);
 
   const selectedTypes = form.watch('questionTypes');
 
@@ -75,6 +91,7 @@ export function CreateQuizForm() {
       questionTypes: values.questionTypes.join(','),
     });
     
+    setOpen(false);
     router.push(`/quiz/take?${params.toString()}`);
   }
 
@@ -99,13 +116,10 @@ export function CreateQuizForm() {
   };
 
   return (
-    <Card>
+    <Card className="border-none shadow-none">
       <Form {...form}>
         <form onSubmit={form.handleSubmit(onSubmit)}>
-          <CardHeader>
-            <CardTitle>Quiz Details</CardTitle>
-          </CardHeader>
-          <CardContent className="space-y-6">
+          <CardContent className="space-y-6 p-0">
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <FormField
                 control={form.control}
@@ -217,7 +231,7 @@ export function CreateQuizForm() {
             </div>
 
           </CardContent>
-          <CardFooter>
+          <CardFooter className="p-0 pt-6">
             <Button type="submit" className="w-full">
               <Zap className="mr-2 h-4 w-4" />
               Generate Quiz
