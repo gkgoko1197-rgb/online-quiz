@@ -30,7 +30,6 @@ export function LoginForm() {
   const { toast } = useToast();
   const { login } = useAuth();
   
-  // Attempt to get setOpen from context, but don't fail if it's not there (e.g., on a dedicated login page)
   let setOpen: (open: boolean) => void = () => {};
   try {
     const authModal = useAuthModal();
@@ -59,7 +58,7 @@ export function LoginForm() {
         title: "Login Successful",
         description: "Welcome back!",
       });
-      if (setOpen) {
+      if (setOpen && typeof setOpen === 'function') {
           setOpen(false);
       }
       router.push('/');
@@ -85,7 +84,7 @@ export function LoginForm() {
                   <Input 
                     placeholder="username@gmail.com" 
                     {...field} 
-                    className="bg-white/5 border-white/20 text-white placeholder:text-white/50 focus:bg-white/10"
+                    className="bg-white/5 border-white/20 text-white placeholder:text-white/50 focus:ring-blue-500 focus:border-blue-500"
                   />
                 </FormControl>
               <FormMessage />
@@ -103,7 +102,7 @@ export function LoginForm() {
                     type="password" 
                     placeholder="Password" 
                     {...field} 
-                    className="bg-white/5 border-white/20 text-white placeholder:text-white/50 focus:bg-white/10"
+                    className="bg-white/5 border-white/20 text-white placeholder:text-white/50 focus:ring-blue-500 focus:border-blue-500"
                   />
                 </FormControl>
               <FormMessage />

@@ -1,3 +1,4 @@
+
 'use client';
 
 import { LoginForm } from "@/components/auth/login-form";
@@ -134,7 +135,7 @@ export default function LoginPage() {
                 <span className="w-full border-t border-white/20" />
               </div>
               <div className="relative flex justify-center text-xs uppercase">
-                <span className="bg-white/10 px-2 text-white/80">
+                <span className="bg-transparent px-2 text-white/80 backdrop-blur-sm">
                   or continue with
                 </span>
               </div>
