@@ -17,7 +17,7 @@ export default {
     },
     extend: {
       fontFamily: {
-        sans: ['"Inter"', 'sans-serif'],
+        sans: ["var(--font-titillium-web)", "sans-serif"],
         headline: ["var(--font-bebas-neue)", "sans-serif"],
         code: ['monospace'],
       },
