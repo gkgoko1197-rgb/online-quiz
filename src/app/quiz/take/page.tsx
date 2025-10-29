@@ -1,6 +1,4 @@
 
-'use server';
-
 import { createQuiz } from "@/lib/actions";
 import { QuizSession } from "@/components/quiz/quiz-session";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
@@ -47,7 +45,8 @@ function LoadingState() {
 }
 
 
-function QuizComponentInternal({ data, quizParams }: { data: { quiz: Quiz } | null, quizParams: any }) {
+function QuizComponent({ data, quizParams }: { data: { quiz: Quiz } | null, quizParams: any }) {
+  'use client';
   const { t } = useTranslation();
   const { hideLoading } = useLoading();
 
@@ -89,11 +88,6 @@ function QuizComponentInternal({ data, quizParams }: { data: { quiz: Quiz } | nu
   );
 }
 
-function QuizClientWrapper(props: { data: { quiz: Quiz } | null, quizParams: any }) {
-    'use client';
-    return <QuizComponentInternal {...props} />;
-}
-
 
 async function QuizGenerator({ searchParams }: { searchParams: { [key: string]: string | string[] | undefined } }) {
   const quizParams = {
@@ -105,7 +99,7 @@ async function QuizGenerator({ searchParams }: { searchParams: { [key: string]: 
 
   const data = await createQuiz(quizParams);
   
-  return <QuizClientWrapper data={data} quizParams={quizParams} />;
+  return <QuizComponent data={data} quizParams={quizParams} />;
 }
 
 export default function TakeQuizPage({
