@@ -6,9 +6,7 @@ import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { PieChart, Pie, Cell, ResponsiveContainer, Tooltip, Label } from "recharts";
-import { Linkedin, Twitter, Facebook, Repeat, Lightbulb } from "lucide-react";
-import { getAdaptiveDifficulty } from "@/lib/actions";
-import { Skeleton } from "../ui/skeleton";
+import { Linkedin, Twitter, Facebook, Repeat } from "lucide-react";
 import type { QuizHistory } from "@/lib/types";
 import { useTranslation } from "@/hooks/use-translation";
 
@@ -20,16 +18,9 @@ type ResultsDisplayProps = {
   timeTaken: number;
 };
 
-type AdaptiveDifficultyResult = {
-  adjustedDifficulty: 'easy' | 'medium' | 'hard';
-  reason: string;
-} | null;
-
 const COLORS = ['hsl(var(--chart-1))', 'hsl(var(--muted))'];
 
 export function ResultsDisplay({ score, total, topic, difficulty, timeTaken }: ResultsDisplayProps) {
-  const [adaptiveResult, setAdaptiveResult] = useState<AdaptiveDifficultyResult>(null);
-  const [isLoading, setIsLoading] = useState(true);
   const [shareUrl, setShareUrl] = useState("");
   const { t } = useTranslation();
 
@@ -57,15 +48,6 @@ export function ResultsDisplay({ score, total, topic, difficulty, timeTaken }: R
         console.error("Failed to save quiz history to localStorage", error);
       }
     }
-    
-    getAdaptiveDifficulty({
-      userPerformance: total > 0 ? score / total : 0,
-      topic,
-      difficulty,
-    }).then(result => {
-      setAdaptiveResult(result);
-      setIsLoading(false);
-    });
   }, [score, total, topic, difficulty, timeTaken]);
 
   const percentage = total > 0 ? Math.round((score / total) * 100) : 0;
@@ -133,28 +115,6 @@ export function ResultsDisplay({ score, total, topic, difficulty, timeTaken }: R
               </PieChart>
             </ResponsiveContainer>
           </div>
-
-          {isLoading ? (
-            <Card className="bg-muted/50">
-                <CardHeader className="flex flex-row items-center gap-4 space-y-0">
-                    <Skeleton className="h-8 w-8 rounded-full" />
-                    <Skeleton className="h-6 flex-1" />
-                </CardHeader>
-                <CardContent>
-                    <Skeleton className="h-4 w-3/4" />
-                </CardContent>
-            </Card>
-          ) : adaptiveResult && (
-            <Card className="bg-accent/10 border-accent/50">
-              <CardHeader className="flex flex-row items-center gap-3 space-y-0">
-                <Lightbulb className="h-6 w-6 text-accent" />
-                <CardTitle className="text-accent text-lg">{t('results.adaptive.title')}</CardTitle>
-              </CardHeader>
-              <CardContent className="text-left">
-                <p>{adaptiveResult.reason} {t('results.adaptive.suggestion', { difficulty: t(`difficulties.${adaptiveResult.adjustedDifficulty}`) })}</p>
-              </CardContent>
-            </Card>
-          )}
 
           <div>
             <h3 className="text-lg font-semibold mb-2">{t('results.share.title')}</h3>

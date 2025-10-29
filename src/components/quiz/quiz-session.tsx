@@ -32,7 +32,8 @@ export function QuizSession({ quiz, topic, difficulty }: QuizSessionProps) {
   useEffect(() => {
     hideLoading();
     setStartTime(Date.now());
-  }, [hideLoading]);
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   const currentQuestion: Question = quiz[currentQuestionIndex];
   const progress = ((currentQuestionIndex + 1) / quiz.length) * 100;
@@ -50,12 +51,11 @@ export function QuizSession({ quiz, topic, difficulty }: QuizSessionProps) {
   };
 
   const handleNext = () => {
-    setIsAnswered(false);
-    setSelectedAnswer(null);
     if (currentQuestionIndex < quiz.length - 1) {
       setCurrentQuestionIndex(currentQuestionIndex + 1);
+      setIsAnswered(false);
+      setSelectedAnswer(null);
     } else {
-      // Last question, so submit
       handleSubmit();
     }
   };
@@ -89,7 +89,7 @@ export function QuizSession({ quiz, topic, difficulty }: QuizSessionProps) {
       </div>
 
       <div className="mb-4 space-y-2">
-        <p className="text-sm text-muted-foreground">Current Question: {currentQuestionIndex + 1} / Total Questions: {quiz.length}</p>
+        <p className="text-sm text-muted-foreground">{t('quizSession.progress', { current: currentQuestionIndex + 1, total: quiz.length })}</p>
         <Progress value={progress} />
       </div>
 
