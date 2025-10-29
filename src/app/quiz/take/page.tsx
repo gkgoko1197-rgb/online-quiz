@@ -1,3 +1,4 @@
+
 import { createQuiz } from "@/lib/actions";
 import { QuizSession } from "@/components/quiz/quiz-session";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
@@ -11,8 +12,14 @@ import { useTranslation } from "@/hooks/use-translation";
 
 function LoadingState() {
     return (
-        <>
-            <Header />
+        <div className="flex flex-col min-h-screen">
+            <header className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
+                <div className="container flex h-16 items-center">
+                    <Skeleton className="h-8 w-24" />
+                    <div className="flex-1" />
+                    <Skeleton className="h-8 w-8 rounded-full" />
+                </div>
+            </header>
             <main>
                 <div className="container mx-auto max-w-3xl px-4 py-8 md:py-12">
                     <div className="space-y-4 mb-8">
@@ -31,7 +38,7 @@ function LoadingState() {
                     </div>
                 </div>
             </main>
-        </>
+        </div>
     )
 }
 
@@ -46,7 +53,7 @@ function ErrorAlert() {
             {t('takeQuiz.error.description')}
             <div className="mt-4">
                 <Button asChild>
-                    <Link href="/quiz/create">{t('takeQuiz.error.goBack')}</Link>
+                    <Link href="/home">{t('takeQuiz.error.goBack')}</Link>
                 </Button>
             </div>
             </AlertDescription>
@@ -66,13 +73,25 @@ async function QuizGenerator({ searchParams }: { searchParams: { [key: string]: 
 
   if (!data || !data.quiz) {
     return (
-        <div className="container mx-auto max-w-3xl px-4 py-8 md:py-12">
-           <ErrorAlert />
-        </div>
+        <>
+            <Header />
+            <main>
+                <div className="container mx-auto max-w-3xl px-4 py-8 md:py-12">
+                <ErrorAlert />
+                </div>
+            </main>
+        </>
     );
   }
   
-  return <QuizSession quiz={data.quiz} topic={quizParams.topic} difficulty={quizParams.difficulty} />;
+  return (
+    <>
+        <Header />
+        <main>
+            <QuizSession quiz={data.quiz} topic={quizParams.topic} difficulty={quizParams.difficulty} />
+        </main>
+    </>
+  );
 }
 
 export default function TakeQuizPage({
@@ -87,13 +106,8 @@ export default function TakeQuizPage({
 }) {
   
   return (
-    <>
-      <Header />
-      <main>
-        <Suspense fallback={<LoadingState />}>
-            <QuizGenerator searchParams={searchParams} />
-        </Suspense>
-      </main>
-    </>
+    <Suspense fallback={<LoadingState />}>
+        <QuizGenerator searchParams={searchParams} />
+    </Suspense>
   );
 }

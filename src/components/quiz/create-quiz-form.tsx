@@ -88,14 +88,12 @@ export function CreateQuizForm({ defaultTopic, defaultType }: CreateQuizFormProp
 
   function onSubmit(values: z.infer<typeof formSchema>) {
     setIsSubmitting(true);
-
     const params = new URLSearchParams({
       topic: values.topic,
       difficulty: values.difficulty,
       numberOfQuestions: values.numberOfQuestions.toString(),
       questionTypes: values.questionTypes.join(','),
     });
-    
     setOpen(false);
     router.push(`/quiz/take?${params.toString()}`);
   }
