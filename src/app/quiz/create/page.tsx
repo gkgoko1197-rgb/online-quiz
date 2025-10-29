@@ -13,10 +13,13 @@ export default function CreateQuizPage() {
 
   useEffect(() => {
     const topic = searchParams.get('topic');
+    // Open the sheet, and then navigate back to the previous page (home).
+    // The sheet will remain open over the home page.
     setOpen(true, undefined, topic || undefined);
     router.back(); 
   }, [router, setOpen, searchParams]);
 
+  // This content will be briefly visible while the router navigates back.
   return (
     <>
       <Header />

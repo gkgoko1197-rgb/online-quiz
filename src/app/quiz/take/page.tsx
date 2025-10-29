@@ -1,5 +1,3 @@
-
-
 import { createQuiz } from "@/lib/actions";
 import { QuizSession } from "@/components/quiz/quiz-session";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
@@ -89,12 +87,13 @@ export default function TakeQuizPage({
 }) {
   
   return (
-    <Suspense fallback={<LoadingState />}>
-        <Header />
-        <main>
+    <>
+      <Header />
+      <main>
+        <Suspense fallback={<LoadingState />}>
             <QuizGenerator searchParams={searchParams} />
-        </main>
-    </Suspense>
+        </Suspense>
+      </main>
+    </>
   );
 }
-
