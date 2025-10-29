@@ -30,6 +30,8 @@ import { Badge } from "../ui/badge";
 import { useQuizCreation } from "../quiz-creation-provider";
 import { useTranslation } from "@/hooks/use-translation";
 import { useLoading } from "../loading-provider";
+import Image from "next/image";
+import placeholderImages from "@/lib/placeholder-images.json";
 
 const questionTypes = [
   { id: 'multiple-choice', label: 'Multiple Choice' },
@@ -52,6 +54,8 @@ type CreateQuizFormProps = {
   defaultTopic?: string;
   defaultType?: string;
 }
+
+const createImage = placeholderImages.createQuiz;
 
 export function CreateQuizForm({ defaultTopic, defaultType }: CreateQuizFormProps) {
   const router = useRouter();
@@ -99,10 +103,8 @@ export function CreateQuizForm({ defaultTopic, defaultType }: CreateQuizFormProp
     });
     setOpen(false);
     
-    // We show the loader for a brief moment to indicate navigation is happening
     setTimeout(() => {
         router.push(`/quiz/take?${params.toString()}`);
-        // No need to hide loading here, it will be hidden by the quiz page
     }, 500);
   }
 
@@ -132,6 +134,16 @@ export function CreateQuizForm({ defaultTopic, defaultType }: CreateQuizFormProp
     <Card className="border-none shadow-none">
       <Form {...form}>
         <form onSubmit={form.handleSubmit(onSubmit)}>
+          <div className="mb-4 rounded-lg overflow-hidden">
+            <Image
+              src={createImage.imageUrl}
+              alt={createImage.description}
+              width={600}
+              height={200}
+              className="object-cover w-full h-32"
+              data-ai-hint={createImage.imageHint}
+            />
+          </div>
           <CardContent className="space-y-6 p-0">
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <FormField

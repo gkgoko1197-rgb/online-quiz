@@ -17,6 +17,12 @@
     "imageUrl": "https://images.unsplash.com/photo-1512314889357-e157c22f938d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHx0aGlua2luZ3xlbnwwfHx8fDE3NjE2Njg4ODd8MA&ixlib=rb-4.1.0&q=80&w=1080",
     "imageHint": "personality abstract"
   },
+  "createQuiz": {
+    "id": "createQuiz",
+    "description": "A person writing on a notepad, symbolizing quiz creation.",
+    "imageUrl": "https://picsum.photos/seed/create-quiz/600/200",
+    "imageHint": "writing ideas"
+  },
   "certificate": {
     "id": "certificate",
     "description": "A golden medal for a certificate.",
