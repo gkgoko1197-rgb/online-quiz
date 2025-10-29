@@ -211,11 +211,11 @@
     "hard": "Difícil"
   },
   "quizSession": {
-    "title": "Cuestionario de {topic}",
+    "title": "{topic}",
     "difficulty": "Dificultad",
-    "progress": "Pregunta {current} de {total}",
+    "progress": "Pregunta Actual: {current} / Preguntas Totales: {total}",
     "correct": "¡Correcto!",
-    "incorrect": "La respuesta correcta es: {answer}",
+    "incorrect": "Respuesta Correcta: {answer}",
     "endQuiz": {
       "button": "Terminar Cuestionario",
       "title": "¿Estás seguro?",
@@ -251,6 +251,7 @@
     "newQuiz": "Realizar Otro Cuestionario"
   },
   "takeQuiz": {
+    "loading": "Generando tu cuestionario...",
     "error": {
       "title": "Error al Generar el Cuestionario",
       "description": "No pudimos generar un cuestionario con las opciones especificadas. Por favor, inténtelo de nuevo o ajuste su configuración.",

@@ -197,11 +197,11 @@
     "hard": "難しい"
   },
   "quizSession": {
-    "title": "{topic} クイズ",
+    "title": "{topic}",
     "difficulty": "難易度",
-    "progress": "質問 {current}/{total}",
+    "progress": "現在の質問：{current} / 合計質問数：{total}",
     "correct": "正解！",
-    "incorrect": "正解は：{answer}",
+    "incorrect": "正解：{answer}",
     "endQuiz": {
       "button": "クイズを終了",
       "title": "よろしいですか？",
@@ -237,6 +237,7 @@
     "newQuiz": "別のクイズに挑戦"
   },
   "takeQuiz": {
+    "loading": "クイズを生成中...",
     "error": {
       "title": "クイズ生成エラー",
       "description": "指定されたオプションでクイズを生成できませんでした。もう一度試すか、設定を調整してください。",

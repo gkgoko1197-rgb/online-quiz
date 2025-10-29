@@ -211,11 +211,11 @@
     "hard": "Hard"
   },
   "quizSession": {
-    "title": "{topic} Quiz",
+    "title": "{topic}",
     "difficulty": "Difficulty",
-    "progress": "Question {current} of {total}",
+    "progress": "Current Question: {current} / Total Questions: {total}",
     "correct": "Correct!",
-    "incorrect": "The correct answer is: {answer}",
+    "incorrect": "Correct Answer: {answer}",
     "endQuiz": {
       "button": "End Quiz",
       "title": "Are you sure?",
@@ -251,6 +251,7 @@
     "newQuiz": "Take Another Quiz"
   },
   "takeQuiz": {
+    "loading": "Generating your quiz...",
     "error": {
       "title": "Error Generating Quiz",
       "description": "We couldn't generate a quiz with the specified options. Please try again or adjust your settings.",

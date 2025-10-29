@@ -220,11 +220,11 @@
     "hard": "困难"
   },
   "quizSession": {
-    "title": "{topic} 测验",
+    "title": "{topic}",
     "difficulty": "难度",
-    "progress": "问题 {current} / {total}",
+    "progress": "当前问题：{current} / 总问题数：{total}",
     "correct": "正确！",
-    "incorrect": "正确答案是：{answer}",
+    "incorrect": "正确答案：{answer}",
     "endQuiz": {
       "button": "结束测验",
       "title": "您确定吗？",
@@ -260,6 +260,7 @@
     "newQuiz": "再做一个测验"
   },
   "takeQuiz": {
+    "loading": "正在生成您的测验...",
     "error": {
       "title": "生成测验时出错",
       "description": "我们无法使用指定的选项生成测验。请重试或调整您的设置。",

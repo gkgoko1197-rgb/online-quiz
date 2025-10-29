@@ -197,11 +197,11 @@
     "hard": "Difficile"
   },
   "quizSession": {
-    "title": "Quiz sur {topic}",
+    "title": "{topic}",
     "difficulty": "Difficulté",
-    "progress": "Question {current} sur {total}",
+    "progress": "Question Actuelle : {current} / Total des Questions : {total}",
     "correct": "Correct!",
-    "incorrect": "La bonne réponse est: {answer}",
+    "incorrect": "Bonne Réponse : {answer}",
     "endQuiz": {
       "button": "Terminer le Quiz",
       "title": "Êtes-vous sûr?",
@@ -237,6 +237,7 @@
     "newQuiz": "Faire un Autre Quiz"
   },
   "takeQuiz": {
+    "loading": "Génération de votre quiz en cours...",
     "error": {
       "title": "Erreur de Génération du Quiz",
       "description": "Nous n'avons pas pu générer de quiz avec les options spécifiées. Veuillez réessayer ou ajuster vos paramètres.",
