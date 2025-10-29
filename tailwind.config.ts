@@ -17,8 +17,8 @@ export default {
     },
     extend: {
       fontFamily: {
-        sans: ["var(--font-bebas-neue)", "sans-serif"],
-        headline: ["var(--font-bebas-neue)", "sans-serif"],
+        sans: ["var(--font-bricolage-grotesque)", "sans-serif"],
+        headline: ["var(--font-bricolage-grotesque)", "sans-serif"],
         code: ['monospace'],
       },
       colors: {
