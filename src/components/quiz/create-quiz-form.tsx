@@ -96,11 +96,8 @@ export function CreateQuizForm({ defaultTopic, defaultType }: CreateQuizFormProp
       questionTypes: values.questionTypes.join(','),
     });
     
-    // Artificial delay to show loading animation
-    setTimeout(() => {
-      setOpen(false);
-      router.push(`/quiz/take?${params.toString()}`);
-    }, 5000);
+    setOpen(false);
+    router.push(`/quiz/take?${params.toString()}`);
   }
 
   const handleAddQuestionType = (typeLabel: string) => {
