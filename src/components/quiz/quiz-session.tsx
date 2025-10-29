@@ -1,4 +1,3 @@
-
 'use client';
 
 import type { Quiz, UserAnswer, Question } from "@/lib/types";
