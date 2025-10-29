@@ -11,25 +11,29 @@ import { Suspense } from "react";
 import { useTranslation } from "@/hooks/use-translation";
 
 function QuizContentSkeleton() {
+    const { t } = useTranslation();
     return (
-        <main>
-            <div className="container mx-auto max-w-3xl px-4 py-8 md:py-12">
-                <div className="space-y-4 mb-8">
-                    <Skeleton className="h-8 w-3/4" />
-                    <Skeleton className="h-6 w-1/2" />
+        <>
+            <Header />
+            <main>
+                <div className="container mx-auto max-w-3xl px-4 py-8 md:py-12">
+                    <div className="space-y-4 mb-8">
+                        <Skeleton className="h-8 w-3/4" />
+                        <Skeleton className="h-6 w-1/2" />
+                    </div>
+                    <div className="space-y-6">
+                        <Skeleton className="h-12 w-full" />
+                        <Skeleton className="h-12 w-full" />
+                        <Skeleton className="h-12 w-full" />
+                        <Skeleton className="h-12 w-full" />
+                    </div>
+                    <div className="mt-8 flex justify-between">
+                        <Skeleton className="h-10 w-24" />
+                        <Skeleton className="h-10 w-24" />
+                    </div>
                 </div>
-                <div className="space-y-6">
-                    <Skeleton className="h-12 w-full" />
-                    <Skeleton className="h-12 w-full" />
-                    <Skeleton className="h-12 w-full" />
-                    <Skeleton className="h-12 w-full" />
-                </div>
-                <div className="mt-8 flex justify-between">
-                    <Skeleton className="h-10 w-24" />
-                    <Skeleton className="h-10 w-24" />
-                </div>
-            </div>
-        </main>
+            </main>
+        </>
     )
 }
 
@@ -58,12 +62,13 @@ function ErrorState() {
     );
 }
 
-async function QuizGenerator({ searchParams }: { searchParams: { [key: string]: string | string[] | undefined } }) {
+async function QuizGenerator({ topic, difficulty, numberOfQuestions, questionTypes }: { topic: string; difficulty: 'easy' | 'medium' | 'hard'; numberOfQuestions: number; questionTypes: ('multiple-choice' | 'true/false' | 'fill-in-the-blank')[] }) {
+  
   const quizParams = {
-    topic: (searchParams.topic as string) || 'General Knowledge',
-    difficulty: (searchParams.difficulty as 'easy' | 'medium' | 'hard') || 'medium',
-    numberOfQuestions: parseInt(searchParams.numberOfQuestions as string) || 10,
-    questionTypes: ((searchParams.questionTypes as string)?.split(',') as ('multiple-choice' | 'true/false' | 'fill-in-the-blank')[]) || ['multiple-choice'],
+    topic,
+    difficulty,
+    numberOfQuestions,
+    questionTypes,
   };
 
   const data = await createQuiz(quizParams);
@@ -76,7 +81,7 @@ async function QuizGenerator({ searchParams }: { searchParams: { [key: string]: 
     <>
       <Header />
       <main>
-        <QuizSession quiz={data.quiz} topic={quizParams.topic} difficulty={quizParams.difficulty} />
+        <QuizSession quiz={data.quiz} topic={topic} difficulty={difficulty} />
       </main>
     </>
   );
@@ -87,16 +92,25 @@ export default function TakeQuizPage({
   searchParams,
 }: {
   searchParams: {
-    topic: string;
-    difficulty: 'easy' | 'medium' | 'hard';
-    numberOfQuestions: string;
-    questionTypes: string;
+    topic?: string;
+    difficulty?: 'easy' | 'medium' | 'hard';
+    numberOfQuestions?: string;
+    questionTypes?: string;
   };
 }) {
+  const topic = searchParams.topic || 'General Knowledge';
+  const difficulty = searchParams.difficulty || 'medium';
+  const numberOfQuestions = parseInt(searchParams.numberOfQuestions || '10');
+  const questionTypes = (searchParams.questionTypes?.split(',') as ('multiple-choice' | 'true/false' | 'fill-in-the-blank')[]) || ['multiple-choice'];
   
   return (
     <Suspense fallback={<QuizContentSkeleton />}>
-        <QuizGenerator searchParams={searchParams} />
+        <QuizGenerator 
+            topic={topic}
+            difficulty={difficulty}
+            numberOfQuestions={numberOfQuestions}
+            questionTypes={questionTypes}
+        />
     </Suspense>
   );
 }
