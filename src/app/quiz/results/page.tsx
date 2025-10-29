@@ -9,19 +9,13 @@ function ResultsFallback() {
 export default function ResultsPage({
     searchParams,
 }: {
-    searchParams: {
-        score: string;
-        total: string;
-        topic: string;
-        difficulty: 'easy' | 'medium' | 'hard';
-        timeTaken: string;
-    };
+    searchParams: { [key: string]: string | string[] | undefined };
 }) {
-    const score = parseInt(searchParams.score || '0');
-    const total = parseInt(searchParams.total || '0');
-    const topic = searchParams.topic || 'your quiz';
-    const difficulty = searchParams.difficulty || 'medium';
-    const timeTaken = parseInt(searchParams.timeTaken || '0');
+    const score = parseInt(searchParams.score as string || '0');
+    const total = parseInt(searchParams.total as string || '0');
+    const topic = searchParams.topic as string || 'your quiz';
+    const difficulty = (searchParams.difficulty as 'easy' | 'medium' | 'hard') || 'medium';
+    const timeTaken = parseInt(searchParams.timeTaken as string || '0');
 
     return (
         <>
