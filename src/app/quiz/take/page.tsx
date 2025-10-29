@@ -12,6 +12,7 @@ import { Header } from "@/components/header";
 import { Suspense, useEffect } from "react";
 import { useTranslation } from "@/hooks/use-translation";
 import { useLoading } from "@/components/loading-provider";
+import type { Quiz } from "@/lib/types";
 
 function LoadingState() {
     return (
@@ -63,24 +64,12 @@ function ErrorAlert() {
     )
 }
 
-async function QuizGenerator({ searchParams }: { searchParams: { [key: string]: string | string[] | undefined } }) {
+function QuizComponent({ data, quizParams }: { data: { quiz: Quiz } | null, quizParams: any }) {
   const { hideLoading } = useLoading();
 
-  const quizParams = {
-    topic: (searchParams.topic as string) || 'General Knowledge',
-    difficulty: (searchParams.difficulty as 'easy' | 'medium' | 'hard') || 'medium',
-    numberOfQuestions: parseInt(searchParams.numberOfQuestions as string) || 10,
-    questionTypes: ((searchParams.questionTypes as string)?.split(',') as ('multiple-choice' | 'true/false' | 'fill-in-the-blank')[]) || ['multiple-choice'],
-  };
-
-  let data;
-  try {
-    data = await createQuiz(quizParams);
-  } finally {
-    // This hook call is inside a component that is not a Server Component, so we must wrap it in useEffect
-    // However, since we are in an async component that is not a hook we can not use useEffect here.
-    // Instead we will have to call hideLoading from within the QuizSession component.
-  }
+  useEffect(() => {
+    hideLoading();
+  }, [hideLoading]);
   
   if (!data || !data.quiz) {
     return (
@@ -105,6 +94,19 @@ async function QuizGenerator({ searchParams }: { searchParams: { [key: string]: 
   );
 }
 
+async function QuizGenerator({ searchParams }: { searchParams: { [key: string]: string | string[] | undefined } }) {
+  const quizParams = {
+    topic: (searchParams.topic as string) || 'General Knowledge',
+    difficulty: (searchParams.difficulty as 'easy' | 'medium' | 'hard') || 'medium',
+    numberOfQuestions: parseInt(searchParams.numberOfQuestions as string) || 10,
+    questionTypes: ((searchParams.questionTypes as string)?.split(',') as ('multiple-choice' | 'true/false' | 'fill-in-the-blank')[]) || ['multiple-choice'],
+  };
+
+  const data = await createQuiz(quizParams);
+  
+  return <QuizComponent data={data} quizParams={quizParams} />;
+}
+
 export default function TakeQuizPage({
   searchParams,
 }: {
@@ -117,7 +119,7 @@ export default function TakeQuizPage({
 }) {
   
   return (
-    <Suspense fallback={null}>
+    <Suspense fallback={<LoadingState />}>
         <QuizGenerator searchParams={searchParams} />
     </Suspense>
   );
