@@ -10,6 +10,7 @@ import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, AlertDialogTrigger } from "@/components/ui/alert-dialog";
 import { CheckCircle, XCircle } from "lucide-react";
 import { useTranslation } from "@/hooks/use-translation";
+import { useLoading } from "../loading-provider";
 
 type QuizSessionProps = {
   quiz: Quiz;
@@ -19,6 +20,7 @@ type QuizSessionProps = {
 
 export function QuizSession({ quiz, topic, difficulty }: QuizSessionProps) {
   const router = useRouter();
+  const { hideLoading } = useLoading();
   const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0);
   const [userAnswers, setUserAnswers] = useState<UserAnswer[]>([]);
   const [isAnswered, setIsAnswered] = useState(false);
@@ -28,7 +30,8 @@ export function QuizSession({ quiz, topic, difficulty }: QuizSessionProps) {
 
   useEffect(() => {
     setStartTime(Date.now());
-  }, []);
+    hideLoading();
+  }, [hideLoading]);
 
   const currentQuestion: Question = quiz[currentQuestionIndex];
   const progress = ((currentQuestionIndex + 1) / quiz.length) * 100;

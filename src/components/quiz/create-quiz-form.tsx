@@ -29,6 +29,7 @@ import { useState, useRef, useEffect } from "react";
 import { Badge } from "../ui/badge";
 import { useQuizCreation } from "../quiz-creation-provider";
 import { useTranslation } from "@/hooks/use-translation";
+import { useLoading } from "../loading-provider";
 
 const questionTypes = [
   { id: 'multiple-choice', label: 'Multiple Choice' },
@@ -55,6 +56,7 @@ type CreateQuizFormProps = {
 export function CreateQuizForm({ defaultTopic, defaultType }: CreateQuizFormProps) {
   const router = useRouter();
   const { setOpen } = useQuizCreation();
+  const { showLoading } = useLoading();
   const searchParams = useSearchParams();
   const [numQuestions, setNumQuestions] = useState(10);
   const [questionTypeInput, setQuestionTypeInput] = useState("");
@@ -88,6 +90,7 @@ export function CreateQuizForm({ defaultTopic, defaultType }: CreateQuizFormProp
 
   function onSubmit(values: z.infer<typeof formSchema>) {
     setIsSubmitting(true);
+    showLoading();
     const params = new URLSearchParams({
       topic: values.topic,
       difficulty: values.difficulty,

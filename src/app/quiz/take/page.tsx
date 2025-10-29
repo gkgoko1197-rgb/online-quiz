@@ -1,4 +1,6 @@
 
+'use client';
+
 import { createQuiz } from "@/lib/actions";
 import { QuizSession } from "@/components/quiz/quiz-session";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
@@ -7,8 +9,9 @@ import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Header } from "@/components/header";
-import { Suspense } from "react";
+import { Suspense, useEffect } from "react";
 import { useTranslation } from "@/hooks/use-translation";
+import { useLoading } from "@/components/loading-provider";
 
 function LoadingState() {
     return (
@@ -42,7 +45,6 @@ function LoadingState() {
     )
 }
 
-// We need a client component to use the translation hook
 function ErrorAlert() {
     const { t } = useTranslation();
     return (
@@ -62,6 +64,8 @@ function ErrorAlert() {
 }
 
 async function QuizGenerator({ searchParams }: { searchParams: { [key: string]: string | string[] | undefined } }) {
+  const { hideLoading } = useLoading();
+
   const quizParams = {
     topic: (searchParams.topic as string) || 'General Knowledge',
     difficulty: (searchParams.difficulty as 'easy' | 'medium' | 'hard') || 'medium',
@@ -69,8 +73,15 @@ async function QuizGenerator({ searchParams }: { searchParams: { [key: string]: 
     questionTypes: ((searchParams.questionTypes as string)?.split(',') as ('multiple-choice' | 'true/false' | 'fill-in-the-blank')[]) || ['multiple-choice'],
   };
 
-  const data = await createQuiz(quizParams);
-
+  let data;
+  try {
+    data = await createQuiz(quizParams);
+  } finally {
+    // This hook call is inside a component that is not a Server Component, so we must wrap it in useEffect
+    // However, since we are in an async component that is not a hook we can not use useEffect here.
+    // Instead we will have to call hideLoading from within the QuizSession component.
+  }
+  
   if (!data || !data.quiz) {
     return (
         <>
@@ -106,7 +117,7 @@ export default function TakeQuizPage({
 }) {
   
   return (
-    <Suspense fallback={<LoadingState />}>
+    <Suspense fallback={null}>
         <QuizGenerator searchParams={searchParams} />
     </Suspense>
   );

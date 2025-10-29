@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Bricolage_Grotesque } from "next/font/google";
+import { Bebas_Neue } from "next/font/google";
 import "./globals.css";
 import { Toaster } from "@/components/ui/toaster";
 import { cn } from "@/lib/utils";
@@ -8,11 +8,12 @@ import { LanguageProvider } from "@/components/language-provider";
 import { QuizCreationProvider } from "@/components/quiz-creation-provider";
 import { CreateQuizSheet } from "@/components/quiz/create-quiz-sheet";
 import { UserProvider } from "@/components/user-provider";
+import { LoadingProvider } from "@/components/loading-provider";
 
-const bricolageGrotesque = Bricolage_Grotesque({
+const bebasNeue = Bebas_Neue({
   subsets: ["latin"],
-  weight: ["400", "600", "700"],
-  variable: "--font-bricolage-grotesque",
+  weight: ["400"],
+  variable: "--font-bebas-neue",
 });
 
 
@@ -36,7 +37,7 @@ export default function RootLayout({
       <body
         className={cn(
           "min-h-screen bg-background font-sans antialiased",
-          bricolageGrotesque.variable
+          bebasNeue.variable
         )}
       >
         <ThemeProvider
@@ -48,13 +49,15 @@ export default function RootLayout({
         >
           <LanguageProvider>
             <UserProvider>
-              <QuizCreationProvider>
-                <div className="relative flex min-h-screen flex-col">
-                  {children}
-                </div>
-                <CreateQuizSheet />
-                <Toaster />
-              </QuizCreationProvider>
+              <LoadingProvider>
+                <QuizCreationProvider>
+                  <div className="relative flex min-h-screen flex-col">
+                    {children}
+                  </div>
+                  <CreateQuizSheet />
+                  <Toaster />
+                </QuizCreationProvider>
+              </LoadingProvider>
             </UserProvider>
           </LanguageProvider>
         </ThemeProvider>
