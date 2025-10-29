@@ -1,3 +1,4 @@
+
 'use client';
 
 import type { Quiz, UserAnswer, Question } from "@/lib/types";
@@ -88,7 +89,7 @@ export function QuizSession({ quiz, topic, difficulty }: QuizSessionProps) {
       </div>
 
       <div className="mb-4 space-y-2">
-        <p className="text-sm text-muted-foreground">{t('quizSession.progress', { current: currentQuestionIndex + 1, total: quiz.length })}</p>
+        <p className="text-sm text-muted-foreground">Current Question: {currentQuestionIndex + 1} / Total Questions: {quiz.length}</p>
         <Progress value={progress} />
       </div>
 
