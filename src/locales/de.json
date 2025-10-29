@@ -53,15 +53,15 @@
     "items": [
       {
         "question": "Wie fange ich mit dem Quiz Maker an?",
-        "answer": "Der schnellste Weg, ein Quiz mit QuizMe zu erstellen, besteht darin, unsere KI zu bitten, es für Sie zu tun. Alternativ können Sie ein geprüftes, gebrauchsfertiges Quiz aus unserer Bibliothek mit über 100.000 bewerteten und Persönlichkeitsquizzen und Hunderten von professionell gestalteten Fähigkeitsbewertungen auswählen. Sobald Sie ein Quiz ausgewählt haben, können Sie es an Ihre Anforderungen anpassen, indem Sie Fragen hinzufügen oder löschen, das Erscheinungsbild personalisieren und die Quizeinstellungen konfigurieren. Mit unserem Online-Quizgenerator können Sie auch Ihre eigenen Quizze von Grund auf neu erstellen, indem Sie eine riesige Fragendatenbank mit über einer Million fertigen Fragen verwenden."
+        "answer": "Der schnellste Weg, ein Quiz mit Quizmooo zu erstellen, besteht darin, unsere KI zu bitten, es für Sie zu tun. Alternativ können Sie ein geprüftes, gebrauchsfertiges Quiz aus unserer Bibliothek mit über 100.000 bewerteten und Persönlichkeitsquizzen und Hunderten von professionell gestalteten Fähigkeitsbewertungen auswählen. Sobald Sie ein Quiz ausgewählt haben, können Sie es an Ihre Anforderungen anpassen, indem Sie Fragen hinzufügen oder löschen, das Erscheinungsbild personalisieren und die Quizeinstellungen konfigurieren. Mit unserem Online-Quizgenerator können Sie auch Ihre eigenen Quizze von Grund auf neu erstellen, indem Sie eine riesige Fragendatenbank mit über einer Million fertigen Fragen verwenden."
       },
       {
         "question": "Wie sichere ich meine Quizze und Prüfungen?",
         "answer": "Sie können sichere Quizze und Prüfungen mit einer Vielzahl von Funktionen erstellen, darunter Passwortschutz, Zeitlimits und Fragenrandomisierung. Wir bieten auch erweiterte Proctoring-Optionen an, um die Integrität Ihrer Bewertungen zu gewährleisten."
       },
       {
-        "question": "Welche Art von Kundensupport und Schulung wird mit QuizMe angeboten?",
-        "answer": "Wir bieten umfassenden Kundensupport per E-Mail, Live-Chat und Telefon. Darüber hinaus bieten wir eine umfangreiche Dokumentation, Video-Tutorials und Webinare an, damit Sie das Beste aus QuizMe herausholen können. Für Unternehmenskunden bieten wir auch dedizierte Account Manager und personalisierte Schulungen an."
+        "question": "Welche Art von Kundensupport und Schulung wird mit Quizmooo angeboten?",
+        "answer": "Wir bieten umfassenden Kundensupport per E-Mail, Live-Chat und Telefon. Darüber hinaus bieten wir eine umfangreiche Dokumentation, Video-Tutorials und Webinare an, damit Sie das Beste aus Quizmooo herausholen können. Für Unternehmenskunden bieten wir auch dedizierte Account Manager und personalisierte Schulungen an."
       }
     ]
   },
@@ -89,7 +89,7 @@
       "items": ["Über uns", "Kontakt", "Karriere"]
     },
     "legal": {
-      "copyright": "© {year} QuizMe. Alle Rechte vorbehalten.",
+      "copyright": "© {year} Quizmooo. Alle Rechte vorbehalten.",
       "privacy": "Datenschutz-Bestimmungen",
       "terms": "Nutzungsbedingungen"
     }
@@ -128,7 +128,7 @@
     "logout": "Abmelden"
   },
   "login": {
-    "title": "Willkommen bei QuizMe",
+    "title": "Willkommen bei Quizmooo",
     "description": "Melden Sie sich an, um Ihren Fortschritt zu verfolgen und Ihre Quizze zu verwalten.",
     "cta": "Mit Google anmelden"
   },
@@ -199,7 +199,7 @@
   "quizSession": {
     "title": "{topic}",
     "difficulty": "Schwierigkeit",
-    "progress": "Aktuelle Frage: {current} / Gesamtfragen: {total}",
+    "progress": "Frage {current} von {total}",
     "correct": "Richtig!",
     "incorrect": "Richtige Antwort: {answer}",
     "endQuiz": {
@@ -226,13 +226,9 @@
       "correct": "Richtig",
       "incorrect": "Falsch"
     },
-    "adaptive": {
-      "title": "Adaptiver Vorschlag",
-      "suggestion": "Für Ihr nächstes Quiz zu diesem Thema empfehlen wir die Schwierigkeitsstufe {difficulty}."
-    },
     "share": {
       "title": "Teilen Sie Ihre Ergebnisse",
-      "text": "Ich habe {score}/{total} bei einem {topic}-Quiz auf QuizMe erreicht!"
+      "text": "Ich habe {score}/{total} bei einem {topic}-Quiz auf Quizmooo erreicht!"
     },
     "newQuiz": "Ein weiteres Quiz machen"
   },

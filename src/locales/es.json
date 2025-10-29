@@ -53,15 +53,15 @@
     "items": [
       {
         "question": "¿Cómo empiezo con Quiz Maker?",
-        "answer": "La forma más rápida de crear un cuestionario con QuizMe es pedirle a nuestra IA que lo haga por usted. Alternativamente, puede elegir un cuestionario probado y listo para usar de nuestra biblioteca con más de 100,000 cuestionarios de personalidad y puntuados y cientos de evaluaciones de habilidades diseñadas profesionalmente. Una vez que haya elegido un cuestionario, puede personalizarlo para que se adapte a sus requisitos agregando o eliminando preguntas, personalizando la apariencia y configurando los ajustes del cuestionario. Con nuestro generador de cuestionarios en línea, también puede crear sus propios cuestionarios desde cero utilizando un banco masivo de preguntas con más de un millón de preguntas listas."
+        "answer": "La forma más rápida de crear un cuestionario con Quizmooo es pedirle a nuestra IA que lo haga por usted. Alternativamente, puede elegir un cuestionario probado y listo para usar de nuestra biblioteca con más de 100,000 cuestionarios de personalidad y puntuados y cientos de evaluaciones de habilidades diseñadas profesionalmente. Una vez que haya elegido un cuestionario, puede personalizarlo para que se adapte a sus requisitos agregando o eliminando preguntas, personalizando la apariencia y configurando los ajustes del cuestionario. Con nuestro generador de cuestionarios en línea, también puede crear sus propios cuestionarios desde cero utilizando un banco masivo de preguntas con más de un millón de preguntas listas."
       },
       {
         "question": "¿Cómo aseguro mis cuestionarios y exámenes?",
         "answer": "Puede crear cuestionarios y exámenes seguros utilizando una variedad de funciones, que incluyen protección con contraseña, límites de tiempo y aleatorización de preguntas. También ofrecemos opciones avanzadas de supervisión para garantizar la integridad de sus evaluaciones."
       },
       {
-        "question": "¿Qué tipo de soporte al cliente y capacitación se proporciona con QuizMe?",
-        "answer": "Ofrecemos soporte al cliente integral a través de correo electrónico, chat en vivo y teléfono. Además, proporcionamos una amplia documentación, tutoriales en video y seminarios web para ayudarlo a aprovechar al máximo QuizMe. Para clientes empresariales, también ofrecemos gerentes de cuenta dedicados y sesiones de capacitación personalizadas."
+        "question": "¿Qué tipo de soporte al cliente y capacitación se proporciona con Quizmooo?",
+        "answer": "Ofrecemos soporte al cliente integral a través de correo electrónico, chat en vivo y teléfono. Además, proporcionamos una amplia documentación, tutoriales en video y seminarios web para ayudarlo a aprovechar al máximo Quizmooo. Para clientes empresariales, también ofrecemos gerentes de cuenta dedicados y sesiones de capacitación personalizadas."
       }
     ]
   },
@@ -103,7 +103,7 @@
       ]
     },
     "legal": {
-      "copyright": "© {year} QuizMe. Todos los derechos reservados.",
+      "copyright": "© {year} Quizmooo. Todos los derechos reservados.",
       "privacy": "Política de Privacidad",
       "terms": "Términos de Servicio"
     }
@@ -142,7 +142,7 @@
     "logout": "Cerrar Sesión"
   },
   "login": {
-    "title": "Bienvenido a QuizMe",
+    "title": "Bienvenido a Quizmooo",
     "description": "Inicia sesión para seguir tu progreso y gestionar tus cuestionarios.",
     "cta": "Iniciar sesión con Google"
   },
@@ -213,7 +213,7 @@
   "quizSession": {
     "title": "{topic}",
     "difficulty": "Dificultad",
-    "progress": "Pregunta Actual: {current} / Preguntas Totales: {total}",
+    "progress": "Pregunta {current} de {total}",
     "correct": "¡Correcto!",
     "incorrect": "Respuesta Correcta: {answer}",
     "endQuiz": {
@@ -240,13 +240,9 @@
       "correct": "Correctas",
       "incorrect": "Incorrectas"
     },
-    "adaptive": {
-      "title": "Sugerencia Adaptativa",
-      "suggestion": "Para tu próximo cuestionario sobre este tema, te sugerimos probar la dificultad {difficulty}."
-    },
     "share": {
       "title": "Comparte Tus Resultados",
-      "text": "¡Obtuve {score}/{total} en un cuestionario de {topic} en QuizMe!"
+      "text": "¡Obtuve {score}/{total} en un cuestionario de {topic} en Quizmooo!"
     },
     "newQuiz": "Realizar Otro Cuestionario"
   },

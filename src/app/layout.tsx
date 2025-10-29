@@ -18,7 +18,7 @@ const bebasNeue = Bebas_Neue({
 
 
 export const metadata: Metadata = {
-  title: "QuizMe - Your Ultimate Quiz Companion",
+  title: "Quizmooo - Your Ultimate Quiz Companion",
   description: "Generate and take quizzes on any topic, track your progress, and challenge yourself with adaptive difficulty.",
   icons: {
     icon: "/favicon.ico",

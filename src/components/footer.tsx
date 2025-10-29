@@ -21,7 +21,7 @@ export function Footer() {
                         <Link href="/home" className="flex items-center space-x-2 mb-4">
                             <BrainCircuit className="h-8 w-8 text-black" />
                             <span className="font-bold text-2xl text-black">
-                                QuizMe
+                                Quizmooo
                             </span>
                         </Link>
                         <p className="text-gray-500 text-sm mb-4">

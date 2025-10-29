@@ -53,15 +53,15 @@
     "items": [
       {
         "question": "How do I get started with Quiz Maker?",
-        "answer": "The fastest way to create a quiz with QuizMe is asking our AI to do it for you. Alternatively, you can pick a vetted, ready-to-use quiz from our library featuring 100,000+ scored & personality quizzes and hundreds of professionally designed skill assessments. Once you've chosen a quiz, you can customize it to suit your requirements by adding or deleting questions, personalizing the look & feel, and configuring quiz settings. With our online quiz generator, you can also create your own quizzes from scratch using a massive question bank with over a million ready questions."
+        "answer": "The fastest way to create a quiz with Quizmooo is asking our AI to do it for you. Alternatively, you can pick a vetted, ready-to-use quiz from our library featuring 100,000+ scored & personality quizzes and hundreds of professionally designed skill assessments. Once you've chosen a quiz, you can customize it to suit your requirements by adding or deleting questions, personalizing the look & feel, and configuring quiz settings. With our online quiz generator, you can also create your own quizzes from scratch using a massive question bank with over a million ready questions."
       },
       {
         "question": "How do I secure my quizzes and exams?",
         "answer": "You can create secure quizzes and exams using a variety of features, including password protection, time limits, and question randomization. We also offer advanced proctoring options to ensure the integrity of your assessments."
       },
       {
-        "question": "What kind of customer support and training is provided with QuizMe?",
-        "answer": "We offer comprehensive customer support through email, live chat, and phone. Additionally, we provide extensive documentation, video tutorials, and webinars to help you get the most out of QuizMe. For enterprise customers, we also offer dedicated account managers and personalized training sessions."
+        "question": "What kind of customer support and training is provided with Quizmooo?",
+        "answer": "We offer comprehensive customer support through email, live chat, and phone. Additionally, we provide extensive documentation, video tutorials, and webinars to help you get the most out of Quizmooo. For enterprise customers, we also offer dedicated account managers and personalized training sessions."
       }
     ]
   },
@@ -103,7 +103,7 @@
       ]
     },
     "legal": {
-      "copyright": "© {year} QuizMe. All rights reserved.",
+      "copyright": "© {year} Quizmooo. All rights reserved.",
       "privacy": "Privacy Policy",
       "terms": "Terms of Service"
     }
@@ -142,7 +142,7 @@
     "logout": "Logout"
   },
   "login": {
-    "title": "Welcome to QuizMe",
+    "title": "Welcome to Quizmooo",
     "description": "Sign in to track your progress and manage your quizzes.",
     "cta": "Sign in with Google"
   },
@@ -213,7 +213,7 @@
   "quizSession": {
     "title": "{topic}",
     "difficulty": "Difficulty",
-    "progress": "Current Question: {current} / Total Questions: {total}",
+    "progress": "Question {current} of {total}",
     "correct": "Correct!",
     "incorrect": "Correct Answer: {answer}",
     "endQuiz": {
@@ -240,13 +240,9 @@
       "correct": "Correct",
       "incorrect": "Incorrect"
     },
-    "adaptive": {
-      "title": "Adaptive Suggestion",
-      "suggestion": "For your next quiz on this topic, we suggest trying the {difficulty} difficulty."
-    },
     "share": {
       "title": "Share Your Results",
-      "text": "I scored {score}/{total} on a {topic} quiz on QuizMe!"
+      "text": "I scored {score}/{total} on a {topic} quiz on Quizmooo!"
     },
     "newQuiz": "Take Another Quiz"
   },

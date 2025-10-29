@@ -53,15 +53,15 @@
     "items": [
       {
         "question": "Comment démarrer avec Quiz Maker?",
-        "answer": "La façon la plus rapide de créer un quiz avec QuizMe est de demander à notre IA de le faire pour vous. Alternativement, vous pouvez choisir un quiz vérifié et prêt à l'emploi dans notre bibliothèque contenant plus de 100 000 quiz notés et de personnalité et des centaines d'évaluations de compétences conçues par des professionnels. Une fois que vous avez choisi un quiz, vous pouvez le personnaliser pour l'adapter à vos besoins en ajoutant ou en supprimant des questions, en personnalisant l'apparence et en configurant les paramètres du quiz. Avec notre générateur de quiz en ligne, vous pouvez également créer vos propres quiz à partir de zéro en utilisant une banque de questions massive avec plus d'un million de questions prêtes."
+        "answer": "La façon la plus rapide de créer un quiz avec Quizmooo est de demander à notre IA de le faire pour vous. Alternativement, vous pouvez choisir un quiz vérifié et prêt à l'emploi dans notre bibliothèque contenant plus de 100 000 quiz notés et de personnalité et des centaines d'évaluations de compétences conçues par des professionnels. Une fois que vous avez choisi un quiz, vous pouvez le personnaliser pour l'adapter à vos besoins en ajoutant ou en supprimant des questions, en personnalisant l'apparence et en configurant les paramètres du quiz. Avec notre générateur de quiz en ligne, vous pouvez également créer vos propres quiz à partir de zéro en utilisant une banque de questions massive avec plus d'un million de questions prêtes."
       },
       {
         "question": "Comment sécuriser mes quiz et examens?",
         "answer": "Vous pouvez créer des quiz et des examens sécurisés en utilisant une variété de fonctionnalités, notamment la protection par mot de passe, les limites de temps et la randomisation des questions. Nous proposons également des options de surveillance avancées pour garantir l'intégrité de vos évaluations."
       },
       {
-        "question": "Quel type de support client et de formation est fourni avec QuizMe?",
-        "answer": "Nous offrons un support client complet par e-mail, chat en direct et téléphone. De plus, nous fournissons une documentation complète, des tutoriels vidéo et des webinaires pour vous aider à tirer le meilleur parti de QuizMe. Pour les clients entreprises, nous proposons également des gestionnaires de compte dédiés et des sessions de formation personnalisées."
+        "question": "Quel type de support client et de formation est fourni avec Quizmooo?",
+        "answer": "Nous offrons un support client complet par e-mail, chat en direct et téléphone. De plus, nous fournissons une documentation complète, des tutoriels vidéo et des webinaires pour vous aider à tirer le meilleur parti de Quizmooo. Pour les clients entreprises, nous proposons également des gestionnaires de compte dédiés et des sessions de formation personnalisées."
       }
     ]
   },
@@ -89,7 +89,7 @@
       "items": ["À propos de nous", "Nous contacter", "Carrières"]
     },
     "legal": {
-      "copyright": "© {year} QuizMe. Tous droits réservés.",
+      "copyright": "© {year} Quizmooo. Tous droits réservés.",
       "privacy": "Politique de Confidentialité",
       "terms": "Conditions d'Utilisation"
     }
@@ -128,7 +128,7 @@
     "logout": "Déconnexion"
   },
   "login": {
-    "title": "Bienvenue sur QuizMe",
+    "title": "Bienvenue sur Quizmooo",
     "description": "Connectez-vous pour suivre vos progrès et gérer vos quiz.",
     "cta": "Se connecter avec Google"
   },
@@ -199,7 +199,7 @@
   "quizSession": {
     "title": "{topic}",
     "difficulty": "Difficulté",
-    "progress": "Question Actuelle : {current} / Total des Questions : {total}",
+    "progress": "Question {current} sur {total}",
     "correct": "Correct!",
     "incorrect": "Bonne Réponse : {answer}",
     "endQuiz": {
@@ -226,13 +226,9 @@
       "correct": "Correctes",
       "incorrect": "Incorrectes"
     },
-    "adaptive": {
-      "title": "Suggestion Adaptative",
-      "suggestion": "Pour votre prochain quiz sur ce sujet, nous vous suggérons d'essayer la difficulté {difficulty}."
-    },
     "share": {
       "title": "Partagez Vos Résultats",
-      "text": "J'ai obtenu {score}/{total} à un quiz sur {topic} sur QuizMe!"
+      "text": "J'ai obtenu {score}/{total} à un quiz sur {topic} sur Quizmooo!"
     },
     "newQuiz": "Faire un Autre Quiz"
   },
