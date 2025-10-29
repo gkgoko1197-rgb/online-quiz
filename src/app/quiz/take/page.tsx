@@ -1,5 +1,5 @@
 
-'use client';
+'use server';
 
 import { createQuiz } from "@/lib/actions";
 import { QuizSession } from "@/components/quiz/quiz-session";
@@ -46,25 +46,9 @@ function LoadingState() {
     )
 }
 
-function ErrorAlert() {
-    const { t } = useTranslation();
-    return (
-         <Alert variant="destructive">
-            <Terminal className="h-4 w-4" />
-            <AlertTitle>{t('takeQuiz.error.title')}</AlertTitle>
-            <AlertDescription>
-            {t('takeQuiz.error.description')}
-            <div className="mt-4">
-                <Button asChild>
-                    <Link href="/home">{t('takeQuiz.error.goBack')}</Link>
-                </Button>
-            </div>
-            </AlertDescription>
-        </Alert>
-    )
-}
 
-function QuizComponent({ data, quizParams }: { data: { quiz: Quiz } | null, quizParams: any }) {
+function QuizComponentInternal({ data, quizParams }: { data: { quiz: Quiz } | null, quizParams: any }) {
+  const { t } = useTranslation();
   const { hideLoading } = useLoading();
 
   useEffect(() => {
@@ -77,7 +61,18 @@ function QuizComponent({ data, quizParams }: { data: { quiz: Quiz } | null, quiz
             <Header />
             <main>
                 <div className="container mx-auto max-w-3xl px-4 py-8 md:py-12">
-                <ErrorAlert />
+                     <Alert variant="destructive">
+                        <Terminal className="h-4 w-4" />
+                        <AlertTitle>{t('takeQuiz.error.title')}</AlertTitle>
+                        <AlertDescription>
+                        {t('takeQuiz.error.description')}
+                        <div className="mt-4">
+                            <Button asChild>
+                                <Link href="/home">{t('takeQuiz.error.goBack')}</Link>
+                            </Button>
+                        </div>
+                        </AlertDescription>
+                    </Alert>
                 </div>
             </main>
         </>
@@ -94,6 +89,12 @@ function QuizComponent({ data, quizParams }: { data: { quiz: Quiz } | null, quiz
   );
 }
 
+function QuizClientWrapper(props: { data: { quiz: Quiz } | null, quizParams: any }) {
+    'use client';
+    return <QuizComponentInternal {...props} />;
+}
+
+
 async function QuizGenerator({ searchParams }: { searchParams: { [key: string]: string | string[] | undefined } }) {
   const quizParams = {
     topic: (searchParams.topic as string) || 'General Knowledge',
@@ -104,7 +105,7 @@ async function QuizGenerator({ searchParams }: { searchParams: { [key: string]: 
 
   const data = await createQuiz(quizParams);
   
-  return <QuizComponent data={data} quizParams={quizParams} />;
+  return <QuizClientWrapper data={data} quizParams={quizParams} />;
 }
 
 export default function TakeQuizPage({
