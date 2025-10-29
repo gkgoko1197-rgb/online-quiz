@@ -1,4 +1,3 @@
-
 import { createQuiz } from "@/lib/actions";
 import { QuizSession } from "@/components/quiz/quiz-session";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
@@ -8,10 +7,8 @@ import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Header } from "@/components/header";
 import { Suspense } from "react";
-import { useTranslation } from "@/hooks/use-translation";
 
-function QuizContentSkeleton() {
-    const { t } = useTranslation();
+function LoadingState() {
     return (
         <>
             <Header />
@@ -38,7 +35,7 @@ function QuizContentSkeleton() {
 }
 
 function ErrorState() {
-    const { t } = useTranslation();
+    // This can be a client component if it needs hooks, or we can pass t() from parent
     return (
         <>
             <Header />
@@ -46,12 +43,12 @@ function ErrorState() {
                 <div className="container mx-auto max-w-3xl px-4 py-8 md:py-12">
                      <Alert variant="destructive">
                         <Terminal className="h-4 w-4" />
-                        <AlertTitle>{t('takeQuiz.error.title')}</AlertTitle>
+                        <AlertTitle>Error Generating Quiz</AlertTitle>
                         <AlertDescription>
-                        {t('takeQuiz.error.description')}
+                        We couldn't generate a quiz with the specified options. Please try again or adjust your settings.
                         <div className="mt-4">
                             <Button asChild>
-                                <Link href="/home">{t('takeQuiz.error.goBack')}</Link>
+                                <Link href="/home">Go Back</Link>
                             </Button>
                         </div>
                         </AlertDescription>
@@ -104,7 +101,7 @@ export default function TakeQuizPage({
   const questionTypes = (searchParams.questionTypes?.split(',') as ('multiple-choice' | 'true/false' | 'fill-in-the-blank')[]) || ['multiple-choice'];
   
   return (
-    <Suspense fallback={<QuizContentSkeleton />}>
+    <Suspense fallback={<LoadingState />}>
         <QuizGenerator 
             topic={topic}
             difficulty={difficulty}
