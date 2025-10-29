@@ -29,8 +29,10 @@ export function QuizSession({ quiz, topic, difficulty }: QuizSessionProps) {
   const { t } = useTranslation();
 
   useEffect(() => {
-    setStartTime(Date.now());
+    // This effect runs when the component mounts on the client.
+    // It's the correct place to hide the loading animation.
     hideLoading();
+    setStartTime(Date.now());
   }, [hideLoading]);
 
   const currentQuestion: Question = quiz[currentQuestionIndex];

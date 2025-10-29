@@ -7,9 +7,8 @@ import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Header } from "@/components/header";
-import { Suspense, useEffect } from "react";
+import { Suspense } from "react";
 import { useTranslation } from "@/hooks/use-translation";
-import { useLoading } from "@/components/loading-provider";
 import type { Quiz } from "@/lib/types";
 
 function LoadingState() {
@@ -44,17 +43,8 @@ function LoadingState() {
     )
 }
 
-
-function QuizComponent({ data, quizParams }: { data: { quiz: Quiz } | null, quizParams: any }) {
-  'use client';
-  const { t } = useTranslation();
-  const { hideLoading } = useLoading();
-
-  useEffect(() => {
-    hideLoading();
-  }, [hideLoading]);
-  
-  if (!data || !data.quiz) {
+function ErrorState() {
+    const { t } = useTranslation();
     return (
         <>
             <Header />
@@ -76,6 +66,20 @@ function QuizComponent({ data, quizParams }: { data: { quiz: Quiz } | null, quiz
             </main>
         </>
     );
+}
+
+async function QuizGenerator({ searchParams }: { searchParams: { [key: string]: string | string[] | undefined } }) {
+  const quizParams = {
+    topic: (searchParams.topic as string) || 'General Knowledge',
+    difficulty: (searchParams.difficulty as 'easy' | 'medium' | 'hard') || 'medium',
+    numberOfQuestions: parseInt(searchParams.numberOfQuestions as string) || 10,
+    questionTypes: ((searchParams.questionTypes as string)?.split(',') as ('multiple-choice' | 'true/false' | 'fill-in-the-blank')[]) || ['multiple-choice'],
+  };
+
+  const data = await createQuiz(quizParams);
+
+  if (!data || !data.quiz) {
+    return <ErrorState />;
   }
   
   return (
@@ -88,19 +92,6 @@ function QuizComponent({ data, quizParams }: { data: { quiz: Quiz } | null, quiz
   );
 }
 
-
-async function QuizGenerator({ searchParams }: { searchParams: { [key: string]: string | string[] | undefined } }) {
-  const quizParams = {
-    topic: (searchParams.topic as string) || 'General Knowledge',
-    difficulty: (searchParams.difficulty as 'easy' | 'medium' | 'hard') || 'medium',
-    numberOfQuestions: parseInt(searchParams.numberOfQuestions as string) || 10,
-    questionTypes: ((searchParams.questionTypes as string)?.split(',') as ('multiple-choice' | 'true/false' | 'fill-in-the-blank')[]) || ['multiple-choice'],
-  };
-
-  const data = await createQuiz(quizParams);
-  
-  return <QuizComponent data={data} quizParams={quizParams} />;
-}
 
 export default function TakeQuizPage({
   searchParams,
