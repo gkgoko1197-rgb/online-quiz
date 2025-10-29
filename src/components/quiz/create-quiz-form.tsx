@@ -241,7 +241,7 @@ export function CreateQuizForm({ defaultTopic, defaultType }: CreateQuizFormProp
               ) : (
                 <Zap className="mr-2 h-4 w-4" />
               )}
-              {t('createQuiz.form.submit')}
+              {isSubmitting ? t('createQuiz.form.submit') + '...' : t('createQuiz.form.submit')}
             </Button>
           </CardFooter>
         </form>
