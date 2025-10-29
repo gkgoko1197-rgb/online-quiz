@@ -56,7 +56,7 @@ type CreateQuizFormProps = {
 export function CreateQuizForm({ defaultTopic, defaultType }: CreateQuizFormProps) {
   const router = useRouter();
   const { setOpen } = useQuizCreation();
-  const { showLoading } = useLoading();
+  const { showLoading, hideLoading } = useLoading();
   const searchParams = useSearchParams();
   const [numQuestions, setNumQuestions] = useState(10);
   const [questionTypeInput, setQuestionTypeInput] = useState("");
@@ -98,7 +98,12 @@ export function CreateQuizForm({ defaultTopic, defaultType }: CreateQuizFormProp
       questionTypes: values.questionTypes.join(','),
     });
     setOpen(false);
-    router.push(`/quiz/take?${params.toString()}`);
+    
+    // We show the loader for a brief moment to indicate navigation is happening
+    setTimeout(() => {
+        router.push(`/quiz/take?${params.toString()}`);
+        // No need to hide loading here, it will be hidden by the quiz page
+    }, 500);
   }
 
   const handleAddQuestionType = (typeLabel: string) => {

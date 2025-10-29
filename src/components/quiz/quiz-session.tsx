@@ -25,7 +25,7 @@ export function QuizSession({ quiz, topic, difficulty }: QuizSessionProps) {
   const [userAnswers, setUserAnswers] = useState<UserAnswer[]>([]);
   const [isAnswered, setIsAnswered] = useState(false);
   const [selectedAnswer, setSelectedAnswer] = useState<string | null>(null);
-  const [startTime, setStartTime] = useState(Date.now());
+  const [startTime, setStartTime] = useState(0);
   const { t } = useTranslation();
 
   useEffect(() => {
@@ -77,6 +77,10 @@ export function QuizSession({ quiz, topic, difficulty }: QuizSessionProps) {
   };
 
   const isLastQuestion = currentQuestionIndex === quiz.length - 1;
+
+  if (!quiz || quiz.length === 0) {
+      return null;
+  }
 
   return (
     <div className="container mx-auto max-w-3xl px-4 py-8 md:py-12">

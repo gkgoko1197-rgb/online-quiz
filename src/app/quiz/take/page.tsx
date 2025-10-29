@@ -9,37 +9,27 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { Header } from "@/components/header";
 import { Suspense } from "react";
 import { useTranslation } from "@/hooks/use-translation";
-import type { Quiz } from "@/lib/types";
 
-function LoadingState() {
+function QuizContentSkeleton() {
     return (
-        <div className="flex flex-col min-h-screen">
-            <header className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
-                <div className="container flex h-16 items-center">
-                    <Skeleton className="h-8 w-24" />
-                    <div className="flex-1" />
-                    <Skeleton className="h-8 w-8 rounded-full" />
+        <main>
+            <div className="container mx-auto max-w-3xl px-4 py-8 md:py-12">
+                <div className="space-y-4 mb-8">
+                    <Skeleton className="h-8 w-3/4" />
+                    <Skeleton className="h-6 w-1/2" />
                 </div>
-            </header>
-            <main>
-                <div className="container mx-auto max-w-3xl px-4 py-8 md:py-12">
-                    <div className="space-y-4 mb-8">
-                        <Skeleton className="h-8 w-3/4" />
-                        <Skeleton className="h-6 w-1/2" />
-                    </div>
-                    <div className="space-y-6">
-                        <Skeleton className="h-12 w-full" />
-                        <Skeleton className="h-12 w-full" />
-                        <Skeleton className="h-12 w-full" />
-                        <Skeleton className="h-12 w-full" />
-                    </div>
-                    <div className="mt-8 flex justify-between">
-                        <Skeleton className="h-10 w-24" />
-                        <Skeleton className="h-10 w-24" />
-                    </div>
+                <div className="space-y-6">
+                    <Skeleton className="h-12 w-full" />
+                    <Skeleton className="h-12 w-full" />
+                    <Skeleton className="h-12 w-full" />
+                    <Skeleton className="h-12 w-full" />
                 </div>
-            </main>
-        </div>
+                <div className="mt-8 flex justify-between">
+                    <Skeleton className="h-10 w-24" />
+                    <Skeleton className="h-10 w-24" />
+                </div>
+            </div>
+        </main>
     )
 }
 
@@ -84,10 +74,10 @@ async function QuizGenerator({ searchParams }: { searchParams: { [key: string]: 
   
   return (
     <>
-        <Header />
-        <main>
-            <QuizSession quiz={data.quiz} topic={quizParams.topic} difficulty={quizParams.difficulty} />
-        </main>
+      <Header />
+      <main>
+        <QuizSession quiz={data.quiz} topic={quizParams.topic} difficulty={quizParams.difficulty} />
+      </main>
     </>
   );
 }
@@ -105,7 +95,7 @@ export default function TakeQuizPage({
 }) {
   
   return (
-    <Suspense fallback={<LoadingState />}>
+    <Suspense fallback={<QuizContentSkeleton />}>
         <QuizGenerator searchParams={searchParams} />
     </Suspense>
   );
