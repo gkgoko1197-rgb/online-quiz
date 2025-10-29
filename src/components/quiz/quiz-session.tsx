@@ -29,8 +29,6 @@ export function QuizSession({ quiz, topic, difficulty }: QuizSessionProps) {
   const { t } = useTranslation();
 
   useEffect(() => {
-    // This effect runs when the component mounts on the client.
-    // It's the correct place to hide the loading animation.
     hideLoading();
     setStartTime(Date.now());
   }, [hideLoading]);
@@ -85,7 +83,7 @@ export function QuizSession({ quiz, topic, difficulty }: QuizSessionProps) {
   return (
     <div className="container mx-auto max-w-3xl px-4 py-8 md:py-12">
       <div className="mb-4">
-        <h1 className="text-3xl font-bold tracking-tight capitalize font-headline">{t('quizSession.title', { topic })}</h1>
+        <h1 className="text-3xl font-bold tracking-tight capitalize font-headline">{topic}</h1>
         <p className="text-muted-foreground">{t('quizSession.difficulty')}: <span className="capitalize">{t(`difficulties.${difficulty}`)}</span></p>
       </div>
 
