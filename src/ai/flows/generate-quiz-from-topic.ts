@@ -2,71 +2,93 @@
 
 /**
  * @fileOverview Generates a quiz based on a specified topic, difficulty, and question types.
+ * Uses Groq API (free, very fast) instead of Google Gemini.
  *
  * - generateQuizFromTopic - A function that generates a quiz.
  * - GenerateQuizFromTopicInput - The input type for the generateQuizFromTopic function.
  * - GenerateQuizFromTopicOutput - The return type for the generateQuizFromTopic function.
  */
 
-import {ai} from '@/ai/genkit';
-import {z} from 'genkit';
+export type GenerateQuizFromTopicInput = {
+  topic: string;
+  difficulty: 'easy' | 'medium' | 'hard';
+  questionTypes: ('multiple-choice' | 'true/false' | 'fill-in-the-blank')[];
+  numberOfQuestions: number;
+};
 
-const GenerateQuizFromTopicInputSchema = z.object({
-  topic: z.string().describe('The topic for the quiz.'),
-  difficulty: z
-    .enum(['easy', 'medium', 'hard'])
-    .describe('The difficulty level of the quiz.'),
-  questionTypes:
-    z.array(z.enum(['multiple-choice', 'true/false', 'fill-in-the-blank']))
-      .describe('The types of questions to include in the quiz.'),
-  numberOfQuestions: z
-    .number()
-    .min(1)
-    .max(20)
-    .default(10)
-    .describe('The number of questions to generate for the quiz.'),
-});
-export type GenerateQuizFromTopicInput = z.infer<typeof GenerateQuizFromTopicInputSchema>;
+export type QuizQuestion = {
+  question: string;
+  type: 'multiple-choice' | 'true/false' | 'fill-in-the-blank';
+  answers: string[];
+  correctAnswer: string;
+};
 
-const GenerateQuizFromTopicOutputSchema = z.object({
-  quiz: z.array(
-    z.object({
-      question: z.string().describe('The text of the question.'),
-      type: z.enum(['multiple-choice', 'true/false', 'fill-in-the-blank']).describe('The type of question.'),
-      answers: z.array(z.string()).describe('The possible answers for the question.'),
-      correctAnswer: z.string().describe('The correct answer for the question.'),
-    })
-  ).describe('The generated quiz questions and answers.'),
-});
-export type GenerateQuizFromTopicOutput = z.infer<typeof GenerateQuizFromTopicOutputSchema>;
+export type GenerateQuizFromTopicOutput = {
+  quiz: QuizQuestion[];
+};
 
 export async function generateQuizFromTopic(
   input: GenerateQuizFromTopicInput
 ): Promise<GenerateQuizFromTopicOutput> {
-  return generateQuizFromTopicFlow(input);
-}
-
-const quizPrompt = ai.definePrompt({
-  name: 'quizPrompt',
-  input: {schema: GenerateQuizFromTopicInputSchema},
-  output: {schema: GenerateQuizFromTopicOutputSchema},
-  prompt: `You are a quiz generator. Generate a quiz on the topic of {{topic}} with {{numberOfQuestions}} questions.
-
-The difficulty level is {{difficulty}}. Include the following question types: {{questionTypes}}.
-
-Ensure that each question has a correct answer and a set of possible answers. Structure the output as a JSON object. Make sure the keys of the objects are 'question', 'type', 'answers', and 'correctAnswer'. Make sure that the question types specified in the input are respected.
-
-Output:`,
-});
-
-const generateQuizFromTopicFlow = ai.defineFlow(
-  {
-    name: 'generateQuizFromTopicFlow',
-    inputSchema: GenerateQuizFromTopicInputSchema,
-    outputSchema: GenerateQuizFromTopicOutputSchema,
-  },
-  async input => {
-    const {output} = await quizPrompt(input);
-    return output!;
+  const apiKey = process.env.GROQ_API_KEY;
+  if (!apiKey) {
+    throw new Error('GROQ_API_KEY is not set. Please add it to your .env.local file. Get a free key at https://console.groq.com');
   }
-);
+
+  const prompt = `You are a quiz generator. Generate a quiz on the topic of "${input.topic}" with exactly ${input.numberOfQuestions} questions.
+
+Difficulty level: ${input.difficulty}
+Question types to use: ${input.questionTypes.join(', ')}
+
+Rules:
+- For "multiple-choice": provide exactly 4 answers options
+- For "true/false": provide exactly 2 answer options: ["True", "False"]
+- For "fill-in-the-blank": provide exactly 4 possible answers including the correct one
+- The "correctAnswer" must exactly match one of the items in the "answers" array
+
+Return ONLY a valid JSON object (no markdown, no explanation) in this exact format:
+{
+  "quiz": [
+    {
+      "question": "...",
+      "type": "multiple-choice",
+      "answers": ["A", "B", "C", "D"],
+      "correctAnswer": "A"
+    }
+  ]
+}`;
+
+  const response = await fetch('https://api.groq.com/openai/v1/chat/completions', {
+    method: 'POST',
+    headers: {
+      'Authorization': `Bearer ${apiKey}`,
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify({
+      model: 'llama-3.3-70b-versatile',
+      messages: [{ role: 'user', content: prompt }],
+      temperature: 0.7,
+      response_format: { type: 'json_object' },
+    }),
+  });
+
+  if (!response.ok) {
+    const errorText = await response.text();
+    throw new Error(`Groq API error [${response.status}]: ${errorText}`);
+  }
+
+  const data = await response.json();
+  const content = data.choices?.[0]?.message?.content;
+
+  if (!content) {
+    throw new Error('No content returned from Groq API');
+  }
+
+  const parsed = JSON.parse(content) as GenerateQuizFromTopicOutput;
+
+  if (!parsed.quiz || !Array.isArray(parsed.quiz)) {
+    throw new Error('Invalid quiz format returned from AI');
+  }
+
+  return parsed;
+}
