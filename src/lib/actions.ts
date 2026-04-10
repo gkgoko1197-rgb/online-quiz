@@ -4,56 +4,50 @@
 import { generateQuizFromTopic, GenerateQuizFromTopicInput } from '@/ai/flows/generate-quiz-from-topic';
 
 /**
- * Parses the suggested retry delay (in ms) from a Google API rate limit error message.
- * e.g. "Please retry in 49.96s" => 50000ms
+ * Parses the suggested retry delay (in seconds) from a Google API rate limit error message.
+ * e.g. "Please retry in 49.96s" => 50
  */
-function parseRetryDelay(errMsg: string): number {
+function parseRetrySeconds(errMsg: string): number {
     const match = errMsg.match(/Please retry in (\d+(\.\d+)?)s/);
-    if (match) {
-        const seconds = parseFloat(match[1]);
-        return Math.ceil(seconds) * 1000;
-    }
-    return 0;
+    return match ? Math.ceil(parseFloat(match[1])) : 60;
 }
+
+export type QuizError =
+    | { type: 'rate_limit'; retryAfterSeconds: number; message: string }
+    | { type: 'overload'; message: string }
+    | { type: 'unknown'; message: string };
 
 /**
  * Calls the GenAI flow to generate a new quiz.
- * Retries automatically on 503 (overload) with exponential backoff.
- * Respects the retry delay from 429 (quota) errors.
- * @param input - The quiz topic, difficulty, number of questions, and question types.
- * @returns The generated quiz data, or null on error.
+ * Returns the quiz on success, or throws a typed QuizError for the UI to handle.
  */
 export async function createQuiz(input: GenerateQuizFromTopicInput) {
-    const maxRetries = 4;
-    let attempt = 0;
+    try {
+        const quiz = await generateQuizFromTopic(input);
+        return quiz;
+    } catch (error) {
+        const errMsg = error instanceof Error ? error.message : String(error);
+        console.error('Error generating quiz:', errMsg);
 
-    while (attempt < maxRetries) {
-        try {
-            const quiz = await generateQuizFromTopic(input);
-            return quiz;
-        } catch (error) {
-            attempt++;
-            const errMsg = error instanceof Error ? error.message : String(error);
-            console.error(`Error generating quiz (Attempt ${attempt}/${maxRetries}):`, errMsg);
-
-            // Re-throw if we've exhausted all retries
-            if (attempt >= maxRetries) {
-                console.error("Exhausted all retries. Final error stack:", error instanceof Error ? error.stack : "");
-                throw error;
-            }
-
-            // Check if this is a hard quota error (429) - respect the suggested retry delay
-            if (errMsg.includes('429') || errMsg.includes('Too Many Requests') || errMsg.includes('Quota exceeded')) {
-                const retryDelay = parseRetryDelay(errMsg);
-                const waitMs = retryDelay > 0 ? retryDelay + 2000 : 65000; // add 2s buffer or default 65s
-                console.log(`Rate limited (429). Waiting ${waitMs / 1000}s before retry ${attempt + 1}/${maxRetries}...`);
-                await new Promise(resolve => setTimeout(resolve, waitMs));
-            } else {
-                // 503 overload - use exponential backoff (10s, 20s, 40s)
-                const waitMs = Math.pow(2, attempt) * 5000;
-                console.log(`Overloaded (503). Waiting ${waitMs / 1000}s before retry ${attempt + 1}/${maxRetries}...`);
-                await new Promise(resolve => setTimeout(resolve, waitMs));
-            }
+        if (errMsg.includes('429') || errMsg.includes('Too Many Requests') || errMsg.includes('Quota exceeded')) {
+            const retryAfterSeconds = parseRetrySeconds(errMsg);
+            const quizError: QuizError = {
+                type: 'rate_limit',
+                retryAfterSeconds,
+                message: `The AI is rate limited. Please wait ${retryAfterSeconds} seconds and try again.`,
+            };
+            throw new Error(JSON.stringify(quizError));
         }
+
+        if (errMsg.includes('503') || errMsg.includes('Service Unavailable') || errMsg.includes('high demand')) {
+            const quizError: QuizError = {
+                type: 'overload',
+                message: 'The AI model is temporarily overloaded. Please try again in a moment.',
+            };
+            throw new Error(JSON.stringify(quizError));
+        }
+
+        const quizError: QuizError = { type: 'unknown', message: errMsg };
+        throw new Error(JSON.stringify(quizError));
     }
 }
