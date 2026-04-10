@@ -6,16 +6,17 @@ function ResultsFallback() {
     return <div className="container mx-auto max-w-3xl px-4 py-8 md:py-12">Loading results...</div>
 }
 
-export default function ResultsPage({
+export default async function ResultsPage({
     searchParams,
 }: {
-    searchParams: { [key: string]: string | string[] | undefined };
+    searchParams: Promise<{ [key: string]: string | string[] | undefined }>;
 }) {
-    const score = parseInt(searchParams.score as string || '0');
-    const total = parseInt(searchParams.total as string || '0');
-    const topic = searchParams.topic as string || 'your quiz';
-    const difficulty = (searchParams.difficulty as 'easy' | 'medium' | 'hard') || 'medium';
-    const timeTaken = parseInt(searchParams.timeTaken as string || '0');
+    const params = await searchParams;
+    const score = parseInt(params.score as string || '0');
+    const total = parseInt(params.total as string || '0');
+    const topic = params.topic as string || 'your quiz';
+    const difficulty = (params.difficulty as 'easy' | 'medium' | 'hard') || 'medium';
+    const timeTaken = parseInt(params.timeTaken as string || '0');
 
     return (
         <>

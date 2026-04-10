@@ -85,20 +85,21 @@ async function QuizGenerator({ topic, difficulty, numberOfQuestions, questionTyp
 }
 
 
-export default function TakeQuizPage({
+export default async function TakeQuizPage({
   searchParams,
 }: {
-  searchParams: {
+  searchParams: Promise<{
     topic?: string;
     difficulty?: 'easy' | 'medium' | 'hard';
     numberOfQuestions?: string;
     questionTypes?: string;
-  };
+  }>;
 }) {
-  const topic = searchParams.topic || 'General Knowledge';
-  const difficulty = searchParams.difficulty || 'medium';
-  const numberOfQuestions = parseInt(searchParams.numberOfQuestions || '10');
-  const questionTypes = (searchParams.questionTypes?.split(',') as ('multiple-choice' | 'true/false' | 'fill-in-the-blank')[]) || ['multiple-choice'];
+  const params = await searchParams;
+  const topic = params.topic || 'General Knowledge';
+  const difficulty = params.difficulty || 'medium';
+  const numberOfQuestions = parseInt(params.numberOfQuestions || '10');
+  const questionTypes = (params.questionTypes?.split(',') as ('multiple-choice' | 'true/false' | 'fill-in-the-blank')[]) || ['multiple-choice'];
   
   return (
     <Suspense fallback={<LoadingState />}>
